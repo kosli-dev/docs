@@ -420,6 +420,7 @@
                 "client_reference/kosli_list_repos",
                 "client_reference/kosli_list_service-accounts",
                 "client_reference/kosli_list_snapshots",
+                "client_reference/kosli_list_trail-events",
                 "client_reference/kosli_list_trails"
               ]
             },

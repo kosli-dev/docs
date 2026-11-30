@@ -35,7 +35,7 @@ The list can be filtered by name, type, space and tags, and sorted with --sort a
 | `-a`, `--api-token` | string | The Kosli API token. |
 | `-c`, `--config-file` | string | [optional] The Kosli config file path. Config is read from this path or the default only, never implicitly from the current directory. (default "$HOME/.kosli.yml") |
 | `--debug` | bool | [optional] Print debug logs to stdout. |
-| `-H`, `--host` | string | [defaulted] The Kosli endpoint. (default "https://app.kosli.com") |
+| `-H`, `--host` | string | [defaulted] The Kosli endpoint. Must start with https://, unless it is localhost or a loopback address such as 127.0.0.1. (default "https://app.kosli.com") |
 | `--http-proxy` | string | [optional] The HTTP proxy URL including protocol and port number. e.g. `http://proxy-server-ip:proxy-port` |
 | `-r`, `--max-api-retries` | int | [defaulted] How many times should API calls be retried when the API host is not reachable. (default 3) |
 | `--org` | string | The Kosli organization. |
@@ -67,9 +67,9 @@ kosli list environments --output=json
     "name": "aws-beta",
     "type": "ECS",
     "description": "The ECS cluster for staging cyber-dojo",
-    "last_modified_at": 1795700423.896088,
-    "last_reported_at": 1795700423.896088,
-    "last_changed_at": 1795687404.07345,
+    "last_modified_at": 1796066183.908091,
+    "last_reported_at": 1796066183.908091,
+    "last_changed_at": 1796055563.8048663,
     "state": true,
     "include_scaling": false,
     "tags": {
@@ -90,9 +90,9 @@ kosli list environments --output=json
     "name": "aws-beta-terraform-drift-detection",
     "type": "server",
     "description": "Detection of drift of the Infrastructure-as-code components of aws-beta",
-    "last_modified_at": 1795700408.6954782,
-    "last_reported_at": 1795700408.6954782,
-    "last_changed_at": 1795347308.6563053,
+    "last_modified_at": 1796066109.0590162,
+    "last_reported_at": 1796066109.0590162,
+    "last_changed_at": 1796055908.5732284,
     "state": true,
     "include_scaling": false,
     "tags": {},
@@ -108,9 +108,9 @@ kosli list environments --output=json
     "name": "aws-prod",
     "type": "ECS",
     "description": "The ECS cluster for production cyber-dojo",
-    "last_modified_at": 1795700398.507664,
-    "last_reported_at": 1795700398.507664,
-    "last_changed_at": 1795687438.5866702,
+    "last_modified_at": 1796066158.3614018,
+    "last_reported_at": 1796066158.3614018,
+    "last_changed_at": 1796045998.360045,
     "state": true,
     "include_scaling": false,
     "tags": {
@@ -132,9 +132,9 @@ kosli list environments --output=json
     "name": "aws-prod-terraform-drift-detection",
     "type": "server",
     "description": "Detection of drift of the Infrastructure-as-code components of aws-prod",
-    "last_modified_at": 1795700311.9788961,
-    "last_reported_at": 1795700311.9788961,
-    "last_changed_at": 1795106315.9992912,
+    "last_modified_at": 1796066012.1063197,
+    "last_reported_at": 1796066012.1063197,
+    "last_changed_at": 1796046512.0178065,
     "state": true,
     "include_scaling": false,
     "tags": {},
@@ -150,9 +150,9 @@ kosli list environments --output=json
     "name": "production",
     "type": "logical",
     "description": "Production environments for cyber-dojo",
-    "last_modified_at": 1795687438.5866702,
+    "last_modified_at": 1796046512.0178065,
     "last_reported_at": null,
-    "last_changed_at": 1795687438.5866702,
+    "last_changed_at": 1796046512.0178065,
     "state": true,
     "include_scaling": false,
     "tags": {},
@@ -169,9 +169,9 @@ kosli list environments --output=json
     "name": "staging",
     "type": "logical",
     "description": "Staging environments for cyber-dojo",
-    "last_modified_at": 1795687404.07345,
+    "last_modified_at": 1796055908.5732284,
     "last_reported_at": null,
-    "last_changed_at": 1795687404.07345,
+    "last_changed_at": 1796055908.5732284,
     "state": true,
     "include_scaling": false,
     "tags": {},
