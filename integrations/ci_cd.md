@@ -196,3 +196,26 @@ description: Use Kosli in CI Systems like GitHub Actions, GitLab CI, and more.
   Where `<PLACEHOLDERS>` are Teamcity predefined variables. See [here](https://www.jetbrains.com/help/teamcity/predefined-build-parameters.html) for more details.
   </Tab>
 </Tabs>
+
+## Attest to a trail from another repository
+
+Sometimes the job that attests runs in a different repository from the one the trail belongs to. For example, a security scan pipeline in its own repository attests to the trails of your application builds. With the defaults above, the attestation records the commit and repository of the scanning job, not those of the trail's build.
+
+Pass `--no-commit-info` to send the attestation without git commit info and without the repository info defaulted from the CI environment:
+
+```shell
+kosli attest generic \
+  --flow backend-ci \
+  --trail "$TRAIL_NAME" \
+  --name security-scan \
+  --compliant=true \
+  --no-commit-info
+```
+
+- Repository flags that you pass explicitly (`--repository`, `--repo-url`, `--repo-id`, `--repo-provider`, or their `KOSLI_` environment variables) are still sent. Use them to name the repository the trail belongs to.
+- The origin URL still points to the CI run that sent the attestation.
+- `--no-commit-info` can't be combined with `--commit`, whether you pass it as a flag or set it through `KOSLI_COMMIT` or the config file.
+- Pull request and Jira attestations need the commit, so they fail with `--no-commit-info`.
+- Without a commit, Kosli can't bind an attestation to an artifact that doesn't exist yet. Report the artifact first, or pass `--fingerprint`.
+
+See [`kosli attest generic`](/client_reference/kosli_attest_generic) for the full flag reference.
