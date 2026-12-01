@@ -62,7 +62,9 @@ kosli get flow dashboard-ci --output=json
     "ci": "github",
     "repo_url": "https://github.com/cyber-dojo/web",
     "kind": "build",
-    "env": "aws-beta"
+    "env": "aws-beta",
+    "release-trails": "*",
+    "ships-releases": "true"
   }
 }
 ```

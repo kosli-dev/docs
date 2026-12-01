@@ -11,7 +11,10 @@ kosli attest custom [IMAGE-NAME | FILE-PATH | DIR-PATH] [flags]
 
 Report a custom attestation to an artifact or a trail in a Kosli flow. 
 The name of the custom attestation type is specified using the `--type` flag.
-The path to the JSON file the custom type will evaluate is specified using the `--attestation-data` flag.
+The path to the JSON or YAML file the custom type will evaluate is specified using the `--attestation-data` flag.
+A `.yaml` or `.yml` file is converted to JSON before it is sent: dates and timestamps stay strings exactly as written,
+`yes`, `no`, `on` and `off` stay strings, and aliases and merge keys are resolved. Duplicate keys are an error.
+A YAML file with several documents needs `--attestation-data-as-list`, which sends the documents as a JSON list.
 
 
 The attestation can be bound to a *trail* using the trail name.
@@ -45,7 +48,8 @@ In other CI systems, set them explicitly to capture repository metadata.
 | `--annotate` | stringToString | [optional] Annotate the attestation with data using key=value. |
 | `-t`, `--artifact-type` | string | The type of the artifact to calculate its SHA256 fingerprint. One of: [oci, docker, file, dir]. Only required if you want Kosli to calculate the fingerprint for you (i.e. when you don't specify '`--fingerprint`' on commands that allow it). |
 | `--attachments` | strings | [optional] The comma-separated list of paths of attachments for the reported attestation. Attachments can be files or directories. All attachments are compressed and uploaded to Kosli's evidence vault. |
-| `--attestation-data` | string | The filepath of a JSON file containing the custom attestation data. The maximum JSON payload size is 1MB. |
+| `--attestation-data` | string | The filepath of a JSON or YAML file containing the custom attestation data. The file extension picks the format: .yaml and .yml files are converted to JSON, any other file is read as JSON. In YAML, a number with a leading zero is read as octal (0644 becomes 420), so quote version-like values and codes ("1.10", "0123") to keep them as written. The maximum JSON payload size is 1MB, measured after conversion. |
+| `--attestation-data-as-list` | bool | [optional] Send the custom attestation data as a list with one item per document in the file. A YAML file with several documents (separated by ---) needs this flag; empty documents are skipped. A JSON file is one document, so its value is wrapped in a list of one. |
 | `-g`, `--commit` | string | [conditional] The git commit for which the attestation is associated to. Becomes required when reporting an attestation for an artifact before reporting it to Kosli. (defaulted in some CIs: [docs](/integrations/ci_cd) ). If both `--commit` and `--repo-root` are left at their defaults and the commit cannot be read from the repository, a warning is printed and the attestation is sent without commit info. |
 | `--description` | string | [optional] attestation description |
 | `-D`, `--dry-run` | bool | [optional] Run in dry-run mode. When enabled, no data is sent to Kosli and the CLI exits with 0 exit code regardless of any errors. |
@@ -146,6 +150,16 @@ kosli attest custom
 	--name yourAttestationName 
 	--attestation-data yourJsonFilePath 
 	--attachments yourAttachmentPathName 
+
+```
+</Accordion>
+<Accordion title="report a custom attestation about a trail from a multi-document YAML file (sent as a JSON list, one item per document)">
+```shell
+kosli attest custom 
+	--type customTypeName 
+	--name yourAttestationName 
+	--attestation-data yourYamlFilePath 
+	--attestation-data-as-list 
 ```
 </Accordion>
 </AccordionGroup>

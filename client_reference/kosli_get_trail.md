@@ -856,7 +856,9 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "ci": "github",
       "repo_url": "https://github.com/cyber-dojo/web",
       "kind": "build",
-      "env": "aws-beta"
+      "env": "aws-beta",
+      "release-trails": "*",
+      "ships-releases": "true"
     }
   },
   "external_urls": null,
