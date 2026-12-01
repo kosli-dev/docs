@@ -37,7 +37,7 @@ To receive Kosli notifications in Slack, you have two options. You can either us
 </Card>
 <Card title="Slack Incoming Webhooks" icon="webhook">
     - Create a [Slack incoming webhook](https://api.slack.com/messaging/webhooks#create_a_webhook).
-    - Use this webhook to [create a notification settings in the Kosli UI](/integrations/kosli_actions/#manage-actions-in-the-ui).
+    - Use this webhook to [create notification settings in the Kosli UI](/integrations/kosli_actions/#manage-actions-in-the-ui).
 </Card>
 
 ## Custom Webhook Notifications
@@ -83,7 +83,7 @@ Provide a comma-separated list of recipient email addresses. Notifications are s
 
 # Manage Actions in the UI
 
-You can manage Actions for your organization in the Kosli UI from **Actions**, in the **Control** group of the sidebar. The Actions sections enables you to:
-- **Create Notifications:** Create a new notifications settings.
+You can manage Actions for your organization in the Kosli UI from **Actions**, in the **Control** group of the sidebar. The Actions section enables you to:
+- **Create Notifications:** Create new notification settings.
 - **Delete Notifications:** Remove existing notification settings that are no longer needed.
 - **Update Notifications:** Modify notification settings as needed.
