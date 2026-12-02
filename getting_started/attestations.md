@@ -210,8 +210,9 @@ attestation type's jq expression evaluates. This is what determines the complian
 attestation. See the [Custom](#custom) attestation type below for details.
 
 The file can be JSON or YAML. The CLI picks the format from the file extension: it converts a
-`.yaml` or `.yml` file to JSON before sending it, and reads any other file as JSON. In YAML, a number
-with a leading zero is read as octal, so quote version-like values and codes (`"1.10"`, `"0123"`)
+`.yaml` or `.yml` file to JSON before sending it, and reads any other file as JSON. YAML reads an
+unquoted number with a leading zero as octal (`0644` becomes `420`) and drops trailing zeros from
+decimals (`1.10` becomes `1.1`), so quote version-like values and codes (`"1.10"`, `"0123"`)
 to keep them as written. A YAML file with several documents needs `--attestation-data-as-list`,
 which sends the documents as a JSON list. See
 [`kosli attest custom`](/client_reference/kosli_attest_custom) for the full conversion rules.
