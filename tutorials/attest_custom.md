@@ -44,6 +44,8 @@ Prepare a JSON file with the data you want to attest. Save it as `coverage.json`
 
 In every example below, this `coverage.json` is the value of `--attestation-data`.
 
+`--attestation-data` also accepts a `.yaml` or `.yml` file, which the CLI converts to JSON before sending it.
+
 ## 2. Report the attestation
 
 A custom attestation can be bound to either a **trail** or an **artifact**. Pick the option that matches what you want to attest about.
