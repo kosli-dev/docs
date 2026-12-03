@@ -106,6 +106,43 @@ output "ci_api_key" {
 
 The raw `key` is returned only when Terraform creates the key, and is stored in Terraform state as a sensitive value, so protect your state. API keys are immutable: changing `description`, `expires_at`, or `service_account_name` revokes the key and creates a new one. To read an existing service account without managing it, use the [`kosli_service_account` data source](/terraform-reference/data-sources/service_account).
 
+## Refuse personal API keys
+
+By default, an organization accepts both service account API keys and members' [personal API keys](/user/personal_api_keys). An admin can make the organization accept only service account API keys. This applies to shared organizations only.
+
+<Steps>
+  <Step title="Open the general settings">
+    Sign in to Kosli as an admin and select the organization.
+    Navigate to **Settings → General**.
+  </Step>
+  <Step title="Refuse personal keys">
+    In the **API keys** panel, set **Personal API keys** to **Refused**.
+  </Step>
+  <Step title="Confirm">
+    In the **Refuse personal API keys?** dialog, click **Refuse personal keys**.
+  </Step>
+</Steps>
+
+The change takes effect immediately. Kosli rejects every request to the organization made with a personal API key, including from admins, with HTTP `403` and this message:
+
+```text
+Personal API keys are turned off for organization '<org>'. Use a service account API key instead.
+```
+
+Before you refuse personal keys, move the CLI, CI pipelines and scripts that use them to service account keys. Personal keys keep working in the member's other organizations, and signing in to the Kosli app in a browser is not affected. To accept personal keys again, set **Personal API keys** back to **Accepted**.
+
+The setting restricts which type of key works, not who holds one. A member who is allowed to manage service accounts can still create one and an API key for it.
+
+To read or change the setting through the API, send `GET` or `PATCH` to `/api/v2/organizations/<org>/settings` with an API key that has the Admin role. Once personal keys are refused, that must be a service account key. The `refuse_personal_api_keys` field is a boolean:
+
+```shell
+curl -X PATCH \
+  -H "Authorization: Bearer <<your-api-key>>" \
+  -H "Content-Type: application/json" \
+  -d '{"refuse_personal_api_keys": true}' \
+  https://app.kosli.com/api/v2/organizations/<<your-org-name>>/settings
+```
+
 ## Rotate or revoke keys
 
 For zero-downtime rotation and the API-driven flow, see:
