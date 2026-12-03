@@ -70,7 +70,7 @@ kosli diff snapshots aws-beta aws-prod --output=json
 ```json
 {
   "snappish1": {
-    "snapshot_id": "aws-beta#9014",
+    "snapshot_id": "aws-beta#9021",
     "artifacts": [
       {
         "fingerprint": "258949b0f1344283f271c2477ee02ae6aa2856d6238556759d4bf5699d928646",
@@ -89,6 +89,14 @@ kosli diff snapshots aws-beta aws-prod --output=json
         "instance_count": 3
       },
       {
+        "fingerprint": "9090737d04e5eee32a22ef4ec45edb23a76fc0aa2b1ed216e59eda34ecfb7cbc",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/spooler:2c7d523@sha256:9090737d04e5eee32a22ef4ec45edb23a76fc0aa2b1ed216e59eda34ecfb7cbc",
+        "most_recent_timestamp": 1796214680,
+        "flow": "spooler-ci",
+        "commit_url": "https://github.com/cyber-dojo/spooler/commit/2c7d5236ef9ff97e4c44d61cf28d655de2fc9c49",
+        "instance_count": 1
+      },
+      {
         "fingerprint": "9cb98d4dffbc582fb6bb41cc3725e0342d0a7c9b28599aed2b74b4c018f54f0c",
         "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/saver:c689265@sha256:9cb98d4dffbc582fb6bb41cc3725e0342d0a7c9b28599aed2b74b4c018f54f0c",
         "most_recent_timestamp": 1796053782,
@@ -105,14 +113,6 @@ kosli diff snapshots aws-beta aws-prod --output=json
         "instance_count": 1
       },
       {
-        "fingerprint": "ccb581f5790b3ce421b351d1fab1a81302a821f433ed273dd3723f76a6c39a3e",
-        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/spooler:d200b81@sha256:ccb581f5790b3ce421b351d1fab1a81302a821f433ed273dd3723f76a6c39a3e",
-        "most_recent_timestamp": 1796055491,
-        "flow": "spooler-ci",
-        "commit_url": "https://github.com/cyber-dojo/spooler/commit/d200b81309bd7923eff65311beb0f57e90b1c799",
-        "instance_count": 1
-      },
-      {
         "fingerprint": "e849442a0b3a0feae95749fa49a256d4d27a933fc59b930b265a54a8de188072",
         "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:e181563@sha256:e849442a0b3a0feae95749fa49a256d4d27a933fc59b930b265a54a8de188072",
         "most_recent_timestamp": 1796117836,
@@ -123,7 +123,7 @@ kosli diff snapshots aws-beta aws-prod --output=json
     ]
   },
   "snappish2": {
-    "snapshot_id": "aws-prod#5668",
+    "snapshot_id": "aws-prod#5671",
     "artifacts": [
       {
         "fingerprint": "190c8fe875865d44caedea787e083c4abdfb9c4457d5d9693f93dda8224459b6",
