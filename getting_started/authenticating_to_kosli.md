@@ -14,7 +14,7 @@ Most interactions with Kosli — from the CLI, the API, or CI/CD pipelines — r
 | Interactive scripts tied to your user | **Personal API key** | [Personal API keys](/user/personal_api_keys) |
 
 <Tip>
-For anything automated, use a service account. Personal API keys inherit your user's permissions across every organization you belong to, which is rarely what you want for a pipeline. An organization can also [refuse personal API keys](/administration/authentication/service_accounts#refuse-personal-api-keys) altogether.
+For anything automated, use a service account. Personal API keys inherit your user's permissions across every organization you belong to, which is rarely what you want for a pipeline.
 </Tip>
 
 ## Quick start: get a token
