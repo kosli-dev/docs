@@ -4,11 +4,13 @@ description: Create and manage personal API keys tied to your Kosli user account
 icon: "key"
 ---
 
-A personal API key authenticates as **you**. It inherits your permissions across every organization you belong to.
+A personal API key authenticates as **you**. It inherits your permissions across every organization you belong to, unless an organization refuses personal API keys.
 
 <Warning>
 For CI/CD pipelines and any other automation, use a [service account](/administration/authentication/service_accounts) instead. Service account keys are scoped to a single organization, have an explicit role, and produce cleaner audit trails.
 </Warning>
+
+An organization admin can [refuse personal API keys](/administration/authentication/service_accounts#refuse-personal-api-keys). Your personal keys then get HTTP `403` in that organization and keep working in your other organizations. Use a service account API key there instead.
 
 ## Create a personal API key
 
