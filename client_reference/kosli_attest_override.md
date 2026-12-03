@@ -96,6 +96,7 @@ These examples all assume that the flags  `--api-token`, `--org`, `--host`, (and
 kosli attest override 
 	--name yourAttestationName 
 	--reason "manual review failed" 
+	--original-attestation-type generic 
 	--new-compliance-status=false 
 
 ```
@@ -107,6 +108,7 @@ kosli attest override
 	--name yourAttestationName 
 	--reason "approved out-of-band" 
 	--original-attestation-type generic 
+	--new-compliance-status=true 
 
 ```
 </Accordion>
