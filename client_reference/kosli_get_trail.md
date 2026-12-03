@@ -77,12 +77,14 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
         "attestation_name": "pull-request",
         "attestation_type": "pull_request",
         "attestation_id": "60045efd-1851-45f4-9b27-5f7ae946",
-        "overridden_attestation_id": null,
+        "is_override": false,
+        "original_attestation_id": null,
         "status": "COMPLETE",
         "is_compliant": true,
         "unexpected": false,
         "type_mismatch": false,
-        "expected_attestation_type": null
+        "expected_attestation_type": null,
+        "overridden_attestation_id": null
       }
     ],
     "artifacts_statuses": {
@@ -96,100 +98,118 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
             "attestation_name": "provenance-facts",
             "attestation_type": "custom:provenance-facts",
             "attestation_id": "8753765c-0df9-421c-bfe3-c8aa1f8d",
-            "overridden_attestation_id": null,
+            "is_override": false,
+            "original_attestation_id": null,
             "status": "COMPLETE",
             "is_compliant": true,
             "unexpected": false,
             "type_mismatch": false,
-            "expected_attestation_type": null
+            "expected_attestation_type": null,
+            "overridden_attestation_id": null
           },
           {
             "attestation_name": "provenance-decision",
             "attestation_type": "system:decision",
             "attestation_id": "b0786932-6ff7-4359-bb20-1bb43671",
-            "overridden_attestation_id": null,
+            "is_override": false,
+            "original_attestation_id": null,
             "status": "COMPLETE",
             "is_compliant": true,
             "unexpected": false,
             "type_mismatch": false,
-            "expected_attestation_type": null
+            "expected_attestation_type": null,
+            "overridden_attestation_id": null
           },
           {
             "attestation_name": "sbom-facts",
             "attestation_type": "custom:sbom-facts",
             "attestation_id": "7d834d1e-e7de-4890-870c-a783053b",
-            "overridden_attestation_id": null,
+            "is_override": false,
+            "original_attestation_id": null,
             "status": "COMPLETE",
             "is_compliant": true,
             "unexpected": false,
             "type_mismatch": false,
-            "expected_attestation_type": null
+            "expected_attestation_type": null,
+            "overridden_attestation_id": null
           },
           {
             "attestation_name": "sbom-decision",
             "attestation_type": "system:decision",
             "attestation_id": "d37cd3aa-3909-4d0d-a8c3-0c623de1",
-            "overridden_attestation_id": null,
+            "is_override": false,
+            "original_attestation_id": null,
             "status": "COMPLETE",
             "is_compliant": true,
             "unexpected": false,
             "type_mismatch": false,
-            "expected_attestation_type": null
+            "expected_attestation_type": null,
+            "overridden_attestation_id": null
           },
           {
             "attestation_name": "snyk-container-scan",
             "attestation_type": "system:decision",
             "attestation_id": "2e01c56f-18f9-4e75-8b45-f7d5846e",
-            "overridden_attestation_id": null,
+            "is_override": false,
+            "original_attestation_id": null,
             "status": "COMPLETE",
             "is_compliant": true,
             "unexpected": false,
             "type_mismatch": false,
-            "expected_attestation_type": null
+            "expected_attestation_type": null,
+            "overridden_attestation_id": null
           },
           {
             "attestation_name": "rubocop-lint",
             "attestation_type": "junit",
             "attestation_id": "d81b5df8-7c67-42ce-b332-5f10aba5",
-            "overridden_attestation_id": null,
+            "is_override": false,
+            "original_attestation_id": null,
             "status": "COMPLETE",
             "is_compliant": true,
             "unexpected": false,
             "type_mismatch": false,
-            "expected_attestation_type": null
+            "expected_attestation_type": null,
+            "overridden_attestation_id": null
           },
           {
             "attestation_name": "sonarcloud-scan",
             "attestation_type": "sonar",
             "attestation_id": "c955d971-4600-4b45-950f-cd8b3642",
-            "overridden_attestation_id": null,
+            "is_override": false,
+            "original_attestation_id": null,
             "status": "COMPLETE",
             "is_compliant": true,
             "unexpected": false,
             "type_mismatch": false,
-            "expected_attestation_type": null
+            "expected_attestation_type": null,
+            "overridden_attestation_id": null
           },
           {
             "attestation_name": "unit-test",
             "attestation_type": "junit",
             "attestation_id": "084be09c-f101-4a29-985e-ee305d60",
-            "overridden_attestation_id": null,
+            "is_override": false,
+            "original_attestation_id": null,
             "status": "COMPLETE",
             "is_compliant": true,
             "unexpected": false,
             "type_mismatch": false,
-            "expected_attestation_type": null
+            "expected_attestation_type": null,
+            "overridden_attestation_id": null
           },
           {
             "attestation_name": "unit-test-coverage",
             "attestation_type": "generic",
             "attestation_id": "ede0b52b-d56e-474f-b04c-03e6be01",
-            "overridden_attestation_id": null,
+            "is_override": false,
+            "original_attestation_id": null,
             "status": "COMPLETE",
             "is_compliant": true,
             "unexpected": false,
             "type_mismatch": false,
-            "expected_attestation_type": null
+            "expected_attestation_type": null,
+            "overridden_attestation_id": null
           }
         ],
         "unexpected": false,

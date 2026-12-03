@@ -316,6 +316,7 @@
                 "client_reference/kosli_attest_in-toto",
                 "client_reference/kosli_attest_jira",
                 "client_reference/kosli_attest_junit",
+                "client_reference/kosli_attest_override",
                 "client_reference/kosli_attest_pullrequest_azure",
                 "client_reference/kosli_attest_pullrequest_bitbucket",
                 "client_reference/kosli_attest_pullrequest_github",
