@@ -30,6 +30,30 @@ rss: true
 
 <Update
   label="December 4, 2026"
+  id="personal-api-key-cutoff"
+  tags={["personal-api-key-cutoff"]}
+  description="Admins can now stop personal API keys issued before a date, or more than a number of days ago, from working in their organization."
+  rss={{
+    title: "Refuse personal API keys issued before a cut-off",
+    description: "Admins can now stop personal API keys issued before a date, or more than a number of days ago, from working in their organization.",
+    date: "2026-12-04"
+  }}
+>
+
+## Refuse personal API keys issued before a cut-off
+
+When members create new personal API keys, the old ones keep working until they expire or are deleted. An admin can now set a cut-off, so personal API keys issued before it stop working in your organization.
+
+Set the cut-off as a date or as a number of days, under **Settings → General**, in the **API keys** panel. A request made with an older key gets a `403` that asks the member to create a new key in the Kosli web app. Service account keys and signing in to the app aren't affected.
+
+A key created or rotated with another API key counts as issued when that key was. So an old key can't create a fresh one that gets past the cut-off.
+
+To get started, read [Refuse old personal API keys](/administration/authentication/service_accounts#refuse-old-personal-api-keys).
+
+</Update>
+
+<Update
+  label="December 4, 2026"
   id="attestation-override"
   tags={["attestation-override"]}
   description="Override the compliance of a single attestation with the Kosli CLI or API, with a recorded reason, while the original stays in the audit trail."
