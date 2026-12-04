@@ -42,7 +42,7 @@ rss: true
 
 ## Refuse personal API keys issued before a cut-off
 
-When members replace their personal API keys, the old keys keep working until they expire. An admin can now set a cut-off, so personal API keys issued before it stop working in your organization.
+When members create new personal API keys, the old ones keep working until they expire or are deleted. An admin can now set a cut-off, so personal API keys issued before it stop working in your organization.
 
 Set the cut-off as a date or as a number of days, under **Settings → General**, in the **API keys** panel. A request made with an older key gets a `403` that asks the member to create a new key in the Kosli web app. Service account keys and signing in to the app aren't affected.
 
