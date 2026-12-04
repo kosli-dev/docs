@@ -2,6 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Kosli Documentation",
+  "description": "Kosli records changes in software delivery and business processes as immutable audit trails and evaluates them against controls, so teams can prove compliance. These docs cover the Kosli CLI, API and Terraform provider, with tutorials, how-to guides and the policy reference.",
   "colors": {
     "primary": "#1C4BC6",
     "light": "#ABBDFF",
@@ -36,6 +37,21 @@
   "metadata": {
     "timestamp": true
   },
+  "seo": {
+    "organization": {
+      "name": "Kosli",
+      "url": "https://www.kosli.com",
+      "logo": "https://docs.kosli.com/logo/kosli-logo-light-main.svg"
+    }
+  },
+  "markdown": {
+    "instructions": [
+      "Append `.md` to any page URL to get the page as Markdown, for example https://docs.kosli.com/getting_started/install.md.",
+      "To search these docs, use the Kosli docs MCP server at https://docs.kosli.com/mcp.",
+      "For step-by-step task workflows, read https://docs.kosli.com/skill.md.",
+      "For exact CLI commands, flags and defaults, start at https://docs.kosli.com/client_reference/overview.md instead of guessing. The command pages are generated from the CLI source."
+    ]
+  },
   "favicon": "/favicon-32x32.png",
   "banner": {
     "content": "🌱 The docs have a new layout, grouped by what you're here to do.",
@@ -68,10 +84,13 @@
     "options": [
       "copy",
       "view",
+      "download-spec",
+      "assistant",
       "chatgpt",
       "claude",
       "perplexity",
       "mcp",
+      "add-mcp",
       "cursor",
       "vscode"
     ]
