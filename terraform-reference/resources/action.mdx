@@ -7,7 +7,7 @@ icon: "cube"
 Manages a Kosli action. Actions send notifications to webhooks, Slack and email when artifact or environment events occur in the monitored environments. At least one of `webhook_url`, `webhooks`, `slack_webhooks` or `emails` is required.
 
 <Note>
-Actions are identified internally by a server-assigned `number`. The `name` is used during import to look up the number.
+Actions are identified internally by a server-assigned `number`. The `name` is used during import to look up the number. The lookup matches environment actions only, so a flow action with the same name is never read or imported as this resource.
 </Note>
 
 Use this resource to configure automated notifications when environments change compliance state. An action can notify generic webhooks, Slack incoming webhooks and email addresses. See [Targets](#targets).

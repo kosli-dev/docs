@@ -8,6 +8,8 @@ Fetches details of an existing Kosli action.
 
 Use this data source to reference existing actions and access metadata such as the environments being monitored, the trigger types configured, and the notification targets.
 
+The data source looks up the action by name among environment actions only. A flow action with the same name is never returned.
+
 ## Example usage
 
 ```terraform
