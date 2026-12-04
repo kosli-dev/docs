@@ -156,6 +156,35 @@ It will not affect earlier records of compliance evaluations (e.g. in Environmen
 Attestations are append-only immutable records. You can report the same attestation multiple times, and each report will be recorded.
 However, only the latest version of the attestation is considered when evaluating compliance.
 
+### Overriding an attestation
+
+Sometimes a reported attestation's compliance status is wrong for your situation. For example, a Jira ticket was approved outside the tool, or a security scan fails on a finding your team has reviewed and accepted.
+Use [`kosli attest override`](/client_reference/kosli_attest_override) to set a new compliance status on the attestation and record why.
+The override becomes the newest attestation for that name, so Kosli uses its compliance status from then on.
+The original attestation stays in the audit trail, and the override records your reason alongside it.
+
+Pass the flow and trail, the attestation's `name` from the template, the type of the attestation you are overriding, the new compliance status, and your reason:
+
+```shell
+kosli attest override \
+    --flow backend-ci \
+    --trail $(git rev-parse HEAD) \
+    --name jira-ticket \
+    --original-attestation-type jira \
+    --new-compliance-status=true \
+    --reason "change approved out-of-band by the change advisory board"
+```
+
+`--flow`, `--trail`, `--name`, `--original-attestation-type`, `--new-compliance-status` and `--reason` are all required.
+To override an attestation on a specific artifact, identify the artifact with `--fingerprint` or with `--artifact-type` and the artifact name, as you do for other attestations.
+
+To override a [control decision](/tutorials/working_with_controls#recording-a-decision-against-a-control), set `--original-attestation-type` to `system:decision`.
+If the decision was never reported, also pass the control identifier with `--control`, so Kosli knows which control the override is for.
+`--control` is only allowed with `system:decision`.
+
+Overrides show up in the trail's [Events tab](/getting_started/trails#events-tab) with the other trail events.
+In [`kosli get trail`](/client_reference/kosli_get_trail) with `--output markdown`, an overridden attestation's status is marked `(override)`.
+
 ## Evidence Vault
 
 Along with attestations data, you can attach additional supporting evidence files. These will be securely stored in Kosli's **Evidence Vault** and can easily be retrieved when needed. Alternatively, you can store the evidence files in your own preferred storage and only attach links to it in the Kosli attestation.
