@@ -12,6 +12,8 @@ For CI/CD pipelines and any other automation, use a [service account](/administr
 
 An organization admin can [refuse personal API keys](/administration/authentication/service_accounts#refuse-personal-api-keys). Your personal keys then get HTTP `403` in that organization and keep working in your other organizations. Use a service account API key there instead.
 
+An admin can also [refuse personal API keys issued before a cut-off](/administration/authentication/service_accounts#refuse-old-personal-api-keys), such as a date or a number of days ago. Your older keys then get HTTP `403` in that organization, so create a new key from your **Profile** page.
+
 ## Create a personal API key
 
 <Steps>
@@ -68,6 +70,7 @@ When `--api-token` is itself a personal API key, these limits apply:
 
 - A key you create with it expires no later than that key, and is deleted along with it.
 - You can only rotate or delete that key and the keys created with it.
+- A key you create or rotate with it counts as issued when that key was, so it doesn't get past an organization's [personal key cut-off](/administration/authentication/service_accounts#refuse-old-personal-api-keys).
 
 To get a key that outlives the one you are using, create it from your **Profile** page. See [`kosli create api-key`](/client_reference/kosli_create_api-key), [`kosli rotate api-key`](/client_reference/kosli_rotate_api-key), [`kosli list api-keys`](/client_reference/kosli_list_api-keys), [`kosli get api-key`](/client_reference/kosli_get_api-key), and [`kosli delete api-key`](/client_reference/kosli_delete_api-key) for every flag.
 

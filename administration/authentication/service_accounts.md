@@ -129,7 +129,7 @@ The change takes effect immediately. Kosli rejects every request to the organiza
 Personal API keys are turned off for organization '<org>'. Use a service account API key instead.
 ```
 
-Before you refuse personal keys, move the CLI, CI pipelines and scripts that use them to service account keys. Personal keys keep working in the member's other organizations, and signing in to the Kosli app in a browser is not affected. To accept personal keys again, set **Personal API keys** back to **Accepted**.
+Before you refuse personal keys, move the CLI, CI pipelines and scripts that use them to service account keys. Personal keys keep working in the member's other organizations, and signing in to the Kosli app in a browser is not affected. To accept personal keys again, set **Personal API keys** back to **Accepted**, and in the **Accept personal API keys?** dialog, click **Accept personal keys**.
 
 The setting restricts which type of key works, not who holds one. A member who is allowed to manage service accounts can still create one and an API key for it.
 
@@ -140,6 +140,46 @@ curl -X PATCH \
   -H "Authorization: Bearer <<your-api-key>>" \
   -H "Content-Type: application/json" \
   -d '{"refuse_personal_api_keys": true}' \
+  https://app.kosli.com/api/v2/organizations/<<your-org-name>>/settings
+```
+
+## Refuse old personal API keys
+
+Instead of refusing all personal API keys, an admin can refuse only those issued before a cut-off. For example, after a key leaks, ask members to create new keys, then set a cut-off so the old keys stop working in the organization. This applies to shared organizations only. Set the cut-off in one of two ways:
+
+- **Issued on or after a date**: Kosli accepts keys issued from 00:00 UTC on that date. The date can be at most 60 days in the past.
+- **Issued no more than a number of days ago**: Kosli accepts keys issued within the last 1 to 3650 days. Each key stops working that many days after it was issued. Members then need to create a new key, or regenerate one, from their **Profile** page: rotating a key from the CLI keeps its issue date.
+
+<Steps>
+  <Step title="Open the general settings">
+    Sign in to Kosli as an admin and select the organization.
+    Navigate to **Settings → General**.
+  </Step>
+  <Step title="Turn the cut-off on">
+    In the **API keys** panel, set **Oldest personal key accepted** to **On**.
+  </Step>
+  <Step title="Set the cut-off and confirm">
+    In the **Turn on the cut-off?** dialog, choose **Issued on or after a date** or **Issued no more than a number of days ago**, and enter the date or number of days. The dialog opens on the saved cut-off, if there is one. Click **Save and turn on**.
+  </Step>
+</Steps>
+
+The cut-off takes effect immediately, including for the CLI and CI pipelines. Kosli rejects a request to the organization made with a personal API key issued before the cut-off with HTTP `403` and a message that says when the key was issued and asks the member to create a new key in the Kosli web app. Kosli also refuses a personal API key with no recorded issue date while the cut-off is on.
+
+A key's issue date is when its secret was issued:
+
+- A key you create or regenerate from your **Profile** page is issued at that moment.
+- A key created or rotated with another API key, for example with `kosli create api-key --personal` or `kosli rotate api-key --personal`, counts as issued when that API key was. A leaked key can't create a fresh key that gets past the cut-off.
+- During a rotation's grace period, the replaced secret keeps its own issue date.
+
+Service account keys and signing in to the Kosli app in a browser are not affected. To change the cut-off, click **Edit** next to **Oldest personal key accepted**, enter the new date or number of days, and click **Save**. While the cut-off is on, confirm the change in the **Apply this cut-off?** dialog by clicking **Apply cut-off**. To stop applying the cut-off, set **Oldest personal key accepted** to **Off**, and in the **Turn off the cut-off?** dialog, click **Turn off**. The saved cut-off stays and applies again when you turn it back on. If you also [refuse all personal API keys](#refuse-personal-api-keys), that setting takes precedence.
+
+To set the cut-off through the API, send `PATCH` to `/api/v2/organizations/<org>/settings` with an API key that has the Admin role. Set `personal_api_key_cutoff` to an object with exactly one of `issued_on_or_after` (a `YYYY-MM-DD` date) or `issued_within_days` (a whole number), and `personal_api_key_cutoff_enabled` to `true` or `false`. Fields you leave out keep their saved values. The API can replace a saved cut-off but not clear it, so send `"personal_api_key_cutoff_enabled": false` to stop applying it.
+
+```shell
+curl -X PATCH \
+  -H "Authorization: Bearer <<your-api-key>>" \
+  -H "Content-Type: application/json" \
+  -d '{"personal_api_key_cutoff": {"issued_within_days": 90}, "personal_api_key_cutoff_enabled": true}' \
   https://app.kosli.com/api/v2/organizations/<<your-org-name>>/settings
 ```
 
