@@ -49,7 +49,7 @@
       "Append `.md` to any page URL to get the page as Markdown, for example https://docs.kosli.com/getting_started/install.md.",
       "To search these docs, use the Kosli docs MCP server at https://docs.kosli.com/mcp.",
       "For step-by-step task workflows, read https://docs.kosli.com/skill.md.",
-      "For exact CLI commands, flags and defaults, read the pages under https://docs.kosli.com/client_reference/ instead of guessing. They are generated from the CLI source."
+      "For exact CLI commands, flags and defaults, start at https://docs.kosli.com/client_reference/overview.md instead of guessing. The command pages are generated from the CLI source."
     ]
   },
   "favicon": "/favicon-32x32.png",
