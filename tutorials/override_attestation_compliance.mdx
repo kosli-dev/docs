@@ -5,7 +5,9 @@ description: "Waive or revoke the compliance of a single attestation on a trail 
 
 Sometimes the compliance Kosli calculates for an attestation isn't the decision your organization stands behind. A security scan reports findings that your security team has accepted as false positives, or a review passed but the reviewer turns out not to be independent of the change. An override records that decision on the trail: it sets a new compliance status for one attestation, and stores who made it, when, and why.
 
-An override doesn't delete or edit the original attestation. Both stay in the trail's events, so the audit trail shows the original result and the decision that replaced it.
+<Note>
+An override doesn't delete or edit the original attestation. Kosli records the override as a new event on the trail, so the trail stays append-only. Both the original attestation and the override stay in the trail's events, and the audit trail shows the original result and the decision that replaced it.
+</Note>
 
 ## Who can override
 
