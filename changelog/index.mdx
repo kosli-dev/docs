@@ -4,6 +4,74 @@ description: "Release notes for Kosli products."
 rss: true
 ---
 
+<Update label="December 3, 2026" description="v2.62.1" tags={["CLI"]}>
+
+## Bug fixes
+
+- **Required override flag enforced**: `kosli attest override` now refuses to run without `--new-compliance-status` and lists every missing required flag in one error. The command's help examples now set all required flags, so they work when copied. See the [`kosli attest override` reference](/client_reference/kosli_attest_override).
+
+[View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.62.1)
+
+</Update>
+
+<Update label="December 3, 2026" description="v2.62.0" tags={["CLI"]}>
+
+## New features
+
+- **Override an attestation's compliance**: `kosli attest override` is now available to everyone. Use `--control` to override a decision attestation that was never reported, by naming its control. See [override an attestation's compliance](/tutorials/override_attestation_compliance) and the [`kosli attest override` reference](/client_reference/kosli_attest_override).
+
+## Updates
+
+- **Overrides in `kosli get trail`**: overridden attestations are marked "(override)", and the trail history lists each override with what it overrode and why. See the [`kosli get trail` reference](/client_reference/kosli_get_trail).
+
+## Bug fixes
+
+- **Large numbers sent exactly**: integers beyond 2^53 in `--user-data` files and in JSON or YAML `--attestation-data` files are now sent exactly as written instead of being rounded. YAML integers beyond 64 bits are now accepted too.
+
+[View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.62.0)
+
+</Update>
+
+<Update label="December 1, 2026" description="v0.14.2" tags={["Terraform Provider"]}>
+
+## Bug fixes
+
+- **Resources archived outside Terraform**: `kosli_environment`, `kosli_logical_environment` and `kosli_custom_attestation_type` now drop out of state when the object has been archived outside Terraform, instead of failing every plan, apply and destroy. A create or update that reuses an archived attestation type's name now explains that the name can't be reused. See the [`kosli_custom_attestation_type` reference](/terraform-reference/resources/custom_attestation_type).
+- **Provider `timeout` validation**: a `timeout` below 1 is now reported by `terraform validate` against the `timeout` attribute, instead of failing every plan with an API client error. A `timeout` that is unknown during plan now uses the default.
+
+[View on GitHub](https://github.com/kosli-dev/terraform-provider-kosli/releases/tag/v0.14.2)
+
+</Update>
+
+<Update label="December 1, 2026" description="v2.61.1" tags={["CLI"]}>
+
+## New features
+
+- **YAML attestation data**: `kosli attest custom --attestation-data` now accepts `.yaml` and `.yml` files and converts them to JSON before sending. Add `--attestation-data-as-list` to send a multi-document YAML file, such as a Backstage catalog, as a list with one item per document. See the [`kosli attest custom` reference](/client_reference/kosli_attest_custom).
+
+[View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.61.1)
+
+</Update>
+
+<Update label="November 30, 2026" description="v2.61.0" tags={["CLI"]}>
+
+## Breaking changes
+
+- **HTTPS required for `--host`**: the CLI now refuses a `--host` (or `KOSLI_HOST`, or config file host) that doesn't start with `https://`, so your API token is never sent in clear text. `http://` is still accepted for localhost and loopback addresses, but not together with `--http-proxy`. A host with no scheme is refused too. See the [`kosli` global flags](/client_reference/kosli).
+
+## New features
+
+- **List a trail's events**: `kosli list trail-events` (alias `te`) lists the events on a trail, with cursor-based paging through `--after`, `--before`, `--page-limit` and `--sort`. See the [`kosli list trail-events` reference](/client_reference/kosli_list_trail-events).
+- **Attest without commit info**: `--no-commit-info` on the attestation commands sends an attestation without commit info and without the repository info defaulted from the CI environment. Use it when the attesting job runs in a different repository from the one the trail belongs to. See [attest to a trail from another repository](/integrations/ci_cd#attest-to-a-trail-from-another-repository).
+
+## Bug fixes
+
+- With several comma-separated hosts, warnings and deprecation notices now go to stderr instead of corrupting `--output json` on stdout.
+
+[View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.61.0)
+
+</Update>
+
 <Update label="November 26, 2026" description="v0.14.1" tags={["Terraform Provider"]}>
 
 ## Updates
