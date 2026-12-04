@@ -29,6 +29,30 @@ rss: true
 */}
 
 <Update
+  label="December 4, 2026"
+  id="attestation-override"
+  tags={["attestation-override"]}
+  description="Override the compliance of a single attestation with the Kosli CLI or API, with a recorded reason, while the original stays in the audit trail."
+  rss={{
+    title: "Override an attestation's compliance",
+    description: "Override the compliance of a single attestation with the Kosli CLI or API, with a recorded reason, while the original stays in the audit trail.",
+    date: "2026-12-04"
+  }}
+>
+
+## Override an attestation's compliance
+
+Sometimes the compliance Kosli calculates for an attestation isn't the decision your organization stands behind. A security scan reports findings your security team has accepted as false positives, or a review passed but the reviewer wasn't independent of the change.
+
+You can now record that decision with the [`kosli attest override`](/client_reference/kosli_attest_override) command, available from CLI v2.62.0, or with the override API endpoint. An override sets a new compliance status for one attestation on a trail, including a control decision, and stores who made it, when, and why.
+
+An override doesn't delete or edit the original attestation. Kosli records it as a new event, so the trail stays append-only. The trail's Events tab shows the original result and the decision that replaced it.
+
+To get started, follow [Override an attestation's compliance](/tutorials/override_attestation_compliance).
+
+</Update>
+
+<Update
   label="November 26, 2026"
   id="controls-ga"
   tags={["controls-ga"]}
