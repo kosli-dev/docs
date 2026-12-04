@@ -180,6 +180,7 @@ To override an attestation on a specific artifact, identify the artifact with `-
 
 To override a [control decision](/tutorials/working_with_controls#recording-a-decision-against-a-control), set `--original-attestation-type` to `system:decision`.
 If the decision was never reported, also pass the control identifier with `--control`, so Kosli knows which control the override is for.
+For a decision, `--name` is the name the decision is recorded under: the `--name` passed to `kosli evaluate policy`, which defaults to `<control>-decision`.
 `--control` is only allowed with `system:decision`.
 
 Overrides show up in the trail's [Events tab](/getting_started/trails#events-tab) with the other trail events.
