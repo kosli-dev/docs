@@ -12,6 +12,8 @@ For CI/CD pipelines and any other automation, use a [service account](/administr
 
 An organization admin can [refuse personal API keys](/administration/authentication/service_accounts#refuse-personal-api-keys). Your personal keys then get HTTP `403` in that organization and keep working in your other organizations. Use a service account API key there instead.
 
+An admin can also [refuse personal API keys issued before a cut-off](/administration/authentication/service_accounts#refuse-old-personal-api-keys), such as a date or a number of days ago. Your older keys then get HTTP `403` in that organization, so create a new key from your **Profile** page.
+
 ## Create a personal API key
 
 <Steps>
