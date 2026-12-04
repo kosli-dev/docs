@@ -156,6 +156,25 @@ It will not affect earlier records of compliance evaluations (e.g. in Environmen
 Attestations are append-only immutable records. You can report the same attestation multiple times, and each report will be recorded.
 However, only the latest version of the attestation is considered when evaluating compliance.
 
+### Overriding an attestation
+
+Sometimes a reported attestation's compliance status isn't the decision your organization stands behind. For example, a security scan fails on a finding your security team has accepted.
+Use [`kosli attest override`](/client_reference/kosli_attest_override) to set a new compliance status on the attestation and record why.
+The override becomes the newest attestation for that name, so Kosli uses its compliance status from then on.
+The original attestation stays in the audit trail, and the override records your reason alongside it.
+
+```shell
+kosli attest override \
+    --flow backend-ci \
+    --trail $(git rev-parse HEAD) \
+    --name jira-ticket \
+    --original-attestation-type jira \
+    --new-compliance-status=true \
+    --reason "change approved out-of-band by the change advisory board"
+```
+
+See [Override an attestation's compliance](/tutorials/override_attestation_compliance) for overriding attestations on artifacts and control decisions, the API, and how overrides show up in the audit trail.
+
 ## Evidence Vault
 
 Along with attestations data, you can attach additional supporting evidence files. These will be securely stored in Kosli's **Evidence Vault** and can easily be retrieved when needed. Alternatively, you can store the evidence files in your own preferred storage and only attach links to it in the Kosli attestation.
