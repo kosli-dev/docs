@@ -70,7 +70,7 @@ kosli diff snapshots aws-beta aws-prod --output=json
 ```json
 {
   "snappish1": {
-    "snapshot_id": "aws-beta#9021",
+    "snapshot_id": "aws-beta#9040",
     "artifacts": [
       {
         "fingerprint": "258949b0f1344283f271c2477ee02ae6aa2856d6238556759d4bf5699d928646",
@@ -78,6 +78,14 @@ kosli diff snapshots aws-beta aws-prod --output=json
         "most_recent_timestamp": 1796117791,
         "flow": "dashboard-ci",
         "commit_url": "https://github.com/cyber-dojo/web/commit/e1815634cf9e6279c2df7acf527db5ca034ac3cc",
+        "instance_count": 1
+      },
+      {
+        "fingerprint": "4186e5fee10d23477204620e10828785bc4294e41c15fad60612f6f73cd78ad5",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/languages-start-points:fd84e81@sha256:4186e5fee10d23477204620e10828785bc4294e41c15fad60612f6f73cd78ad5",
+        "most_recent_timestamp": 1796492708,
+        "flow": "languages-start-points-ci",
+        "commit_url": "https://github.com/cyber-dojo/languages-start-points/commit/fd84e81e5ec0ea1d58072e2cf0976f90d3753b39",
         "instance_count": 1
       },
       {
@@ -123,7 +131,7 @@ kosli diff snapshots aws-beta aws-prod --output=json
     ]
   },
   "snappish2": {
-    "snapshot_id": "aws-prod#5671",
+    "snapshot_id": "aws-prod#5684",
     "artifacts": [
       {
         "fingerprint": "190c8fe875865d44caedea787e083c4abdfb9c4457d5d9693f93dda8224459b6",
@@ -163,6 +171,14 @@ kosli diff snapshots aws-beta aws-prod --output=json
         "most_recent_timestamp": 1796045679,
         "flow": "spooler-ci",
         "commit_url": "https://github.com/cyber-dojo/spooler/commit/fd8d7f25ea6a1170afe7545f632ff8863bdb0690",
+        "instance_count": 1
+      },
+      {
+        "fingerprint": "f872399b60ad6c1874390585f58cf4eeb18debec89aa90273ac30e3261be0bca",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/languages-start-points:c843146@sha256:f872399b60ad6c1874390585f58cf4eeb18debec89aa90273ac30e3261be0bca",
+        "most_recent_timestamp": 1796045801,
+        "flow": "languages-start-points-ci",
+        "commit_url": "https://github.com/cyber-dojo/languages-start-points/commit/c8431462fd30460bd700d24c61be791721e44c70",
         "instance_count": 1
       },
       {
@@ -210,14 +226,6 @@ kosli diff snapshots aws-beta aws-prod --output=json
         "most_recent_timestamp": 1796045432,
         "flow": "custom-start-points-ci",
         "commit_url": "https://github.com/cyber-dojo/custom-start-points/commit/9efb32ea9284ce621603fd8c38f645c486743fad",
-        "instance_count": 1
-      },
-      {
-        "fingerprint": "f872399b60ad6c1874390585f58cf4eeb18debec89aa90273ac30e3261be0bca",
-        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/languages-start-points:c843146@sha256:f872399b60ad6c1874390585f58cf4eeb18debec89aa90273ac30e3261be0bca",
-        "most_recent_timestamp": 1796045801,
-        "flow": "languages-start-points-ci",
-        "commit_url": "https://github.com/cyber-dojo/languages-start-points/commit/c8431462fd30460bd700d24c61be791721e44c70",
         "instance_count": 1
       }
     ]
