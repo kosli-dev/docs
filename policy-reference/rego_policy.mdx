@@ -72,12 +72,12 @@ A bundle holds at most 100 files and 1 MiB. A data file cannot write `data.param
 
 [Ergo](https://ergo.kosli.com) is a single Rego file, `ergo.rego`, that evaluates requirements written in YAML. A policy written with Ergo is three files in one bundle:
 
-- `ergo.rego`, the library, downloaded from a pinned [Ergo release](https://github.com/kosli-dev/ergo/releases), such as `https://github.com/kosli-dev/ergo/releases/download/rego-v0.8.0/ergo.rego`. The `ergo_spec` in the YAML must match the release: `rego-v0.8.0` reads `ergo_spec: v0.8`. Ergo is still in `0.x`, so a new minor version can break existing policies. Read Ergo's [upgrade notes](https://github.com/kosli-dev/ergo/blob/main/spec/CHANGELOG.md) before you move a policy to a newer release.
+- `ergo.rego`, the library, downloaded from a pinned [Ergo release](https://github.com/kosli-dev/ergo/releases), such as `https://github.com/kosli-dev/ergo/releases/download/rego-v0.9.0/ergo.rego`. The `ergo_spec` in the YAML must match the release: `rego-v0.9.0` reads `ergo_spec: v0.9`. Ergo is still in `0.x`, so a new minor version can break existing policies. Read Ergo's [upgrade notes](https://github.com/kosli-dev/ergo/blob/main/spec/CHANGELOG.md) before you move a policy to a newer release.
 - A `*.ergo.yaml` file with the subjects and requirements. Kosli loads it into `data`.
 - A `.rego` file in the policy package that hands the requirements to Ergo and declares `allow`.
 
 ```yaml policy.ergo.yaml
-ergo_spec: v0.8
+ergo_spec: v0.9
 subjects:
   pull request attestation:
     from: trail.compliance_status.attestations_statuses named by $params.pr_attestation_name
@@ -397,7 +397,7 @@ Allows only when every trail in `input.trails` has a compliant pull request atte
     Use the `policy.rego` from [Writing policies with Ergo](#writing-policies-with-ergo) unchanged, with this YAML beside it:
 
     ```yaml policy.ergo.yaml
-    ergo_spec: v0.8
+    ergo_spec: v0.9
     subjects:
       trail:
         from: trails
