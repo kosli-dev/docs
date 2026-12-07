@@ -126,14 +126,14 @@ The example below decides `RCTL-043` with the simplest possible check: the trail
 
     ```bash
     curl -L --create-dirs -o lib/ergo.rego \
-        https://github.com/kosli-dev/ergo/releases/download/rego-v0.8.0/ergo.rego
+        https://github.com/kosli-dev/ergo/releases/download/rego-v0.9.0/ergo.rego
     mkdir rctl-043
     ```
 
     Write the requirements in `rctl-043/policy.ergo.yaml`. Kosli loads `*.ergo.yaml` files into `data`, so the policy can read them:
 
     ```yaml rctl-043/policy.ergo.yaml
-    ergo_spec: v0.8
+    ergo_spec: v0.9
     description: The trail has a compliant pull request attestation
     subjects:
       pull request attestation:
