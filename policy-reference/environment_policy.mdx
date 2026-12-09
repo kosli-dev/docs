@@ -117,6 +117,12 @@ if: ${{ flow.tags.risk-level == "high" and matches(artifact.name, "^prod:.*") }}
 
 Parentheses control precedence: `${{ flow.name == 'prod' and (flow.tags.team == "a" or artifact.name == 'svc') }}`.
 
+### Bare values
+
+A value used on its own as a condition, such as `${{ flow.tags.waived }}`, is false when it is missing, empty, or one of `false`, `f`, `no`, `n`, `off` or `0` in any case. Any other value is true.
+
+Prefer an explicit check, which says what you mean: `${{ flow.tags.waived == "true" }}` to match a value, or `${{ exists(flow.tags.waived) }}` to check that a tag is set.
+
 ### Contexts
 
 <ParamField path="flow" type="object">
