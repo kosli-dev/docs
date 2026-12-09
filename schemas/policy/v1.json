@@ -40,7 +40,7 @@
     },
     "PolicyArtifacts": {
       "additionalProperties": false,
-      "description": "Rules for artifacts in an environment snapshot. Omitted keys use server defaults (provenance/trail-compliance: required false, empty exceptions; attestations: []).",
+      "description": "Rules for artifacts in an environment snapshot. Omitted keys use server defaults\n(provenance/trail-compliance: required false, empty exceptions; attestations:\n[]).",
       "properties": {
         "provenance": {
           "$ref": "#/$defs/BooleanRule",
@@ -69,7 +69,7 @@
       "type": "object"
     },
     "PolicyExpression": {
-      "description": "Boolean expression evaluated against flow/artifact context. In YAML this is often written as a string wrapped in ${{ ... }}. A missing (None) context value matches nothing in matches(), the ordering comparisons (<, >, <=, >=) or `in`. matches() and the ordering comparisons return false if either operand is missing. `in` is a list-membership test: it returns false unless its right-hand side is a list containing the left-hand value. `!=` against a missing value is true. The ordering comparisons compare two numbers numerically (an optional `-`, digits, and an optional `.` followed by digits, such as 10 or -1.5) and anything else as text. When exactly one side is a number the comparison has no answer, and the rule it belongs to is treated as required: an `if` condition applies and an exception does not waive.",
+      "description": "Boolean expression evaluated against flow/artifact context. In YAML this is\noften written as a string wrapped in ${{ ... }}. A missing (None) context value\nmatches nothing in matches(), the ordering comparisons (<, >, <=, >=) or `in`.\nmatches() and the ordering comparisons return false if either operand is missing.\n`in` is a list-membership test: it returns false unless its right-hand side is a\nlist containing the left-hand value. `!=` against a missing value is true. The\nordering comparisons compare two numbers numerically (an optional `-`, digits, and\nan optional `.` followed by digits, such as 10 or -1.5) and anything else as text.\nWhen exactly one side is a number the comparison has no answer, and the rule it\nbelongs to is treated as required: an `if` condition applies and an exception does\nnot waive.",
       "properties": {
         "text": {
           "title": "Text",
