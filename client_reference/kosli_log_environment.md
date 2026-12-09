@@ -76,11 +76,49 @@ kosli log environment aws-prod --output=json
 [
   {
     "environment_name": "aws-prod",
-    "snapshot_index": 5684,
+    "snapshot_index": 5686,
+    "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/creator:f1e01c2@sha256:190c8fe875865d44caedea787e083c4abdfb9c4457d5d9693f93dda8224459b6",
+    "sha256": "190c8fe875865d44caedea787e083c4abdfb9c4457d5d9693f93dda8224459b6",
+    "description": "1 instance changed",
+    "reported_at": 1796732760.2800906,
+    "pipeline": "creator-ci",
+    "deployments": [],
+    "flows": [
+      {
+        "flow_name": "creator-ci",
+        "deployments": null
+      },
+      {
+        "flow_name": "production-promotion",
+        "deployments": null
+      },
+      {
+        "flow_name": "snyk-aws-prod-per-artifact",
+        "deployments": null
+      }
+    ],
+    "artifact_compliance": true,
+    "snapshot_compliance": true,
+    "type": "changed",
+    "code_diff": "https://github.com/cyber-dojo/web/compare/2bf36429ac734ade22e72033fa3d663080b53b82...f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+    "_links": {
+      "artifact": {
+        "self": "https://app.kosli.com/api/v2/artifacts/cyber-dojo/creator-ci/fingerprint/190c8fe875865d44caedea787e083c4abdfb9c4457d5d9693f93dda8224459b6",
+        "html": "https://app.kosli.com/cyber-dojo/flows/creator-ci/artifacts/190c8fe875865d44caedea787e083c4abdfb9c4457d5d9693f93dda8224459b6?artifact_id=6b246ed9-1e98-440a-a5cb-71d87e4e"
+      },
+      "snapshot": {
+        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5686",
+        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5686"
+      }
+    }
+  },
+  {
+    "environment_name": "aws-prod",
+    "snapshot_index": 5686,
     "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/differ:fef1256@sha256:249602ddeee044dd8235458ab5c9b91f12633cf919e2af1255d83255cb7b4547",
     "sha256": "249602ddeee044dd8235458ab5c9b91f12633cf919e2af1255d83255cb7b4547",
     "description": "1 instance changed",
-    "reported_at": 1796639760.1874588,
+    "reported_at": 1796732760.2800906,
     "pipeline": "differ-ci",
     "deployments": [],
     "flows": [
@@ -93,11 +131,11 @@ kosli log environment aws-prod --output=json
         "deployments": null
       },
       {
-        "flow_name": "snyk-aws-prod-per-artifact",
+        "flow_name": "snyk-aws-beta-per-artifact",
         "deployments": null
       },
       {
-        "flow_name": "snyk-aws-beta-per-artifact",
+        "flow_name": "snyk-aws-prod-per-artifact",
         "deployments": null
       }
     ],
@@ -111,18 +149,18 @@ kosli log environment aws-prod --output=json
         "html": "https://app.kosli.com/cyber-dojo/flows/differ-ci/artifacts/249602ddeee044dd8235458ab5c9b91f12633cf919e2af1255d83255cb7b4547?artifact_id=2033353f-b6ee-46a0-9bb7-29fee8d5"
       },
       "snapshot": {
-        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5684",
-        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5684"
+        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5686",
+        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5686"
       }
     }
   },
   {
     "environment_name": "aws-prod",
-    "snapshot_index": 5684,
+    "snapshot_index": 5686,
     "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/exercises-start-points:0f0ac60@sha256:434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
     "sha256": "434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
     "description": "1 instance changed",
-    "reported_at": 1796639760.1874588,
+    "reported_at": 1796732760.2800906,
     "pipeline": "exercises-start-points-ci",
     "deployments": [],
     "flows": [
@@ -153,18 +191,18 @@ kosli log environment aws-prod --output=json
         "html": "https://app.kosli.com/cyber-dojo/flows/exercises-start-points-ci/artifacts/434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666?artifact_id=cdf91f00-87d1-4ed9-a8e7-fb7227ce"
       },
       "snapshot": {
-        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5684",
-        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5684"
+        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5686",
+        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5686"
       }
     }
   },
   {
     "environment_name": "aws-prod",
-    "snapshot_index": 5684,
+    "snapshot_index": 5686,
     "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/nginx:fa3bec6@sha256:56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
     "sha256": "56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
     "description": "1 instance changed",
-    "reported_at": 1796639760.1874588,
+    "reported_at": 1796732760.2800906,
     "pipeline": "nginx-ci",
     "deployments": [],
     "flows": [
@@ -187,7 +225,7 @@ kosli log environment aws-prod --output=json
     ],
     "artifact_compliance": true,
     "snapshot_compliance": true,
-    "type": "updated-provenance",
+    "type": "changed",
     "code_diff": "https://github.com/cyber-dojo/nginx/compare/a173ddba4169059477911c4fa0c73674407712a5...fa3bec61816437f32d8f1ee86728de7addec9641",
     "_links": {
       "artifact": {
@@ -195,18 +233,18 @@ kosli log environment aws-prod --output=json
         "html": "https://app.kosli.com/cyber-dojo/flows/nginx-ci/artifacts/56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2?artifact_id=456327ba-a3de-4a51-bfd2-e64ccd28"
       },
       "snapshot": {
-        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5684",
-        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5684"
+        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5686",
+        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5686"
       }
     }
   },
   {
     "environment_name": "aws-prod",
-    "snapshot_index": 5684,
+    "snapshot_index": 5686,
     "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/custom-start-points:9efb32e@sha256:79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
     "sha256": "79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
     "description": "1 instance changed",
-    "reported_at": 1796639760.1874588,
+    "reported_at": 1796732760.2800906,
     "pipeline": "custom-start-points-ci",
     "deployments": [],
     "flows": [
@@ -219,11 +257,11 @@ kosli log environment aws-prod --output=json
         "deployments": null
       },
       {
-        "flow_name": "snyk-aws-prod-per-artifact",
+        "flow_name": "snyk-aws-beta-per-artifact",
         "deployments": null
       },
       {
-        "flow_name": "snyk-aws-beta-per-artifact",
+        "flow_name": "snyk-aws-prod-per-artifact",
         "deployments": null
       }
     ],
@@ -237,56 +275,18 @@ kosli log environment aws-prod --output=json
         "html": "https://app.kosli.com/cyber-dojo/flows/custom-start-points-ci/artifacts/79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9?artifact_id=dc4c57be-0eb4-4ae0-9fb4-605ef817"
       },
       "snapshot": {
-        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5684",
-        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5684"
+        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5686",
+        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5686"
       }
     }
   },
   {
     "environment_name": "aws-prod",
-    "snapshot_index": 5683,
-    "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/creator:f1e01c2@sha256:190c8fe875865d44caedea787e083c4abdfb9c4457d5d9693f93dda8224459b6",
-    "sha256": "190c8fe875865d44caedea787e083c4abdfb9c4457d5d9693f93dda8224459b6",
-    "description": "1 instance changed",
-    "reported_at": 1796639642.9449525,
-    "pipeline": "creator-ci",
-    "deployments": [],
-    "flows": [
-      {
-        "flow_name": "creator-ci",
-        "deployments": null
-      },
-      {
-        "flow_name": "production-promotion",
-        "deployments": null
-      },
-      {
-        "flow_name": "snyk-aws-prod-per-artifact",
-        "deployments": null
-      }
-    ],
-    "artifact_compliance": true,
-    "snapshot_compliance": true,
-    "type": "changed",
-    "code_diff": "https://github.com/cyber-dojo/web/compare/2bf36429ac734ade22e72033fa3d663080b53b82...f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
-    "_links": {
-      "artifact": {
-        "self": "https://app.kosli.com/api/v2/artifacts/cyber-dojo/creator-ci/fingerprint/190c8fe875865d44caedea787e083c4abdfb9c4457d5d9693f93dda8224459b6",
-        "html": "https://app.kosli.com/cyber-dojo/flows/creator-ci/artifacts/190c8fe875865d44caedea787e083c4abdfb9c4457d5d9693f93dda8224459b6?artifact_id=6b246ed9-1e98-440a-a5cb-71d87e4e"
-      },
-      "snapshot": {
-        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5683",
-        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5683"
-      }
-    }
-  },
-  {
-    "environment_name": "aws-prod",
-    "snapshot_index": 5683,
+    "snapshot_index": 5686,
     "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:f1e01c2@sha256:93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
     "sha256": "93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
     "description": "3 instances changed",
-    "reported_at": 1796639642.9449525,
+    "reported_at": 1796732760.2800906,
     "pipeline": "web-ci",
     "deployments": [],
     "flows": [
@@ -313,18 +313,18 @@ kosli log environment aws-prod --output=json
         "html": "https://app.kosli.com/cyber-dojo/flows/web-ci/artifacts/93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed?artifact_id=4123fc58-2066-47cb-818e-8d6a9dfe"
       },
       "snapshot": {
-        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5683",
-        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5683"
+        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5686",
+        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5686"
       }
     }
   },
   {
     "environment_name": "aws-prod",
-    "snapshot_index": 5683,
+    "snapshot_index": 5686,
     "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:f1e01c2@sha256:a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
     "sha256": "a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
     "description": "1 instance changed",
-    "reported_at": 1796639642.9449525,
+    "reported_at": 1796732760.2800906,
     "pipeline": "dashboard-ci",
     "deployments": [],
     "flows": [
@@ -351,18 +351,94 @@ kosli log environment aws-prod --output=json
         "html": "https://app.kosli.com/cyber-dojo/flows/dashboard-ci/artifacts/a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb?artifact_id=a33b5676-9f42-4652-b20c-d65b31a8"
       },
       "snapshot": {
-        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5683",
-        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5683"
+        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5686",
+        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5686"
       }
     }
   },
   {
     "environment_name": "aws-prod",
-    "snapshot_index": 5683,
+    "snapshot_index": 5686,
+    "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/runner:37c1a58@sha256:a58e61ad43754c9b7c1b31056b450a7c4c15122074b0af54eaf2f547ebe61d39",
+    "sha256": "a58e61ad43754c9b7c1b31056b450a7c4c15122074b0af54eaf2f547ebe61d39",
+    "description": "3 instances changed",
+    "reported_at": 1796732760.2800906,
+    "pipeline": "runner-ci",
+    "deployments": [],
+    "flows": [
+      {
+        "flow_name": "runner-ci",
+        "deployments": null
+      },
+      {
+        "flow_name": "production-promotion",
+        "deployments": null
+      },
+      {
+        "flow_name": "snyk-aws-prod-per-artifact",
+        "deployments": null
+      }
+    ],
+    "artifact_compliance": true,
+    "snapshot_compliance": true,
+    "type": "changed",
+    "code_diff": "https://github.com/cyber-dojo/runner/compare/a0ffbb8fbf36be8100c9aa11a00cadfe9231c81d...37c1a581c652d9ef017db662f3c8a4b201b71c09",
+    "_links": {
+      "artifact": {
+        "self": "https://app.kosli.com/api/v2/artifacts/cyber-dojo/runner-ci/fingerprint/a58e61ad43754c9b7c1b31056b450a7c4c15122074b0af54eaf2f547ebe61d39",
+        "html": "https://app.kosli.com/cyber-dojo/flows/runner-ci/artifacts/a58e61ad43754c9b7c1b31056b450a7c4c15122074b0af54eaf2f547ebe61d39?artifact_id=e86402dc-287f-4e6b-951f-32dd8219"
+      },
+      "snapshot": {
+        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5686",
+        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5686"
+      }
+    }
+  },
+  {
+    "environment_name": "aws-prod",
+    "snapshot_index": 5686,
+    "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/spooler:fd8d7f2@sha256:f118acad38e2aa39a0b46c2776f75bfc88ac776c46493d686ab58d21d2d86271",
+    "sha256": "f118acad38e2aa39a0b46c2776f75bfc88ac776c46493d686ab58d21d2d86271",
+    "description": "1 instance changed",
+    "reported_at": 1796732760.2800906,
+    "pipeline": "spooler-ci",
+    "deployments": [],
+    "flows": [
+      {
+        "flow_name": "spooler-ci",
+        "deployments": null
+      },
+      {
+        "flow_name": "production-promotion",
+        "deployments": null
+      },
+      {
+        "flow_name": "snyk-aws-prod-per-artifact",
+        "deployments": null
+      }
+    ],
+    "artifact_compliance": true,
+    "snapshot_compliance": true,
+    "type": "changed",
+    "code_diff": "https://github.com/cyber-dojo/spooler/compare/c15feb2710922b82ec50d2cf131da532e09e7dc9...fd8d7f25ea6a1170afe7545f632ff8863bdb0690",
+    "_links": {
+      "artifact": {
+        "self": "https://app.kosli.com/api/v2/artifacts/cyber-dojo/spooler-ci/fingerprint/f118acad38e2aa39a0b46c2776f75bfc88ac776c46493d686ab58d21d2d86271",
+        "html": "https://app.kosli.com/cyber-dojo/flows/spooler-ci/artifacts/f118acad38e2aa39a0b46c2776f75bfc88ac776c46493d686ab58d21d2d86271?artifact_id=2e615f41-ee3c-467a-8327-bbf51509"
+      },
+      "snapshot": {
+        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5686",
+        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5686"
+      }
+    }
+  },
+  {
+    "environment_name": "aws-prod",
+    "snapshot_index": 5686,
     "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/languages-start-points:c843146@sha256:f872399b60ad6c1874390585f58cf4eeb18debec89aa90273ac30e3261be0bca",
     "sha256": "f872399b60ad6c1874390585f58cf4eeb18debec89aa90273ac30e3261be0bca",
     "description": "1 instance changed",
-    "reported_at": 1796639642.9449525,
+    "reported_at": 1796732760.2800906,
     "pipeline": "languages-start-points-ci",
     "deployments": [],
     "flows": [
@@ -393,31 +469,27 @@ kosli log environment aws-prod --output=json
         "html": "https://app.kosli.com/cyber-dojo/flows/languages-start-points-ci/artifacts/f872399b60ad6c1874390585f58cf4eeb18debec89aa90273ac30e3261be0bca?artifact_id=7802ed23-091b-46dc-8e74-bd4e3999"
       },
       "snapshot": {
-        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5683",
-        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5683"
+        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5686",
+        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5686"
       }
     }
   },
   {
     "environment_name": "aws-prod",
-    "snapshot_index": 5682,
-    "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/differ:fef1256@sha256:249602ddeee044dd8235458ab5c9b91f12633cf919e2af1255d83255cb7b4547",
-    "sha256": "249602ddeee044dd8235458ab5c9b91f12633cf919e2af1255d83255cb7b4547",
+    "snapshot_index": 5686,
+    "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/saver:b8e67bc@sha256:fc96b29e640b88dc57d0afdf6051e9758b357662349cec2252a441c5df9de4f5",
+    "sha256": "fc96b29e640b88dc57d0afdf6051e9758b357662349cec2252a441c5df9de4f5",
     "description": "1 instance changed",
-    "reported_at": 1796639580.6263714,
-    "pipeline": "differ-ci",
+    "reported_at": 1796732760.2800906,
+    "pipeline": "saver-ci",
     "deployments": [],
     "flows": [
       {
-        "flow_name": "differ-ci",
+        "flow_name": "saver-ci",
         "deployments": null
       },
       {
         "flow_name": "production-promotion",
-        "deployments": null
-      },
-      {
-        "flow_name": "snyk-aws-beta-per-artifact",
         "deployments": null
       },
       {
@@ -427,26 +499,26 @@ kosli log environment aws-prod --output=json
     ],
     "artifact_compliance": true,
     "snapshot_compliance": true,
-    "type": "updated-provenance",
-    "code_diff": "https://github.com/cyber-dojo/differ/compare/0191adf5ea7d0698482162d4eaa8b41d2c5aa7c6...fef125685db7b8031c7b5b49280bbf9051abd74e",
+    "type": "changed",
+    "code_diff": "https://github.com/cyber-dojo/saver/compare/b3940c267183bbcee441756523576162575f8e01...b8e67bc3fdb8914bc28af4006c13a36cc8ec19c8",
     "_links": {
       "artifact": {
-        "self": "https://app.kosli.com/api/v2/artifacts/cyber-dojo/differ-ci/fingerprint/249602ddeee044dd8235458ab5c9b91f12633cf919e2af1255d83255cb7b4547",
-        "html": "https://app.kosli.com/cyber-dojo/flows/differ-ci/artifacts/249602ddeee044dd8235458ab5c9b91f12633cf919e2af1255d83255cb7b4547?artifact_id=2033353f-b6ee-46a0-9bb7-29fee8d5"
+        "self": "https://app.kosli.com/api/v2/artifacts/cyber-dojo/saver-ci/fingerprint/fc96b29e640b88dc57d0afdf6051e9758b357662349cec2252a441c5df9de4f5",
+        "html": "https://app.kosli.com/cyber-dojo/flows/saver-ci/artifacts/fc96b29e640b88dc57d0afdf6051e9758b357662349cec2252a441c5df9de4f5?artifact_id=2e3eb6d1-63fe-46e3-88fe-716bf4dd"
       },
       "snapshot": {
-        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5682",
-        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5682"
+        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5686",
+        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5686"
       }
     }
   },
   {
     "environment_name": "aws-prod",
-    "snapshot_index": 5682,
+    "snapshot_index": 5685,
     "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/exercises-start-points:0f0ac60@sha256:434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
     "sha256": "434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
     "description": "1 instance changed",
-    "reported_at": 1796639580.6263714,
+    "reported_at": 1796732700.2833529,
     "pipeline": "exercises-start-points-ci",
     "deployments": [],
     "flows": [
@@ -477,60 +549,18 @@ kosli log environment aws-prod --output=json
         "html": "https://app.kosli.com/cyber-dojo/flows/exercises-start-points-ci/artifacts/434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666?artifact_id=cdf91f00-87d1-4ed9-a8e7-fb7227ce"
       },
       "snapshot": {
-        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5682",
-        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5682"
+        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5685",
+        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5685"
       }
     }
   },
   {
     "environment_name": "aws-prod",
-    "snapshot_index": 5682,
-    "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/nginx:fa3bec6@sha256:56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-    "sha256": "56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-    "description": "1 instance changed",
-    "reported_at": 1796639580.6263714,
-    "pipeline": "nginx-ci",
-    "deployments": [],
-    "flows": [
-      {
-        "flow_name": "nginx-ci",
-        "deployments": null
-      },
-      {
-        "flow_name": "production-promotion",
-        "deployments": null
-      },
-      {
-        "flow_name": "snyk-aws-beta-per-artifact",
-        "deployments": null
-      },
-      {
-        "flow_name": "snyk-aws-prod-per-artifact",
-        "deployments": null
-      }
-    ],
-    "artifact_compliance": true,
-    "snapshot_compliance": true,
-    "type": "updated-provenance",
-    "code_diff": "https://github.com/cyber-dojo/nginx/compare/a173ddba4169059477911c4fa0c73674407712a5...fa3bec61816437f32d8f1ee86728de7addec9641",
-    "_links": {
-      "artifact": {
-        "self": "https://app.kosli.com/api/v2/artifacts/cyber-dojo/nginx-ci/fingerprint/56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-        "html": "https://app.kosli.com/cyber-dojo/flows/nginx-ci/artifacts/56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2?artifact_id=456327ba-a3de-4a51-bfd2-e64ccd28"
-      },
-      "snapshot": {
-        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5682",
-        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5682"
-      }
-    }
-  },
-  {
-    "environment_name": "aws-prod",
-    "snapshot_index": 5682,
+    "snapshot_index": 5685,
     "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/custom-start-points:9efb32e@sha256:79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
     "sha256": "79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
     "description": "1 instance changed",
-    "reported_at": 1796639580.6263714,
+    "reported_at": 1796732700.2833529,
     "pipeline": "custom-start-points-ci",
     "deployments": [],
     "flows": [
@@ -543,17 +573,17 @@ kosli log environment aws-prod --output=json
         "deployments": null
       },
       {
-        "flow_name": "snyk-aws-beta-per-artifact",
+        "flow_name": "snyk-aws-prod-per-artifact",
         "deployments": null
       },
       {
-        "flow_name": "snyk-aws-prod-per-artifact",
+        "flow_name": "snyk-aws-beta-per-artifact",
         "deployments": null
       }
     ],
     "artifact_compliance": true,
     "snapshot_compliance": true,
-    "type": "updated-provenance",
+    "type": "changed",
     "code_diff": "https://github.com/cyber-dojo/custom-start-points/compare/aad12541eaefc579b91f77059df895b032eba259...9efb32ea9284ce621603fd8c38f645c486743fad",
     "_links": {
       "artifact": {
@@ -561,23 +591,23 @@ kosli log environment aws-prod --output=json
         "html": "https://app.kosli.com/cyber-dojo/flows/custom-start-points-ci/artifacts/79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9?artifact_id=dc4c57be-0eb4-4ae0-9fb4-605ef817"
       },
       "snapshot": {
-        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5682",
-        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5682"
+        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5685",
+        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5685"
       }
     }
   },
   {
     "environment_name": "aws-prod",
-    "snapshot_index": 5682,
-    "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:f1e01c2@sha256:a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
-    "sha256": "a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
+    "snapshot_index": 5684,
+    "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/differ:fef1256@sha256:249602ddeee044dd8235458ab5c9b91f12633cf919e2af1255d83255cb7b4547",
+    "sha256": "249602ddeee044dd8235458ab5c9b91f12633cf919e2af1255d83255cb7b4547",
     "description": "1 instance changed",
-    "reported_at": 1796639580.6263714,
-    "pipeline": "dashboard-ci",
+    "reported_at": 1796639760.1874588,
+    "pipeline": "differ-ci",
     "deployments": [],
     "flows": [
       {
-        "flow_name": "dashboard-ci",
+        "flow_name": "differ-ci",
         "deployments": null
       },
       {
@@ -587,73 +617,39 @@ kosli log environment aws-prod --output=json
       {
         "flow_name": "snyk-aws-prod-per-artifact",
         "deployments": null
-      }
-    ],
-    "artifact_compliance": true,
-    "snapshot_compliance": true,
-    "type": "changed",
-    "code_diff": "https://github.com/cyber-dojo/web/compare/2bf36429ac734ade22e72033fa3d663080b53b82...f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
-    "_links": {
-      "artifact": {
-        "self": "https://app.kosli.com/api/v2/artifacts/cyber-dojo/dashboard-ci/fingerprint/a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
-        "html": "https://app.kosli.com/cyber-dojo/flows/dashboard-ci/artifacts/a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb?artifact_id=a33b5676-9f42-4652-b20c-d65b31a8"
-      },
-      "snapshot": {
-        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5682",
-        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5682"
-      }
-    }
-  },
-  {
-    "environment_name": "aws-prod",
-    "snapshot_index": 5682,
-    "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/runner:37c1a58@sha256:a58e61ad43754c9b7c1b31056b450a7c4c15122074b0af54eaf2f547ebe61d39",
-    "sha256": "a58e61ad43754c9b7c1b31056b450a7c4c15122074b0af54eaf2f547ebe61d39",
-    "description": "3 instances changed",
-    "reported_at": 1796639580.6263714,
-    "pipeline": "runner-ci",
-    "deployments": [],
-    "flows": [
-      {
-        "flow_name": "runner-ci",
-        "deployments": null
       },
       {
-        "flow_name": "production-promotion",
-        "deployments": null
-      },
-      {
-        "flow_name": "snyk-aws-prod-per-artifact",
+        "flow_name": "snyk-aws-beta-per-artifact",
         "deployments": null
       }
     ],
     "artifact_compliance": true,
     "snapshot_compliance": true,
-    "type": "changed",
-    "code_diff": "https://github.com/cyber-dojo/runner/compare/a0ffbb8fbf36be8100c9aa11a00cadfe9231c81d...37c1a581c652d9ef017db662f3c8a4b201b71c09",
+    "type": "updated-provenance",
+    "code_diff": "https://github.com/cyber-dojo/differ/compare/0191adf5ea7d0698482162d4eaa8b41d2c5aa7c6...fef125685db7b8031c7b5b49280bbf9051abd74e",
     "_links": {
       "artifact": {
-        "self": "https://app.kosli.com/api/v2/artifacts/cyber-dojo/runner-ci/fingerprint/a58e61ad43754c9b7c1b31056b450a7c4c15122074b0af54eaf2f547ebe61d39",
-        "html": "https://app.kosli.com/cyber-dojo/flows/runner-ci/artifacts/a58e61ad43754c9b7c1b31056b450a7c4c15122074b0af54eaf2f547ebe61d39?artifact_id=e86402dc-287f-4e6b-951f-32dd8219"
+        "self": "https://app.kosli.com/api/v2/artifacts/cyber-dojo/differ-ci/fingerprint/249602ddeee044dd8235458ab5c9b91f12633cf919e2af1255d83255cb7b4547",
+        "html": "https://app.kosli.com/cyber-dojo/flows/differ-ci/artifacts/249602ddeee044dd8235458ab5c9b91f12633cf919e2af1255d83255cb7b4547?artifact_id=2033353f-b6ee-46a0-9bb7-29fee8d5"
       },
       "snapshot": {
-        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5682",
-        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5682"
+        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5684",
+        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5684"
       }
     }
   },
   {
     "environment_name": "aws-prod",
-    "snapshot_index": 5682,
-    "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/spooler:fd8d7f2@sha256:f118acad38e2aa39a0b46c2776f75bfc88ac776c46493d686ab58d21d2d86271",
-    "sha256": "f118acad38e2aa39a0b46c2776f75bfc88ac776c46493d686ab58d21d2d86271",
+    "snapshot_index": 5684,
+    "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/exercises-start-points:0f0ac60@sha256:434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+    "sha256": "434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
     "description": "1 instance changed",
-    "reported_at": 1796639580.6263714,
-    "pipeline": "spooler-ci",
+    "reported_at": 1796639760.1874588,
+    "pipeline": "exercises-start-points-ci",
     "deployments": [],
     "flows": [
       {
-        "flow_name": "spooler-ci",
+        "flow_name": "exercises-start-points-ci",
         "deployments": null
       },
       {
@@ -663,20 +659,24 @@ kosli log environment aws-prod --output=json
       {
         "flow_name": "snyk-aws-prod-per-artifact",
         "deployments": null
+      },
+      {
+        "flow_name": "snyk-aws-beta-per-artifact",
+        "deployments": null
       }
     ],
     "artifact_compliance": true,
     "snapshot_compliance": true,
-    "type": "changed",
-    "code_diff": "https://github.com/cyber-dojo/spooler/compare/c15feb2710922b82ec50d2cf131da532e09e7dc9...fd8d7f25ea6a1170afe7545f632ff8863bdb0690",
+    "type": "updated-provenance",
+    "code_diff": "https://github.com/cyber-dojo/exercises-start-points/compare/cfb37e8c1a1634799f4518186603ce6da97d0958...0f0ac604f10c90ed4a56f14546975fb352ed1c07",
     "_links": {
       "artifact": {
-        "self": "https://app.kosli.com/api/v2/artifacts/cyber-dojo/spooler-ci/fingerprint/f118acad38e2aa39a0b46c2776f75bfc88ac776c46493d686ab58d21d2d86271",
-        "html": "https://app.kosli.com/cyber-dojo/flows/spooler-ci/artifacts/f118acad38e2aa39a0b46c2776f75bfc88ac776c46493d686ab58d21d2d86271?artifact_id=2e615f41-ee3c-467a-8327-bbf51509"
+        "self": "https://app.kosli.com/api/v2/artifacts/cyber-dojo/exercises-start-points-ci/fingerprint/434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+        "html": "https://app.kosli.com/cyber-dojo/flows/exercises-start-points-ci/artifacts/434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666?artifact_id=cdf91f00-87d1-4ed9-a8e7-fb7227ce"
       },
       "snapshot": {
-        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5682",
-        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5682"
+        "self": "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/5684",
+        "html": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5684"
       }
     }
   }
