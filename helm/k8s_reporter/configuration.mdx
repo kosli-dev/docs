@@ -138,7 +138,7 @@ description: All values.yaml options for the Kosli k8s-reporter Helm chart.
 ## Environment variables
 
 <ParamField path="env" type="object" default="{}">
-  Map of plain environment variables to inject into the reporter container. For a single-tenant Kosli instance, set `KOSLI_HOST` to `https://INSTANCE_NAME.kosli.com`.
+  Map of plain environment variables to inject into the reporter container. For a single-tenant Kosli instance, set `KOSLI_HOST` to `https://INSTANCE_NAME.kosli.com`; the reporter refuses a host that does not start with `https://`.
 </ParamField>
 
 <ParamField path="extraEnvVars" type="list" default="[]">

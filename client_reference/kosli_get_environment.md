@@ -55,9 +55,9 @@ kosli get environment aws-prod --output=json
   "name": "aws-prod",
   "type": "ECS",
   "description": "The ECS cluster for production cyber-dojo",
-  "last_modified_at": 1796640423.708334,
-  "last_reported_at": 1796640423.708334,
-  "last_changed_at": 1796639760.1874588,
+  "last_modified_at": 1796821680.3038676,
+  "last_reported_at": 1796821680.3038676,
+  "last_changed_at": 1796732760.2800906,
   "state": true,
   "include_scaling": false,
   "tags": {

@@ -283,7 +283,6 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "flow_id": "f60c8f3f-67cd-4496-8e17-ed6fdb1e",
       "trail_id": "39e622ec-b847-447b-b7f8-7e9ea745",
       "timestamp": 1783538535.1534083,
-      "type": "trail_reported",
       "git_commit_info": {
         "sha1": "e4757683b74df7033c95aa544a7824b395c2f8bb",
         "message": "Update kosli template with provenance facts+decision (#414)",
@@ -334,14 +333,14 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
         "repo_ids": [
           "4c546fde-c5ee-4a39-b399-8c71d7e1"
         ]
-      }
+      },
+      "type": "trail_reported"
     },
     {
       "org_id": "83acb2bc-2c26-48a7-8b87-90dfcce7",
       "flow_id": "f60c8f3f-67cd-4496-8e17-ed6fdb1e",
       "trail_id": "39e622ec-b847-447b-b7f8-7e9ea745",
       "timestamp": 1783538554.443048,
-      "type": "trail_attestation_reported",
       "git_commit_info": {
         "sha1": "e4757683b74df7033c95aa544a7824b395c2f8bb",
         "message": "Update kosli template with provenance facts+decision (#414)",
@@ -375,14 +374,14 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "is_compliant": true,
       "attestation_id": "60045efd-1851-45f4-9b27-5f7ae946",
       "template_reference_name": "pull-request",
-      "is_reattestation": null
+      "is_reattestation": null,
+      "type": "trail_attestation_reported"
     },
     {
       "org_id": "83acb2bc-2c26-48a7-8b87-90dfcce7",
       "flow_id": "f60c8f3f-67cd-4496-8e17-ed6fdb1e",
       "trail_id": "39e622ec-b847-447b-b7f8-7e9ea745",
       "timestamp": 1783538566.412186,
-      "type": "trail_attestation_for_artifact_reported",
       "git_commit_info": {
         "sha1": "e4757683b74df7033c95aa544a7824b395c2f8bb",
         "message": "Update kosli template with provenance facts+decision (#414)",
@@ -417,6 +416,7 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "attestation_id": "d81b5df8-7c67-42ce-b332-5f10aba5",
       "template_reference_name": "rubocop-lint",
       "is_reattestation": null,
+      "type": "trail_attestation_for_artifact_reported",
       "target_artifact": "dashboard"
     },
     {
@@ -424,7 +424,6 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "flow_id": "f60c8f3f-67cd-4496-8e17-ed6fdb1e",
       "trail_id": "39e622ec-b847-447b-b7f8-7e9ea745",
       "timestamp": 1783538599.9910955,
-      "type": "artifact_creation_reported",
       "git_commit_info": {
         "sha1": "e4757683b74df7033c95aa544a7824b395c2f8bb",
         "message": "Update kosli template with provenance facts+decision (#414)",
@@ -454,6 +453,7 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
         "last_modified_at": 1783538599.9776034,
         "tags": {}
       },
+      "type": "artifact_creation_reported",
       "artifact_fingerprint": "54f6da185cd0f0ef001a0b33c099565fa736546562e0411f706832e72dca47bb",
       "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:e475768",
       "artifact_id": "cc7c618f-d22e-4d95-b6f1-cea4fded",
@@ -465,7 +465,6 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "flow_id": "f60c8f3f-67cd-4496-8e17-ed6fdb1e",
       "trail_id": "39e622ec-b847-447b-b7f8-7e9ea745",
       "timestamp": 1783538601.4830513,
-      "type": "artifact_attestation_reported",
       "git_commit_info": {
         "sha1": "e4757683b74df7033c95aa544a7824b395c2f8bb",
         "message": "Update kosli template with provenance facts+decision (#414)",
@@ -500,6 +499,7 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "attestation_id": "8753765c-0df9-421c-bfe3-c8aa1f8d",
       "template_reference_name": "provenance-facts",
       "is_reattestation": null,
+      "type": "artifact_attestation_reported",
       "artifact_fingerprint": "54f6da185cd0f0ef001a0b33c099565fa736546562e0411f706832e72dca47bb",
       "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:e475768",
       "target_artifact": "dashboard"
@@ -509,7 +509,6 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "flow_id": "f60c8f3f-67cd-4496-8e17-ed6fdb1e",
       "trail_id": "39e622ec-b847-447b-b7f8-7e9ea745",
       "timestamp": 1783538605.8901985,
-      "type": "artifact_attestation_reported",
       "git_commit_info": {
         "sha1": "e4757683b74df7033c95aa544a7824b395c2f8bb",
         "message": "Update kosli template with provenance facts+decision (#414)",
@@ -544,6 +543,7 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "attestation_id": "b0786932-6ff7-4359-bb20-1bb43671",
       "template_reference_name": "provenance-decision",
       "is_reattestation": null,
+      "type": "artifact_attestation_reported",
       "artifact_fingerprint": "54f6da185cd0f0ef001a0b33c099565fa736546562e0411f706832e72dca47bb",
       "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:e475768",
       "target_artifact": "dashboard"
@@ -553,7 +553,6 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "flow_id": "f60c8f3f-67cd-4496-8e17-ed6fdb1e",
       "trail_id": "39e622ec-b847-447b-b7f8-7e9ea745",
       "timestamp": 1783538607.5449562,
-      "type": "artifact_attestation_reported",
       "git_commit_info": {
         "sha1": "e4757683b74df7033c95aa544a7824b395c2f8bb",
         "message": "Update kosli template with provenance facts+decision (#414)",
@@ -588,6 +587,7 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "attestation_id": "7d834d1e-e7de-4890-870c-a783053b",
       "template_reference_name": "sbom-facts",
       "is_reattestation": null,
+      "type": "artifact_attestation_reported",
       "artifact_fingerprint": "54f6da185cd0f0ef001a0b33c099565fa736546562e0411f706832e72dca47bb",
       "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:e475768",
       "target_artifact": "dashboard"
@@ -597,7 +597,6 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "flow_id": "f60c8f3f-67cd-4496-8e17-ed6fdb1e",
       "trail_id": "39e622ec-b847-447b-b7f8-7e9ea745",
       "timestamp": 1783538609.6176646,
-      "type": "trail_attestation_for_artifact_reported",
       "git_commit_info": {
         "sha1": "e4757683b74df7033c95aa544a7824b395c2f8bb",
         "message": "Update kosli template with provenance facts+decision (#414)",
@@ -632,6 +631,7 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "attestation_id": "c955d971-4600-4b45-950f-cd8b3642",
       "template_reference_name": "sonarcloud-scan",
       "is_reattestation": null,
+      "type": "trail_attestation_for_artifact_reported",
       "target_artifact": "dashboard"
     },
     {
@@ -639,7 +639,6 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "flow_id": "f60c8f3f-67cd-4496-8e17-ed6fdb1e",
       "trail_id": "39e622ec-b847-447b-b7f8-7e9ea745",
       "timestamp": 1783538612.6819937,
-      "type": "artifact_attestation_reported",
       "git_commit_info": {
         "sha1": "e4757683b74df7033c95aa544a7824b395c2f8bb",
         "message": "Update kosli template with provenance facts+decision (#414)",
@@ -674,6 +673,7 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "attestation_id": "d37cd3aa-3909-4d0d-a8c3-0c623de1",
       "template_reference_name": "sbom-decision",
       "is_reattestation": null,
+      "type": "artifact_attestation_reported",
       "artifact_fingerprint": "54f6da185cd0f0ef001a0b33c099565fa736546562e0411f706832e72dca47bb",
       "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:e475768",
       "target_artifact": "dashboard"
@@ -683,7 +683,6 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "flow_id": "f60c8f3f-67cd-4496-8e17-ed6fdb1e",
       "trail_id": "39e622ec-b847-447b-b7f8-7e9ea745",
       "timestamp": 1783538656.9102154,
-      "type": "artifact_attestation_reported",
       "git_commit_info": {
         "sha1": "e4757683b74df7033c95aa544a7824b395c2f8bb",
         "message": "Update kosli template with provenance facts+decision (#414)",
@@ -718,6 +717,7 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "attestation_id": "084be09c-f101-4a29-985e-ee305d60",
       "template_reference_name": "unit-test",
       "is_reattestation": null,
+      "type": "artifact_attestation_reported",
       "artifact_fingerprint": "54f6da185cd0f0ef001a0b33c099565fa736546562e0411f706832e72dca47bb",
       "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:e475768",
       "target_artifact": "dashboard"
@@ -727,7 +727,6 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "flow_id": "f60c8f3f-67cd-4496-8e17-ed6fdb1e",
       "trail_id": "39e622ec-b847-447b-b7f8-7e9ea745",
       "timestamp": 1783538658.411656,
-      "type": "artifact_attestation_reported",
       "git_commit_info": {
         "sha1": "e4757683b74df7033c95aa544a7824b395c2f8bb",
         "message": "Update kosli template with provenance facts+decision (#414)",
@@ -762,6 +761,7 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "attestation_id": "ede0b52b-d56e-474f-b04c-03e6be01",
       "template_reference_name": "unit-test-coverage",
       "is_reattestation": null,
+      "type": "artifact_attestation_reported",
       "artifact_fingerprint": "54f6da185cd0f0ef001a0b33c099565fa736546562e0411f706832e72dca47bb",
       "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:e475768",
       "target_artifact": "dashboard"
@@ -771,7 +771,6 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "flow_id": "f60c8f3f-67cd-4496-8e17-ed6fdb1e",
       "trail_id": "39e622ec-b847-447b-b7f8-7e9ea745",
       "timestamp": 1783538679.7988548,
-      "type": "artifact_attestation_reported",
       "git_commit_info": {
         "sha1": "e4757683b74df7033c95aa544a7824b395c2f8bb",
         "message": "Update kosli template with provenance facts+decision (#414)",
@@ -806,6 +805,7 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "attestation_id": "2e01c56f-18f9-4e75-8b45-f7d5846e",
       "template_reference_name": "snyk-container-scan",
       "is_reattestation": null,
+      "type": "artifact_attestation_reported",
       "artifact_fingerprint": "54f6da185cd0f0ef001a0b33c099565fa736546562e0411f706832e72dca47bb",
       "artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:e475768",
       "target_artifact": "dashboard"
@@ -815,58 +815,58 @@ kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=j
       "flow_id": "f60c8f3f-67cd-4496-8e17-ed6fdb1e",
       "trail_id": "39e622ec-b847-447b-b7f8-7e9ea745",
       "timestamp": 1783538844.1212204,
-      "type": "artifact_started_running",
       "git_commit_info": null,
       "repo_info": null,
       "artifact_fingerprint": "54f6da185cd0f0ef001a0b33c099565fa736546562e0411f706832e72dca47bb",
       "environment_id": "e44779bb-311d-4bac-9d19-a64a0843",
       "environment_name": "aws-beta",
       "snapshot_index": 7637,
-      "replica_number": 1,
-      "template_reference_name": "dashboard"
+      "template_reference_name": "dashboard",
+      "type": "artifact_started_running",
+      "replica_number": 1
     },
     {
       "org_id": "83acb2bc-2c26-48a7-8b87-90dfcce7",
       "flow_id": "f60c8f3f-67cd-4496-8e17-ed6fdb1e",
       "trail_id": "39e622ec-b847-447b-b7f8-7e9ea745",
       "timestamp": 1783618198.4632592,
-      "type": "artifact_started_running",
       "git_commit_info": null,
       "repo_info": null,
       "artifact_fingerprint": "54f6da185cd0f0ef001a0b33c099565fa736546562e0411f706832e72dca47bb",
       "environment_id": "73965c45-e9a1-4bb9-ad01-dc5a526f",
       "environment_name": "aws-prod",
       "snapshot_index": 4974,
-      "replica_number": 1,
-      "template_reference_name": "dashboard"
+      "template_reference_name": "dashboard",
+      "type": "artifact_started_running",
+      "replica_number": 1
     },
     {
       "org_id": "83acb2bc-2c26-48a7-8b87-90dfcce7",
       "flow_id": "f60c8f3f-67cd-4496-8e17-ed6fdb1e",
       "trail_id": "39e622ec-b847-447b-b7f8-7e9ea745",
       "timestamp": 1783660164.0318449,
-      "type": "artifact_stopped_running",
       "git_commit_info": null,
       "repo_info": null,
       "artifact_fingerprint": "54f6da185cd0f0ef001a0b33c099565fa736546562e0411f706832e72dca47bb",
       "environment_id": "e44779bb-311d-4bac-9d19-a64a0843",
       "environment_name": "aws-beta",
       "snapshot_index": 7657,
-      "template_reference_name": "dashboard"
+      "template_reference_name": "dashboard",
+      "type": "artifact_stopped_running"
     },
     {
       "org_id": "83acb2bc-2c26-48a7-8b87-90dfcce7",
       "flow_id": "f60c8f3f-67cd-4496-8e17-ed6fdb1e",
       "trail_id": "39e622ec-b847-447b-b7f8-7e9ea745",
       "timestamp": 1784356018.5146132,
-      "type": "artifact_stopped_running",
       "git_commit_info": null,
       "repo_info": null,
       "artifact_fingerprint": "54f6da185cd0f0ef001a0b33c099565fa736546562e0411f706832e72dca47bb",
       "environment_id": "73965c45-e9a1-4bb9-ad01-dc5a526f",
       "environment_name": "aws-prod",
       "snapshot_index": 5044,
-      "template_reference_name": "dashboard"
+      "template_reference_name": "dashboard",
+      "type": "artifact_stopped_running"
     }
   ],
   "created_by": "ci-pipelines",
