@@ -4,6 +4,37 @@ description: "Release notes for Kosli products."
 rss: true
 ---
 
+<Update label="December 10, 2026" description="v2.63.1" tags={["CLI"]}>
+
+## Bug fixes
+
+- **Policy directories confined to `--path`**: `kosli evaluate policy` and `kosli publish rego-policy` now send only the files inside a `--path` directory. A link that leads outside the directory or to another directory is refused by name, and so is anything that isn't a regular file, such as a named pipe. A file over the policy bundle size limit is now reported by name. See the [`kosli evaluate policy` reference](/client_reference/kosli_evaluate_policy) and the [`kosli publish rego-policy` reference](/client_reference/kosli_publish_rego-policy).
+- **Registry credentials help**: the help for `kosli attest artifact` and other commands that fingerprint images now states that `--registry-username` and `--registry-password` must be set together, as the CLI already required. Their validation errors now name both flags with the `--` prefix. See the [`kosli attest artifact` reference](/client_reference/kosli_attest_artifact).
+
+[View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.63.1)
+
+</Update>
+
+<Update label="December 9, 2026" description="v2.63.0" tags={["CLI"]}>
+
+## Bug fixes
+
+- **Quiet mode from the environment and config file**: the startup API token warnings are now suppressed when quiet mode comes from `KOSLI_QUIET` or the config file, as they already were with `--quiet`. `KOSLI_DEBUG=true` now also overrides `--quiet` for these warnings. See the [`kosli` global flags](/client_reference/kosli).
+
+[View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.63.0)
+
+</Update>
+
+<Update label="December 7, 2026" description="v2.62.2" tags={["CLI"]}>
+
+## Updates
+
+- Maintenance release with no user-facing changes.
+
+[View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.62.2)
+
+</Update>
+
 <Update label="December 3, 2026" description="v2.62.1" tags={["CLI"]}>
 
 ## Bug fixes
