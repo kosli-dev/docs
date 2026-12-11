@@ -71,9 +71,11 @@ kosli get attestation snyk-container-scan --flow=differ-ci --fingerprint=0cbbe3a
 ```json
 [
   {
-    "schema_version": 2,
-    "attestation_type": "snyk",
+    "attestation_id": "f7cd9b3a-2738-47e6-be36-689d511d",
     "attestation_name": "snyk-container-scan",
+    "schema_version": 2,
+    "flow_name": "differ-ci",
+    "trail_name": "5ccc5c141fdd1fbd97905b7fe0af87e5a592bfb6",
     "is_compliant": true,
     "origin_url": "https://github.com/cyber-dojo/differ/actions/runs/14975901658",
     "artifact_fingerprint": "0cbbe3a6e73e733e8ca4b8813738d68e824badad0508ff20842832b5143b48c0",
@@ -92,6 +94,18 @@ kosli get attestation snyk-container-scan --flow=differ-ci --fingerprint=0cbbe3a
     "evidence_archive_fingerprint": "8b671e582ee8c9550bb76fb8cef8cb5b4b9f5481737e42f44ad272c931bd82ba",
     "user_data": {},
     "created_at": 1747062776.797778,
+    "reported_by": "ci-pipelines",
+    "has_audit_package": true,
+    "html_url": "https://app.kosli.com/cyber-dojo/flows/differ-ci/trails/5ccc5c141fdd1fbd97905b7fe0af87e5a592bfb6?attestation_id=f7cd9b3a-2738-47e6-be36-689d511d",
+    "_links": {
+      "self": {
+        "href": "https://app.kosli.com/api/v2/attestations/cyber-dojo/differ-ci/artifact/0cbbe3a6e73e733e8ca4b8813738d68e824badad0508ff20842832b5143b48c0/snyk-container-scan"
+      },
+      "evidence": {
+        "href": "https://app.kosli.com/api/v2/attestations/cyber-dojo/differ-ci/trail/5ccc5c141fdd1fbd97905b7fe0af87e5a592bfb6/attestation/f7cd9b3a-2738-47e6-be36-689d511d/evidence"
+      }
+    },
+    "attestation_type": "snyk",
     "processed_snyk_results": {
       "schema_version": 1,
       "tool": {
@@ -110,20 +124,6 @@ kosli get attestation snyk-container-scan --flow=differ-ci --fingerprint=0cbbe3a
           "high_count": 0
         }
       ]
-    },
-    "attestation_id": "f7cd9b3a-2738-47e6-be36-689d511d",
-    "flow_name": "differ-ci",
-    "trail_name": "5ccc5c141fdd1fbd97905b7fe0af87e5a592bfb6",
-    "reported_by": "ci-pipelines",
-    "has_audit_package": true,
-    "html_url": "https://app.kosli.com/cyber-dojo/flows/differ-ci/trails/5ccc5c141fdd1fbd97905b7fe0af87e5a592bfb6?attestation_id=f7cd9b3a-2738-47e6-be36-689d511d",
-    "_links": {
-      "self": {
-        "href": "https://app.kosli.com/api/v2/attestations/cyber-dojo/differ-ci/artifact/0cbbe3a6e73e733e8ca4b8813738d68e824badad0508ff20842832b5143b48c0/snyk-container-scan"
-      },
-      "evidence": {
-        "href": "https://app.kosli.com/api/v2/attestations/cyber-dojo/differ-ci/trail/5ccc5c141fdd1fbd97905b7fe0af87e5a592bfb6/attestation/f7cd9b3a-2738-47e6-be36-689d511d/evidence"
-      }
     }
   }
 ]
