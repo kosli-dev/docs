@@ -304,7 +304,7 @@ kosli list flows --output=json
       "workflow_url": "https://github.com/cyber-dojo/snyk-scanning/blob/main/.github/workflows/aws-beta.yml",
       "env": "aws-beta"
     },
-    "latest_activity_at": 1796918658.2392113,
+    "latest_activity_at": 1797009039.810786,
     "latest_state": "COMPLIANT"
   },
   {
@@ -321,7 +321,7 @@ kosli list flows --output=json
       "kind": "run",
       "workflow_url": "https://github.com/cyber-dojo/snyk-scanning/blob/main/.github/workflows/artifact_snyk_test.yml"
     },
-    "latest_activity_at": 1796918613.1237504,
+    "latest_activity_at": 1797009011.9196377,
     "latest_state": "COMPLIANT"
   },
   {
@@ -338,7 +338,7 @@ kosli list flows --output=json
       "workflow_url": "https://github.com/cyber-dojo/snyk-scanning/blob/main/.github/workflows/aws-prod.yml",
       "env": "aws-prod"
     },
-    "latest_activity_at": 1796918684.7798095,
+    "latest_activity_at": 1797008895.2169564,
     "latest_state": "COMPLIANT"
   },
   {
@@ -355,7 +355,7 @@ kosli list flows --output=json
       "kind": "run",
       "workflow_url": "https://github.com/cyber-dojo/snyk-scanning/blob/main/.github/workflows/artifact_snyk_test.yml"
     },
-    "latest_activity_at": 1796918591.758902,
+    "latest_activity_at": 1797008856.277691,
     "latest_state": "COMPLIANT"
   },
   {

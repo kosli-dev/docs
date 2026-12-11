@@ -68,11 +68,32 @@ kosli list snapshots aws-prod --output=json
 ```json
 [
   {
-    "index": 5691,
-    "from": 1796918700.3753262,
+    "index": 5694,
+    "from": 1797009060.2845483,
     "to": 0.0,
     "compliant": true,
-    "duration": 87769.86164188385
+    "duration": 908.7633373737335
+  },
+  {
+    "index": 5693,
+    "from": 1797008940.3490005,
+    "to": 1797009060.2845483,
+    "compliant": true,
+    "duration": 119.93554782867432
+  },
+  {
+    "index": 5692,
+    "from": 1797008880.1989698,
+    "to": 1797008940.3490005,
+    "compliant": true,
+    "duration": 60.15003061294556
+  },
+  {
+    "index": 5691,
+    "from": 1796918700.3753262,
+    "to": 1797008880.1989698,
+    "compliant": true,
+    "duration": 90179.82364368439
   },
   {
     "index": 5690,
@@ -150,27 +171,6 @@ kosli list snapshots aws-prod --output=json
     "to": 1796549520.3215058,
     "compliant": true,
     "duration": 60.13786172866821
-  },
-  {
-    "index": 5679,
-    "from": 1796549400.1764727,
-    "to": 1796549460.183644,
-    "compliant": true,
-    "duration": 60.007171392440796
-  },
-  {
-    "index": 5678,
-    "from": 1796464200.315192,
-    "to": 1796549400.1764727,
-    "compliant": true,
-    "duration": 85199.8612806797
-  },
-  {
-    "index": 5677,
-    "from": 1796464080.204167,
-    "to": 1796464200.315192,
-    "compliant": true,
-    "duration": 120.11102509498596
   }
 ]
 ```

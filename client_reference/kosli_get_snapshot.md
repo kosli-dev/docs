@@ -68,7 +68,7 @@ kosli get snapshot aws-prod --output=json
 
 ```json
 {
-  "index": 5691,
+  "index": 5694,
   "is_latest": true,
   "next_snapshot_timestamp": null,
   "artifact_compliance_count": {
@@ -76,13 +76,13 @@ kosli get snapshot aws-prod --output=json
     "false": 0,
     "null": 0
   },
-  "timestamp": 1796918700.3753262,
+  "timestamp": 1797009060.2845483,
   "type": "ECS",
   "compliant": true,
-  "html_url": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5691",
+  "html_url": "https://app.kosli.com/cyber-dojo/environments/aws-prod/snapshots/5694",
   "artifacts": [
     {
-      "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:f1e01c2@sha256:a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
+      "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/custom-start-points:9efb32e@sha256:79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
       "compliant": true,
       "deployments": [],
       "policy_decisions": [
@@ -104,8 +104,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "dashboard-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "custom-start-points-ci",
+                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
                     "artifact_status": null
                   }
                 },
@@ -121,7 +121,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
                     "artifact_status": null
                   }
                 }
@@ -141,8 +149,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "dashboard-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "custom-start-points-ci",
+                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -158,7 +166,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -183,8 +199,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "dashboard-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "custom-start-points-ci",
+                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
                     "artifact_status": null
                   }
                 },
@@ -200,7 +216,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
                     "artifact_status": null
                   }
                 }
@@ -227,8 +251,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_satisfied",
                   "context": {
-                    "flow_name": "dashboard-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "custom-start-points-ci",
+                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
                     "artifact_status": null
                   }
                 },
@@ -244,7 +268,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_satisfied",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_satisfied",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
                     "artifact_status": null
                   }
                 }
@@ -264,8 +296,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "dashboard-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "custom-start-points-ci",
+                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -281,7 +313,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -306,8 +346,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_satisfied",
                   "context": {
-                    "flow_name": "dashboard-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "custom-start-points-ci",
+                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
                     "artifact_status": null,
                     "for_control": "SDLC-CTRL-0002"
                   }
@@ -325,7 +365,16 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "artifact_status": null,
+                    "for_control": "SDLC-CTRL-0002"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
                     "artifact_status": null,
                     "for_control": "SDLC-CTRL-0002"
                   }
@@ -353,8 +402,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "dashboard-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "custom-start-points-ci",
+                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
                     "artifact_status": null
                   }
                 },
@@ -370,7 +419,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
                     "artifact_status": null
                   }
                 }
@@ -390,8 +447,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "dashboard-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "custom-start-points-ci",
+                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -407,7 +464,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -432,8 +497,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_satisfied",
                   "context": {
-                    "flow_name": "dashboard-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "custom-start-points-ci",
+                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
                     "artifact_status": null
                   }
                 },
@@ -449,7 +514,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
                     "artifact_status": null
                   }
                 }
@@ -476,8 +549,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "dashboard-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "custom-start-points-ci",
+                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
                     "artifact_status": null
                   }
                 },
@@ -493,7 +566,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
                     "artifact_status": null
                   }
                 }
@@ -513,8 +594,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "dashboard-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "custom-start-points-ci",
+                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -530,7 +611,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -555,8 +644,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "dashboard-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "custom-start-points-ci",
+                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
                     "artifact_status": null,
                     "for_control": "SDLC-CTRL-0022"
                   }
@@ -574,7 +663,16 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_satisfied",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "artifact_status": null,
+                    "for_control": "SDLC-CTRL-0022"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
                     "artifact_status": null,
                     "for_control": "SDLC-CTRL-0022"
                   }
@@ -602,8 +700,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "dashboard-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "custom-start-points-ci",
+                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
                     "artifact_status": null
                   }
                 },
@@ -619,7 +717,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
                     "artifact_status": null
                   }
                 }
@@ -645,8 +751,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "dashboard-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "custom-start-points-ci",
+                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -662,7 +768,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_satisfied",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -673,68 +787,68 @@ kosli get snapshot aws-prod --output=json
         }
       ],
       "reasons_for_incompliance": [],
-      "fingerprint": "a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
+      "fingerprint": "79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
       "creationTimestamp": [
-        1796045591
+        1796045432
       ],
       "pods": null,
       "annotation": {
-        "type": "changed",
+        "type": "updated-provenance",
         "was": 1,
         "now": 1
       },
-      "flow_name": "dashboard-ci",
-      "git_commit": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
-      "commit_url": "https://github.com/cyber-dojo/web/commit/f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
-      "html_url": "https://app.kosli.com/cyber-dojo/flows/dashboard-ci/artifacts/a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb?artifact_id=a33b5676-9f42-4652-b20c-d65b31a8",
-      "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/dashboard-ci",
+      "flow_name": "custom-start-points-ci",
+      "git_commit": "9efb32ea9284ce621603fd8c38f645c486743fad",
+      "commit_url": "https://github.com/cyber-dojo/custom-start-points/commit/9efb32ea9284ce621603fd8c38f645c486743fad",
+      "html_url": "https://app.kosli.com/cyber-dojo/flows/custom-start-points-ci/artifacts/79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9?artifact_id=dc4c57be-0eb4-4ae0-9fb4-605ef817",
+      "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/custom-start-points-ci",
       "deployment_diff": {
-        "diff_url": "https://github.com/cyber-dojo/web/compare/2bf36429ac734ade22e72033fa3d663080b53b82...f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
-        "previous_git_commit": "2bf36429ac734ade22e72033fa3d663080b53b82",
-        "previous_git_commit_url": "https://github.com/cyber-dojo/web/commit/2bf36429ac734ade22e72033fa3d663080b53b82",
-        "previous_fingerprint": "82183707e4f953b1cc3db650f5effb79dc755ec024e84feb59dcb4ac9195fe3c",
-        "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:2bf3642@sha256:82183707e4f953b1cc3db650f5effb79dc755ec024e84feb59dcb4ac9195fe3c",
+        "diff_url": "https://github.com/cyber-dojo/custom-start-points/compare/aad12541eaefc579b91f77059df895b032eba259...9efb32ea9284ce621603fd8c38f645c486743fad",
+        "previous_git_commit": "aad12541eaefc579b91f77059df895b032eba259",
+        "previous_git_commit_url": "https://github.com/cyber-dojo/custom-start-points/commit/aad12541eaefc579b91f77059df895b032eba259",
+        "previous_fingerprint": "aeaf9f6ae23e6b8cc7534d7efbef0e79cdec5e4b2fb27576dabd24cd746a7e97",
+        "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/custom-start-points:aad1254@sha256:aeaf9f6ae23e6b8cc7534d7efbef0e79cdec5e4b2fb27576dabd24cd746a7e97",
         "previous_artifact_compliance_state": "COMPLIANT",
         "previous_running": false,
-        "previous_trail_name": "2bf36429ac734ade22e72033fa3d663080b53b82",
-        "previous_template_reference_name": "dashboard"
+        "previous_trail_name": "aad12541eaefc579b91f77059df895b032eba259",
+        "previous_template_reference_name": "custom-start-points"
       },
-      "commit_lead_time": 2307.0,
+      "commit_lead_time": 1562.0,
       "flows": [
         {
-          "flow_name": "dashboard-ci",
-          "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
-          "template_reference_name": "dashboard",
-          "git_commit": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
-          "commit_url": "https://github.com/cyber-dojo/web/commit/f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+          "flow_name": "custom-start-points-ci",
+          "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
+          "template_reference_name": "custom-start-points",
+          "git_commit": "9efb32ea9284ce621603fd8c38f645c486743fad",
+          "commit_url": "https://github.com/cyber-dojo/custom-start-points/commit/9efb32ea9284ce621603fd8c38f645c486743fad",
           "git_commit_info": {
-            "sha1": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
-            "message": "Dockerfile - Automated base-image update (#486)\n\nCo-authored-by: JonJagger <JonJagger@users.noreply.github.com>",
+            "sha1": "9efb32ea9284ce621603fd8c38f645c486743fad",
+            "message": "Merge pull request #160 from cyber-dojo/update-base-image-e94f1d6\n\nMerge update-base-image into main",
             "author": "Jon Jagger <jon@kosli.com>",
-            "timestamp": 1796043284.0,
-            "url": "https://github.com/cyber-dojo/web/commit/f1e01c293f3dd898c4abdcd6ac80612fe643eb6e"
+            "timestamp": 1796043870.0,
+            "url": "https://github.com/cyber-dojo/custom-start-points/commit/9efb32ea9284ce621603fd8c38f645c486743fad"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/dashboard-ci/artifacts/a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb?artifact_id=a33b5676-9f42-4652-b20c-d65b31a8",
-          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/dashboard-ci",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/custom-start-points-ci/artifacts/79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9?artifact_id=dc4c57be-0eb4-4ae0-9fb4-605ef817",
+          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/custom-start-points-ci",
           "deployment_diff": {
-            "diff_url": "https://github.com/cyber-dojo/web/compare/2bf36429ac734ade22e72033fa3d663080b53b82...f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
-            "previous_git_commit": "2bf36429ac734ade22e72033fa3d663080b53b82",
-            "previous_git_commit_url": "https://github.com/cyber-dojo/web/commit/2bf36429ac734ade22e72033fa3d663080b53b82",
-            "previous_fingerprint": "82183707e4f953b1cc3db650f5effb79dc755ec024e84feb59dcb4ac9195fe3c",
-            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:2bf3642@sha256:82183707e4f953b1cc3db650f5effb79dc755ec024e84feb59dcb4ac9195fe3c",
+            "diff_url": "https://github.com/cyber-dojo/custom-start-points/compare/aad12541eaefc579b91f77059df895b032eba259...9efb32ea9284ce621603fd8c38f645c486743fad",
+            "previous_git_commit": "aad12541eaefc579b91f77059df895b032eba259",
+            "previous_git_commit_url": "https://github.com/cyber-dojo/custom-start-points/commit/aad12541eaefc579b91f77059df895b032eba259",
+            "previous_fingerprint": "aeaf9f6ae23e6b8cc7534d7efbef0e79cdec5e4b2fb27576dabd24cd746a7e97",
+            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/custom-start-points:aad1254@sha256:aeaf9f6ae23e6b8cc7534d7efbef0e79cdec5e4b2fb27576dabd24cd746a7e97",
             "previous_artifact_compliance_state": "COMPLIANT",
             "previous_running": false,
-            "previous_trail_name": "2bf36429ac734ade22e72033fa3d663080b53b82",
-            "previous_template_reference_name": "dashboard"
+            "previous_trail_name": "aad12541eaefc579b91f77059df895b032eba259",
+            "previous_template_reference_name": "custom-start-points"
           },
-          "commit_lead_time": 2307.0,
+          "commit_lead_time": 1562.0,
           "artifact_compliance_in_flow": true,
           "flow_reasons_for_non_compliance": []
         },
         {
           "flow_name": "production-promotion",
           "trail_name": "promote-all-46",
-          "template_reference_name": "web",
+          "template_reference_name": "custom-start-points",
           "git_commit": "f1f6cd6bce0e887649f077657215b50f9cf47d93",
           "commit_url": "https://github.com/cyber-dojo/aws-prod-co-promotion/commit/f1f6cd6bce0e887649f077657215b50f9cf47d93",
           "git_commit_info": {
@@ -745,27 +859,27 @@ kosli get snapshot aws-prod --output=json
             "timestamp": 1791649272.0,
             "url": "https://github.com/cyber-dojo/aws-prod-co-promotion/commit/f1f6cd6bce0e887649f077657215b50f9cf47d93"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/production-promotion/artifacts/a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb?artifact_id=30562e2b-0e86-4601-85e2-df2dd954",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/production-promotion/artifacts/79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9?artifact_id=27761f9c-5a88-4135-8ae0-61461aa9",
           "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/production-promotion",
           "deployment_diff": {
             "diff_url": "https://github.com/cyber-dojo/aws-prod-co-promotion/compare/f1f6cd6bce0e887649f077657215b50f9cf47d93...f1f6cd6bce0e887649f077657215b50f9cf47d93",
             "previous_git_commit": "f1f6cd6bce0e887649f077657215b50f9cf47d93",
             "previous_git_commit_url": "https://github.com/cyber-dojo/aws-prod-co-promotion/commit/f1f6cd6bce0e887649f077657215b50f9cf47d93",
-            "previous_fingerprint": "93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
-            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:f1e01c2@sha256:93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+            "previous_fingerprint": "aeaf9f6ae23e6b8cc7534d7efbef0e79cdec5e4b2fb27576dabd24cd746a7e97",
+            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/custom-start-points:aad1254@sha256:aeaf9f6ae23e6b8cc7534d7efbef0e79cdec5e4b2fb27576dabd24cd746a7e97",
             "previous_artifact_compliance_state": "COMPLIANT",
-            "previous_running": true,
-            "previous_trail_name": "promote-all-46",
-            "previous_template_reference_name": "web"
+            "previous_running": false,
+            "previous_trail_name": "promote-all-45",
+            "previous_template_reference_name": "custom-start-points"
           },
-          "commit_lead_time": 4396319.0,
+          "commit_lead_time": 4396160.0,
           "artifact_compliance_in_flow": true,
           "flow_reasons_for_non_compliance": []
         },
         {
           "flow_name": "snyk-aws-prod-per-artifact",
-          "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
-          "template_reference_name": "web",
+          "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+          "template_reference_name": "custom-start-points",
           "git_commit": "66785384faab54e612390a18cc8d96fc529ee6f6",
           "commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6",
           "git_commit_info": {
@@ -776,32 +890,63 @@ kosli get snapshot aws-prod --output=json
             "timestamp": 1794985505.0,
             "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb?artifact_id=9452b870-f05c-4e11-96de-0f1d9c27",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9?artifact_id=b510d999-7756-4f61-91a5-66a3bfee",
           "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact",
           "deployment_diff": {
             "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/30111f180ac4e3611cdbd7d805381a0bb9f53cff...66785384faab54e612390a18cc8d96fc529ee6f6",
             "previous_git_commit": "30111f180ac4e3611cdbd7d805381a0bb9f53cff",
             "previous_git_commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/30111f180ac4e3611cdbd7d805381a0bb9f53cff",
-            "previous_fingerprint": "e24bd03714d2e583a2196c0eaf82b2aad8eeecf73f29aec58875994b82f0f418",
-            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:236898f@sha256:e24bd03714d2e583a2196c0eaf82b2aad8eeecf73f29aec58875994b82f0f418",
+            "previous_fingerprint": "ed0b8b8cc04f951bc7224d792c9c68010388f9ebf3c45d9a5d375be3a68d0b2e",
+            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/custom-start-points:86c839e@sha256:ed0b8b8cc04f951bc7224d792c9c68010388f9ebf3c45d9a5d375be3a68d0b2e",
             "previous_artifact_compliance_state": "COMPLIANT",
             "previous_running": false,
-            "previous_trail_name": "web-e24bd03714d2e583a2196c0eaf82b2aad8eeecf73f29aec58875994b82f0f418",
-            "previous_template_reference_name": "web"
+            "previous_trail_name": "custom-start-points-ed0b8b8cc04f951bc7224d792c9c68010388f9ebf3c45d9a5d375be3a68d0b2e",
+            "previous_template_reference_name": "custom-start-points"
           },
-          "commit_lead_time": 1060086.0,
+          "commit_lead_time": 1059927.0,
+          "artifact_compliance_in_flow": true,
+          "flow_reasons_for_non_compliance": []
+        },
+        {
+          "flow_name": "snyk-aws-beta-per-artifact",
+          "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+          "template_reference_name": "custom-start-points",
+          "git_commit": "66785384faab54e612390a18cc8d96fc529ee6f6",
+          "commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6",
+          "git_commit_info": {
+            "sha1": "66785384faab54e612390a18cc8d96fc529ee6f6",
+            "message": "Merge pull request #8 from cyber-dojo/fail-find-artifacts-on-pipe-error\n\nSurface kosli failures and read the primary host",
+            "author": "Jon Jagger <jon@kosli.com>",
+            "branch": "main",
+            "timestamp": 1794985505.0,
+            "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
+          },
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-beta-per-artifact/artifacts/79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9?artifact_id=9111b9a2-a106-4e71-ae7f-f85cf568",
+          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-beta-per-artifact",
+          "deployment_diff": {
+            "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/66785384faab54e612390a18cc8d96fc529ee6f6...66785384faab54e612390a18cc8d96fc529ee6f6",
+            "previous_git_commit": "66785384faab54e612390a18cc8d96fc529ee6f6",
+            "previous_git_commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6",
+            "previous_fingerprint": "78753c1204076896b06cf85e8ae42fab94d4e07bc41cbf7be0b95756d3c6dd68",
+            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/custom-start-points:4726aea@sha256:78753c1204076896b06cf85e8ae42fab94d4e07bc41cbf7be0b95756d3c6dd68",
+            "previous_artifact_compliance_state": "COMPLIANT",
+            "previous_running": false,
+            "previous_trail_name": "custom-start-points-78753c1204076896b06cf85e8ae42fab94d4e07bc41cbf7be0b95756d3c6dd68",
+            "previous_template_reference_name": "custom-start-points"
+          },
+          "commit_lead_time": 1059927.0,
           "artifact_compliance_in_flow": true,
           "flow_reasons_for_non_compliance": []
         }
       ],
       "ecs_context": {
-        "task_arn": "arn:aws:ecs:eu-central-1:274425519734:task/app/16119ce9295f405dada191d54f8f8a88",
+        "task_arn": "arn:aws:ecs:eu-central-1:274425519734:task/app/f6723a4392c04d9ba573320e966c780d",
         "cluster_name": "app",
-        "service_name": "dashboard"
+        "service_name": "custom-start-points"
       }
     },
     {
-      "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:f1e01c2@sha256:93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+      "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/exercises-start-points:0f0ac60@sha256:434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
       "compliant": true,
       "deployments": [],
       "policy_decisions": [
@@ -823,8 +968,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "web-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "exercises-start-points-ci",
+                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
                     "artifact_status": null
                   }
                 },
@@ -840,7 +985,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
                     "artifact_status": null
                   }
                 }
@@ -860,8 +1013,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "web-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "exercises-start-points-ci",
+                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -877,7 +1030,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -902,8 +1063,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "web-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "exercises-start-points-ci",
+                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
                     "artifact_status": null
                   }
                 },
@@ -919,7 +1080,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
                     "artifact_status": null
                   }
                 }
@@ -946,8 +1115,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_satisfied",
                   "context": {
-                    "flow_name": "web-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "exercises-start-points-ci",
+                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
                     "artifact_status": null
                   }
                 },
@@ -963,7 +1132,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_satisfied",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_satisfied",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
                     "artifact_status": null
                   }
                 }
@@ -983,8 +1160,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "web-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "exercises-start-points-ci",
+                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -1000,7 +1177,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -1025,8 +1210,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_satisfied",
                   "context": {
-                    "flow_name": "web-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "exercises-start-points-ci",
+                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
                     "artifact_status": null,
                     "for_control": "SDLC-CTRL-0002"
                   }
@@ -1044,7 +1229,16 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "artifact_status": null,
+                    "for_control": "SDLC-CTRL-0002"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
                     "artifact_status": null,
                     "for_control": "SDLC-CTRL-0002"
                   }
@@ -1072,8 +1266,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "web-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "exercises-start-points-ci",
+                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
                     "artifact_status": null
                   }
                 },
@@ -1089,7 +1283,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
                     "artifact_status": null
                   }
                 }
@@ -1109,8 +1311,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "web-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "exercises-start-points-ci",
+                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -1126,7 +1328,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -1151,8 +1361,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_satisfied",
                   "context": {
-                    "flow_name": "web-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "exercises-start-points-ci",
+                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
                     "artifact_status": null
                   }
                 },
@@ -1168,7 +1378,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
                     "artifact_status": null
                   }
                 }
@@ -1195,8 +1413,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "web-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "exercises-start-points-ci",
+                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
                     "artifact_status": null
                   }
                 },
@@ -1212,7 +1430,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
                     "artifact_status": null
                   }
                 }
@@ -1232,8 +1458,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "web-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "exercises-start-points-ci",
+                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -1249,7 +1475,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -1274,8 +1508,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "web-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "exercises-start-points-ci",
+                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
                     "artifact_status": null,
                     "for_control": "SDLC-CTRL-0022"
                   }
@@ -1293,7 +1527,16 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_satisfied",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "artifact_status": null,
+                    "for_control": "SDLC-CTRL-0022"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
                     "artifact_status": null,
                     "for_control": "SDLC-CTRL-0022"
                   }
@@ -1321,8 +1564,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "web-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "exercises-start-points-ci",
+                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
                     "artifact_status": null
                   }
                 },
@@ -1338,7 +1581,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
                     "artifact_status": null
                   }
                 }
@@ -1364,8 +1615,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "web-ci",
-                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+                    "flow_name": "exercises-start-points-ci",
+                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -1381,7 +1632,15 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_satisfied",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -1392,70 +1651,68 @@ kosli get snapshot aws-prod --output=json
         }
       ],
       "reasons_for_incompliance": [],
-      "fingerprint": "93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+      "fingerprint": "434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
       "creationTimestamp": [
-        1796045441,
-        1796045446,
-        1796045446
+        1796045363
       ],
       "pods": null,
       "annotation": {
-        "type": "changed",
-        "was": 3,
-        "now": 3
+        "type": "updated-provenance",
+        "was": 1,
+        "now": 1
       },
-      "flow_name": "web-ci",
-      "git_commit": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
-      "commit_url": "https://github.com/cyber-dojo/web/commit/f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
-      "html_url": "https://app.kosli.com/cyber-dojo/flows/web-ci/artifacts/93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed?artifact_id=4123fc58-2066-47cb-818e-8d6a9dfe",
-      "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/web-ci",
+      "flow_name": "exercises-start-points-ci",
+      "git_commit": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+      "commit_url": "https://github.com/cyber-dojo/exercises-start-points/commit/0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+      "html_url": "https://app.kosli.com/cyber-dojo/flows/exercises-start-points-ci/artifacts/434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666?artifact_id=cdf91f00-87d1-4ed9-a8e7-fb7227ce",
+      "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/exercises-start-points-ci",
       "deployment_diff": {
-        "diff_url": "https://github.com/cyber-dojo/web/compare/bcb5902178a74126ae2593f6c3189cacb9d049fb...f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
-        "previous_git_commit": "bcb5902178a74126ae2593f6c3189cacb9d049fb",
-        "previous_git_commit_url": "https://github.com/cyber-dojo/web/commit/bcb5902178a74126ae2593f6c3189cacb9d049fb",
-        "previous_fingerprint": "97119d390de442ea20818f83d061bd7e137a8d4cedcbf98b94b1bc5d4810a59f",
-        "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:bcb5902@sha256:97119d390de442ea20818f83d061bd7e137a8d4cedcbf98b94b1bc5d4810a59f",
+        "diff_url": "https://github.com/cyber-dojo/exercises-start-points/compare/cfb37e8c1a1634799f4518186603ce6da97d0958...0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+        "previous_git_commit": "cfb37e8c1a1634799f4518186603ce6da97d0958",
+        "previous_git_commit_url": "https://github.com/cyber-dojo/exercises-start-points/commit/cfb37e8c1a1634799f4518186603ce6da97d0958",
+        "previous_fingerprint": "f704b506936a4f135ab63a61eb01930e6c420eef6f2d6c8074426bace2a52235",
+        "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/exercises-start-points:cfb37e8@sha256:f704b506936a4f135ab63a61eb01930e6c420eef6f2d6c8074426bace2a52235",
         "previous_artifact_compliance_state": "COMPLIANT",
         "previous_running": false,
-        "previous_trail_name": "bcb5902178a74126ae2593f6c3189cacb9d049fb",
-        "previous_template_reference_name": "web"
+        "previous_trail_name": "cfb37e8c1a1634799f4518186603ce6da97d0958",
+        "previous_template_reference_name": "exercises-start-points"
       },
-      "commit_lead_time": 2157.0,
+      "commit_lead_time": 1498.0,
       "flows": [
         {
-          "flow_name": "web-ci",
-          "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
-          "template_reference_name": "web",
-          "git_commit": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
-          "commit_url": "https://github.com/cyber-dojo/web/commit/f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+          "flow_name": "exercises-start-points-ci",
+          "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+          "template_reference_name": "exercises-start-points",
+          "git_commit": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+          "commit_url": "https://github.com/cyber-dojo/exercises-start-points/commit/0f0ac604f10c90ed4a56f14546975fb352ed1c07",
           "git_commit_info": {
-            "sha1": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
-            "message": "Dockerfile - Automated base-image update (#486)\n\nCo-authored-by: JonJagger <JonJagger@users.noreply.github.com>",
+            "sha1": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+            "message": "Merge pull request #163 from cyber-dojo/update-base-image-e94f1d6\n\nMerge update-base-image into main",
             "author": "Jon Jagger <jon@kosli.com>",
-            "timestamp": 1796043284.0,
-            "url": "https://github.com/cyber-dojo/web/commit/f1e01c293f3dd898c4abdcd6ac80612fe643eb6e"
+            "timestamp": 1796043865.0,
+            "url": "https://github.com/cyber-dojo/exercises-start-points/commit/0f0ac604f10c90ed4a56f14546975fb352ed1c07"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/web-ci/artifacts/93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed?artifact_id=4123fc58-2066-47cb-818e-8d6a9dfe",
-          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/web-ci",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/exercises-start-points-ci/artifacts/434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666?artifact_id=cdf91f00-87d1-4ed9-a8e7-fb7227ce",
+          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/exercises-start-points-ci",
           "deployment_diff": {
-            "diff_url": "https://github.com/cyber-dojo/web/compare/bcb5902178a74126ae2593f6c3189cacb9d049fb...f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
-            "previous_git_commit": "bcb5902178a74126ae2593f6c3189cacb9d049fb",
-            "previous_git_commit_url": "https://github.com/cyber-dojo/web/commit/bcb5902178a74126ae2593f6c3189cacb9d049fb",
-            "previous_fingerprint": "97119d390de442ea20818f83d061bd7e137a8d4cedcbf98b94b1bc5d4810a59f",
-            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:bcb5902@sha256:97119d390de442ea20818f83d061bd7e137a8d4cedcbf98b94b1bc5d4810a59f",
+            "diff_url": "https://github.com/cyber-dojo/exercises-start-points/compare/cfb37e8c1a1634799f4518186603ce6da97d0958...0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+            "previous_git_commit": "cfb37e8c1a1634799f4518186603ce6da97d0958",
+            "previous_git_commit_url": "https://github.com/cyber-dojo/exercises-start-points/commit/cfb37e8c1a1634799f4518186603ce6da97d0958",
+            "previous_fingerprint": "f704b506936a4f135ab63a61eb01930e6c420eef6f2d6c8074426bace2a52235",
+            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/exercises-start-points:cfb37e8@sha256:f704b506936a4f135ab63a61eb01930e6c420eef6f2d6c8074426bace2a52235",
             "previous_artifact_compliance_state": "COMPLIANT",
             "previous_running": false,
-            "previous_trail_name": "bcb5902178a74126ae2593f6c3189cacb9d049fb",
-            "previous_template_reference_name": "web"
+            "previous_trail_name": "cfb37e8c1a1634799f4518186603ce6da97d0958",
+            "previous_template_reference_name": "exercises-start-points"
           },
-          "commit_lead_time": 2157.0,
+          "commit_lead_time": 1498.0,
           "artifact_compliance_in_flow": true,
           "flow_reasons_for_non_compliance": []
         },
         {
           "flow_name": "production-promotion",
           "trail_name": "promote-all-46",
-          "template_reference_name": "web",
+          "template_reference_name": "exercises-start-points",
           "git_commit": "f1f6cd6bce0e887649f077657215b50f9cf47d93",
           "commit_url": "https://github.com/cyber-dojo/aws-prod-co-promotion/commit/f1f6cd6bce0e887649f077657215b50f9cf47d93",
           "git_commit_info": {
@@ -1466,27 +1723,27 @@ kosli get snapshot aws-prod --output=json
             "timestamp": 1791649272.0,
             "url": "https://github.com/cyber-dojo/aws-prod-co-promotion/commit/f1f6cd6bce0e887649f077657215b50f9cf47d93"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/production-promotion/artifacts/93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed?artifact_id=ee731693-fc02-498f-bbd2-3aba8131",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/production-promotion/artifacts/434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666?artifact_id=efb6f08a-128e-4cba-b8d0-710f855b",
           "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/production-promotion",
           "deployment_diff": {
             "diff_url": "https://github.com/cyber-dojo/aws-prod-co-promotion/compare/f1f6cd6bce0e887649f077657215b50f9cf47d93...f1f6cd6bce0e887649f077657215b50f9cf47d93",
             "previous_git_commit": "f1f6cd6bce0e887649f077657215b50f9cf47d93",
             "previous_git_commit_url": "https://github.com/cyber-dojo/aws-prod-co-promotion/commit/f1f6cd6bce0e887649f077657215b50f9cf47d93",
-            "previous_fingerprint": "190c8fe875865d44caedea787e083c4abdfb9c4457d5d9693f93dda8224459b6",
-            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/creator:f1e01c2@sha256:190c8fe875865d44caedea787e083c4abdfb9c4457d5d9693f93dda8224459b6",
+            "previous_fingerprint": "f704b506936a4f135ab63a61eb01930e6c420eef6f2d6c8074426bace2a52235",
+            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/exercises-start-points:cfb37e8@sha256:f704b506936a4f135ab63a61eb01930e6c420eef6f2d6c8074426bace2a52235",
             "previous_artifact_compliance_state": "COMPLIANT",
-            "previous_running": true,
-            "previous_trail_name": "promote-all-46",
-            "previous_template_reference_name": "web"
+            "previous_running": false,
+            "previous_trail_name": "promote-all-45",
+            "previous_template_reference_name": "exercises-start-points"
           },
-          "commit_lead_time": 4396169.0,
+          "commit_lead_time": 4396091.0,
           "artifact_compliance_in_flow": true,
           "flow_reasons_for_non_compliance": []
         },
         {
           "flow_name": "snyk-aws-prod-per-artifact",
-          "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
-          "template_reference_name": "web",
+          "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+          "template_reference_name": "exercises-start-points",
           "git_commit": "66785384faab54e612390a18cc8d96fc529ee6f6",
           "commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6",
           "git_commit_info": {
@@ -1497,28 +1754,59 @@ kosli get snapshot aws-prod --output=json
             "timestamp": 1794985505.0,
             "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed?artifact_id=6c44e80f-ea26-4b30-b976-302b89d1",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666?artifact_id=a2ab4ff5-abb5-470e-8325-81eecf16",
           "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact",
           "deployment_diff": {
             "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/30111f180ac4e3611cdbd7d805381a0bb9f53cff...66785384faab54e612390a18cc8d96fc529ee6f6",
             "previous_git_commit": "30111f180ac4e3611cdbd7d805381a0bb9f53cff",
             "previous_git_commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/30111f180ac4e3611cdbd7d805381a0bb9f53cff",
-            "previous_fingerprint": "e24bd03714d2e583a2196c0eaf82b2aad8eeecf73f29aec58875994b82f0f418",
-            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:236898f@sha256:e24bd03714d2e583a2196c0eaf82b2aad8eeecf73f29aec58875994b82f0f418",
+            "previous_fingerprint": "bc1dae4e8ce742e027a6dc6b68e44c65361cd48e588483d3fd9f6d6911a84c31",
+            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/exercises-start-points:d01bb39@sha256:bc1dae4e8ce742e027a6dc6b68e44c65361cd48e588483d3fd9f6d6911a84c31",
             "previous_artifact_compliance_state": "COMPLIANT",
             "previous_running": false,
-            "previous_trail_name": "web-e24bd03714d2e583a2196c0eaf82b2aad8eeecf73f29aec58875994b82f0f418",
-            "previous_template_reference_name": "web"
+            "previous_trail_name": "exercises-start-points-bc1dae4e8ce742e027a6dc6b68e44c65361cd48e588483d3fd9f6d6911a84c31",
+            "previous_template_reference_name": "exercises-start-points"
           },
-          "commit_lead_time": 1059936.0,
+          "commit_lead_time": 1059858.0,
+          "artifact_compliance_in_flow": true,
+          "flow_reasons_for_non_compliance": []
+        },
+        {
+          "flow_name": "snyk-aws-beta-per-artifact",
+          "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+          "template_reference_name": "exercises-start-points",
+          "git_commit": "66785384faab54e612390a18cc8d96fc529ee6f6",
+          "commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6",
+          "git_commit_info": {
+            "sha1": "66785384faab54e612390a18cc8d96fc529ee6f6",
+            "message": "Merge pull request #8 from cyber-dojo/fail-find-artifacts-on-pipe-error\n\nSurface kosli failures and read the primary host",
+            "author": "Jon Jagger <jon@kosli.com>",
+            "branch": "main",
+            "timestamp": 1794985505.0,
+            "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
+          },
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-beta-per-artifact/artifacts/434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666?artifact_id=6be54b84-4680-4b07-96f6-fa3386a6",
+          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-beta-per-artifact",
+          "deployment_diff": {
+            "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/66785384faab54e612390a18cc8d96fc529ee6f6...66785384faab54e612390a18cc8d96fc529ee6f6",
+            "previous_git_commit": "66785384faab54e612390a18cc8d96fc529ee6f6",
+            "previous_git_commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6",
+            "previous_fingerprint": "93747ec121d5e2dfde7c3528cae4a90bea44818c16184ad382c9e7ad8fed1bc9",
+            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/exercises-start-points:530926a@sha256:93747ec121d5e2dfde7c3528cae4a90bea44818c16184ad382c9e7ad8fed1bc9",
+            "previous_artifact_compliance_state": "COMPLIANT",
+            "previous_running": false,
+            "previous_trail_name": "exercises-start-points-93747ec121d5e2dfde7c3528cae4a90bea44818c16184ad382c9e7ad8fed1bc9",
+            "previous_template_reference_name": "exercises-start-points"
+          },
+          "commit_lead_time": 1059858.0,
           "artifact_compliance_in_flow": true,
           "flow_reasons_for_non_compliance": []
         }
       ],
       "ecs_context": {
-        "task_arn": "arn:aws:ecs:eu-central-1:274425519734:task/app/9a13fa34fcc14c83abeb9c65a1cea144",
+        "task_arn": "arn:aws:ecs:eu-central-1:274425519734:task/app/528aeaa3cf0c4636948df30159510ab0",
         "cluster_name": "app",
-        "service_name": "web"
+        "service_name": "exercises-start-points"
       }
     },
     {
@@ -2330,7 +2618,7 @@ kosli get snapshot aws-prod --output=json
             "timestamp": 1794985505.0,
             "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/249602ddeee044dd8235458ab5c9b91f12633cf919e2af1255d83255cb7b4547?artifact_id=69ad6919-07b8-4243-bec7-89d87f86",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/249602ddeee044dd8235458ab5c9b91f12633cf919e2af1255d83255cb7b4547?artifact_id=b76dd7c5-cfd4-4302-9fc5-5b430755",
           "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact",
           "deployment_diff": {
             "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/30111f180ac4e3611cdbd7d805381a0bb9f53cff...66785384faab54e612390a18cc8d96fc529ee6f6",
@@ -2361,7 +2649,7 @@ kosli get snapshot aws-prod --output=json
             "timestamp": 1794985505.0,
             "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-beta-per-artifact/artifacts/249602ddeee044dd8235458ab5c9b91f12633cf919e2af1255d83255cb7b4547?artifact_id=1a7e40e8-e7f2-41c5-961c-b6cb4737",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-beta-per-artifact/artifacts/249602ddeee044dd8235458ab5c9b91f12633cf919e2af1255d83255cb7b4547?artifact_id=841fdae2-f954-4119-ac18-7113fb07",
           "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-beta-per-artifact",
           "deployment_diff": {
             "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/66785384faab54e612390a18cc8d96fc529ee6f6...66785384faab54e612390a18cc8d96fc529ee6f6",
@@ -2383,6 +2671,870 @@ kosli get snapshot aws-prod --output=json
         "task_arn": "arn:aws:ecs:eu-central-1:274425519734:task/app/fa1b46b4457b4465aa295f8c2e37cd90",
         "cluster_name": "app",
         "service_name": "differ"
+      }
+    },
+    {
+      "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/nginx:fa3bec6@sha256:56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+      "compliant": true,
+      "deployments": [],
+      "policy_decisions": [
+        {
+          "policy_version": 2,
+          "status": "COMPLIANT",
+          "rule_evaluations": [
+            {
+              "rule": {
+                "type": "provenance",
+                "definition": {
+                  "required": false,
+                  "exceptions": []
+                }
+              },
+              "satisfied": null,
+              "ignored": true,
+              "resolutions": [
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "nginx-ci",
+                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "production-promotion",
+                    "trail_name": "promotion-one-189",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-prod-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": null
+                  }
+                }
+              ]
+            },
+            {
+              "rule": {
+                "type": "trail-compliance",
+                "definition": {
+                  "required": false,
+                  "exceptions": []
+                }
+              },
+              "satisfied": null,
+              "ignored": true,
+              "resolutions": [
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "nginx-ci",
+                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "production-promotion",
+                    "trail_name": "promotion-one-189",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-prod-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": "COMPLIANT"
+                  }
+                }
+              ]
+            },
+            {
+              "rule": {
+                "type": "attestation",
+                "definition": {
+                  "if": {
+                    "text": "flow.name == \"production-promotion\""
+                  },
+                  "name": "snyk-scan",
+                  "type": "decision",
+                  "must_be_compliant": true,
+                  "for_control": null
+                }
+              },
+              "satisfied": true,
+              "ignored": false,
+              "resolutions": [
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "nginx-ci",
+                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_satisfied",
+                  "context": {
+                    "flow_name": "production-promotion",
+                    "trail_name": "promotion-one-189",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-prod-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": null
+                  }
+                }
+              ]
+            }
+          ],
+          "policy_name": "production-promotion"
+        },
+        {
+          "policy_version": 3,
+          "status": "COMPLIANT",
+          "rule_evaluations": [
+            {
+              "rule": {
+                "type": "provenance",
+                "definition": {
+                  "required": true,
+                  "exceptions": []
+                }
+              },
+              "satisfied": true,
+              "ignored": false,
+              "resolutions": [
+                {
+                  "type": "rule_satisfied",
+                  "context": {
+                    "flow_name": "nginx-ci",
+                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_satisfied",
+                  "context": {
+                    "flow_name": "production-promotion",
+                    "trail_name": "promotion-one-189",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_satisfied",
+                  "context": {
+                    "flow_name": "snyk-aws-prod-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_satisfied",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": null
+                  }
+                }
+              ]
+            },
+            {
+              "rule": {
+                "type": "trail-compliance",
+                "definition": {
+                  "required": false,
+                  "exceptions": []
+                }
+              },
+              "satisfied": null,
+              "ignored": true,
+              "resolutions": [
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "nginx-ci",
+                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "production-promotion",
+                    "trail_name": "promotion-one-189",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-prod-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": "COMPLIANT"
+                  }
+                }
+              ]
+            },
+            {
+              "rule": {
+                "type": "attestation",
+                "definition": {
+                  "if": {
+                    "text": "flow.tags.kind == \"build\""
+                  },
+                  "name": "*",
+                  "type": "decision",
+                  "must_be_compliant": true,
+                  "for_control": "SDLC-CTRL-0002"
+                }
+              },
+              "satisfied": true,
+              "ignored": false,
+              "resolutions": [
+                {
+                  "type": "rule_satisfied",
+                  "context": {
+                    "flow_name": "nginx-ci",
+                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
+                    "artifact_status": null,
+                    "for_control": "SDLC-CTRL-0002"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "production-promotion",
+                    "trail_name": "promotion-one-189",
+                    "artifact_status": null,
+                    "for_control": "SDLC-CTRL-0002"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-prod-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": null,
+                    "for_control": "SDLC-CTRL-0002"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": null,
+                    "for_control": "SDLC-CTRL-0002"
+                  }
+                }
+              ]
+            }
+          ],
+          "policy_name": "provenance"
+        },
+        {
+          "policy_version": 3,
+          "status": "COMPLIANT",
+          "rule_evaluations": [
+            {
+              "rule": {
+                "type": "provenance",
+                "definition": {
+                  "required": false,
+                  "exceptions": []
+                }
+              },
+              "satisfied": null,
+              "ignored": true,
+              "resolutions": [
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "nginx-ci",
+                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "production-promotion",
+                    "trail_name": "promotion-one-189",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-prod-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": null
+                  }
+                }
+              ]
+            },
+            {
+              "rule": {
+                "type": "trail-compliance",
+                "definition": {
+                  "required": false,
+                  "exceptions": []
+                }
+              },
+              "satisfied": null,
+              "ignored": true,
+              "resolutions": [
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "nginx-ci",
+                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "production-promotion",
+                    "trail_name": "promotion-one-189",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-prod-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": "COMPLIANT"
+                  }
+                }
+              ]
+            },
+            {
+              "rule": {
+                "type": "attestation",
+                "definition": {
+                  "if": {
+                    "text": "flow.tags.kind == \"build\""
+                  },
+                  "name": "*",
+                  "type": "pull_request",
+                  "must_be_compliant": true,
+                  "for_control": null
+                }
+              },
+              "satisfied": true,
+              "ignored": false,
+              "resolutions": [
+                {
+                  "type": "rule_satisfied",
+                  "context": {
+                    "flow_name": "nginx-ci",
+                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "production-promotion",
+                    "trail_name": "promotion-one-189",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-prod-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": null
+                  }
+                }
+              ]
+            }
+          ],
+          "policy_name": "pull-request"
+        },
+        {
+          "policy_version": 4,
+          "status": "COMPLIANT",
+          "rule_evaluations": [
+            {
+              "rule": {
+                "type": "provenance",
+                "definition": {
+                  "required": false,
+                  "exceptions": []
+                }
+              },
+              "satisfied": null,
+              "ignored": true,
+              "resolutions": [
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "nginx-ci",
+                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "production-promotion",
+                    "trail_name": "promotion-one-189",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-prod-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": null
+                  }
+                }
+              ]
+            },
+            {
+              "rule": {
+                "type": "trail-compliance",
+                "definition": {
+                  "required": false,
+                  "exceptions": []
+                }
+              },
+              "satisfied": null,
+              "ignored": true,
+              "resolutions": [
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "nginx-ci",
+                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "production-promotion",
+                    "trail_name": "promotion-one-189",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-prod-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": "COMPLIANT"
+                  }
+                }
+              ]
+            },
+            {
+              "rule": {
+                "type": "attestation",
+                "definition": {
+                  "if": {
+                    "text": "flow.name == \"snyk-aws-prod-per-artifact\""
+                  },
+                  "name": "snyk-container-scan",
+                  "type": "decision",
+                  "must_be_compliant": true,
+                  "for_control": "SDLC-CTRL-0022"
+                }
+              },
+              "satisfied": true,
+              "ignored": false,
+              "resolutions": [
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "nginx-ci",
+                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
+                    "artifact_status": null,
+                    "for_control": "SDLC-CTRL-0022"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "production-promotion",
+                    "trail_name": "promotion-one-189",
+                    "artifact_status": null,
+                    "for_control": "SDLC-CTRL-0022"
+                  }
+                },
+                {
+                  "type": "rule_satisfied",
+                  "context": {
+                    "flow_name": "snyk-aws-prod-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": null,
+                    "for_control": "SDLC-CTRL-0022"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": null,
+                    "for_control": "SDLC-CTRL-0022"
+                  }
+                }
+              ]
+            }
+          ],
+          "policy_name": "snyk-scan-aws-prod"
+        },
+        {
+          "policy_version": 2,
+          "status": "COMPLIANT",
+          "rule_evaluations": [
+            {
+              "rule": {
+                "type": "provenance",
+                "definition": {
+                  "required": false,
+                  "exceptions": []
+                }
+              },
+              "satisfied": null,
+              "ignored": true,
+              "resolutions": [
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "nginx-ci",
+                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "production-promotion",
+                    "trail_name": "promotion-one-189",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-prod-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": null
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": null
+                  }
+                }
+              ]
+            },
+            {
+              "rule": {
+                "type": "trail-compliance",
+                "definition": {
+                  "required": true,
+                  "exceptions": [
+                    {
+                      "if": {
+                        "text": "exists(flow.tags.env) and flow.tags.env != \"aws-prod\""
+                      }
+                    }
+                  ]
+                }
+              },
+              "satisfied": true,
+              "ignored": false,
+              "resolutions": [
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "nginx-ci",
+                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_satisfied",
+                  "context": {
+                    "flow_name": "production-promotion",
+                    "trail_name": "promotion-one-189",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_satisfied",
+                  "context": {
+                    "flow_name": "snyk-aws-prod-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": "COMPLIANT"
+                  }
+                },
+                {
+                  "type": "rule_not_applicable",
+                  "context": {
+                    "flow_name": "snyk-aws-beta-per-artifact",
+                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+                    "artifact_status": "COMPLIANT"
+                  }
+                }
+              ]
+            }
+          ],
+          "policy_name": "trail-compliance-aws-prod"
+        }
+      ],
+      "reasons_for_incompliance": [],
+      "fingerprint": "56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+      "creationTimestamp": [
+        1796040848
+      ],
+      "pods": null,
+      "annotation": {
+        "type": "updated-provenance",
+        "was": 1,
+        "now": 1
+      },
+      "flow_name": "nginx-ci",
+      "git_commit": "fa3bec61816437f32d8f1ee86728de7addec9641",
+      "commit_url": "https://github.com/cyber-dojo/nginx/commit/fa3bec61816437f32d8f1ee86728de7addec9641",
+      "html_url": "https://app.kosli.com/cyber-dojo/flows/nginx-ci/artifacts/56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2?artifact_id=456327ba-a3de-4a51-bfd2-e64ccd28",
+      "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/nginx-ci",
+      "deployment_diff": {
+        "diff_url": "https://github.com/cyber-dojo/nginx/compare/a173ddba4169059477911c4fa0c73674407712a5...fa3bec61816437f32d8f1ee86728de7addec9641",
+        "previous_git_commit": "a173ddba4169059477911c4fa0c73674407712a5",
+        "previous_git_commit_url": "https://github.com/cyber-dojo/nginx/commit/a173ddba4169059477911c4fa0c73674407712a5",
+        "previous_fingerprint": "7acc042e14f2b5d32bffdf245459315adcc54a913c861b18826f76b4d07fa329",
+        "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/nginx:a173ddb@sha256:7acc042e14f2b5d32bffdf245459315adcc54a913c861b18826f76b4d07fa329",
+        "previous_artifact_compliance_state": "COMPLIANT",
+        "previous_running": false,
+        "previous_trail_name": "a173ddba4169059477911c4fa0c73674407712a5",
+        "previous_template_reference_name": "nginx"
+      },
+      "commit_lead_time": 5458.0,
+      "flows": [
+        {
+          "flow_name": "nginx-ci",
+          "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
+          "template_reference_name": "nginx",
+          "git_commit": "fa3bec61816437f32d8f1ee86728de7addec9641",
+          "commit_url": "https://github.com/cyber-dojo/nginx/commit/fa3bec61816437f32d8f1ee86728de7addec9641",
+          "git_commit_info": {
+            "sha1": "fa3bec61816437f32d8f1ee86728de7addec9641",
+            "message": "Merge pull request #192 from cyber-dojo/run-workflow-162\n\nRun workflow to fix new libxml2 snyk vuln",
+            "author": "Jon Jagger <jon@kosli.com>",
+            "timestamp": 1796035390.0,
+            "url": "https://github.com/cyber-dojo/nginx/commit/fa3bec61816437f32d8f1ee86728de7addec9641"
+          },
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/nginx-ci/artifacts/56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2?artifact_id=456327ba-a3de-4a51-bfd2-e64ccd28",
+          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/nginx-ci",
+          "deployment_diff": {
+            "diff_url": "https://github.com/cyber-dojo/nginx/compare/a173ddba4169059477911c4fa0c73674407712a5...fa3bec61816437f32d8f1ee86728de7addec9641",
+            "previous_git_commit": "a173ddba4169059477911c4fa0c73674407712a5",
+            "previous_git_commit_url": "https://github.com/cyber-dojo/nginx/commit/a173ddba4169059477911c4fa0c73674407712a5",
+            "previous_fingerprint": "7acc042e14f2b5d32bffdf245459315adcc54a913c861b18826f76b4d07fa329",
+            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/nginx:a173ddb@sha256:7acc042e14f2b5d32bffdf245459315adcc54a913c861b18826f76b4d07fa329",
+            "previous_artifact_compliance_state": "COMPLIANT",
+            "previous_running": false,
+            "previous_trail_name": "a173ddba4169059477911c4fa0c73674407712a5",
+            "previous_template_reference_name": "nginx"
+          },
+          "commit_lead_time": 5458.0,
+          "artifact_compliance_in_flow": true,
+          "flow_reasons_for_non_compliance": []
+        },
+        {
+          "flow_name": "production-promotion",
+          "trail_name": "promotion-one-189",
+          "template_reference_name": "nginx",
+          "git_commit": "f1f6cd6bce0e887649f077657215b50f9cf47d93",
+          "commit_url": "https://github.com/cyber-dojo/aws-prod-co-promotion/commit/f1f6cd6bce0e887649f077657215b50f9cf47d93",
+          "git_commit_info": {
+            "sha1": "f1f6cd6bce0e887649f077657215b50f9cf47d93",
+            "message": "Merge pull request #19 from cyber-dojo/cap-parallel-prod-applies\n\nCap promote-all prod applies at three at a time",
+            "author": "Jon Jagger <jon@kosli.com>",
+            "branch": "main",
+            "timestamp": 1791649272.0,
+            "url": "https://github.com/cyber-dojo/aws-prod-co-promotion/commit/f1f6cd6bce0e887649f077657215b50f9cf47d93"
+          },
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/production-promotion/artifacts/56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2?artifact_id=c0dcae58-0716-4136-9565-1ddbf9c6",
+          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/production-promotion",
+          "deployment_diff": {
+            "diff_url": "https://github.com/cyber-dojo/aws-prod-co-promotion/compare/f1f6cd6bce0e887649f077657215b50f9cf47d93...f1f6cd6bce0e887649f077657215b50f9cf47d93",
+            "previous_git_commit": "f1f6cd6bce0e887649f077657215b50f9cf47d93",
+            "previous_git_commit_url": "https://github.com/cyber-dojo/aws-prod-co-promotion/commit/f1f6cd6bce0e887649f077657215b50f9cf47d93",
+            "previous_fingerprint": "7acc042e14f2b5d32bffdf245459315adcc54a913c861b18826f76b4d07fa329",
+            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/nginx:a173ddb@sha256:7acc042e14f2b5d32bffdf245459315adcc54a913c861b18826f76b4d07fa329",
+            "previous_artifact_compliance_state": "COMPLIANT",
+            "previous_running": false,
+            "previous_trail_name": "promote-all-44",
+            "previous_template_reference_name": "nginx"
+          },
+          "commit_lead_time": 4391576.0,
+          "artifact_compliance_in_flow": true,
+          "flow_reasons_for_non_compliance": []
+        },
+        {
+          "flow_name": "snyk-aws-prod-per-artifact",
+          "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+          "template_reference_name": "nginx",
+          "git_commit": "66785384faab54e612390a18cc8d96fc529ee6f6",
+          "commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6",
+          "git_commit_info": {
+            "sha1": "66785384faab54e612390a18cc8d96fc529ee6f6",
+            "message": "Merge pull request #8 from cyber-dojo/fail-find-artifacts-on-pipe-error\n\nSurface kosli failures and read the primary host",
+            "author": "Jon Jagger <jon@kosli.com>",
+            "branch": "main",
+            "timestamp": 1794985505.0,
+            "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
+          },
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2?artifact_id=17a67461-751e-4244-8403-24fc3607",
+          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact",
+          "deployment_diff": {
+            "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/30111f180ac4e3611cdbd7d805381a0bb9f53cff...66785384faab54e612390a18cc8d96fc529ee6f6",
+            "previous_git_commit": "30111f180ac4e3611cdbd7d805381a0bb9f53cff",
+            "previous_git_commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/30111f180ac4e3611cdbd7d805381a0bb9f53cff",
+            "previous_fingerprint": "aa63057d266fea8e2336b5d046a85889dd2ec37023cb81a465f6fff6c999c2c5",
+            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/nginx:bd3938c@sha256:aa63057d266fea8e2336b5d046a85889dd2ec37023cb81a465f6fff6c999c2c5",
+            "previous_artifact_compliance_state": "COMPLIANT",
+            "previous_running": false,
+            "previous_trail_name": "nginx-aa63057d266fea8e2336b5d046a85889dd2ec37023cb81a465f6fff6c999c2c5",
+            "previous_template_reference_name": "nginx"
+          },
+          "commit_lead_time": 1055343.0,
+          "artifact_compliance_in_flow": true,
+          "flow_reasons_for_non_compliance": []
+        },
+        {
+          "flow_name": "snyk-aws-beta-per-artifact",
+          "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
+          "template_reference_name": "nginx",
+          "git_commit": "66785384faab54e612390a18cc8d96fc529ee6f6",
+          "commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6",
+          "git_commit_info": {
+            "sha1": "66785384faab54e612390a18cc8d96fc529ee6f6",
+            "message": "Merge pull request #8 from cyber-dojo/fail-find-artifacts-on-pipe-error\n\nSurface kosli failures and read the primary host",
+            "author": "Jon Jagger <jon@kosli.com>",
+            "branch": "main",
+            "timestamp": 1794985505.0,
+            "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
+          },
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-beta-per-artifact/artifacts/56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2?artifact_id=771c2b4d-e17e-4608-8083-37181149",
+          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-beta-per-artifact",
+          "deployment_diff": {
+            "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/66785384faab54e612390a18cc8d96fc529ee6f6...66785384faab54e612390a18cc8d96fc529ee6f6",
+            "previous_git_commit": "66785384faab54e612390a18cc8d96fc529ee6f6",
+            "previous_git_commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6",
+            "previous_fingerprint": "7acc042e14f2b5d32bffdf245459315adcc54a913c861b18826f76b4d07fa329",
+            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/nginx:a173ddb@sha256:7acc042e14f2b5d32bffdf245459315adcc54a913c861b18826f76b4d07fa329",
+            "previous_artifact_compliance_state": "COMPLIANT",
+            "previous_running": false,
+            "previous_trail_name": "nginx-7acc042e14f2b5d32bffdf245459315adcc54a913c861b18826f76b4d07fa329",
+            "previous_template_reference_name": "nginx"
+          },
+          "commit_lead_time": 1055343.0,
+          "artifact_compliance_in_flow": true,
+          "flow_reasons_for_non_compliance": []
+        }
+      ],
+      "ecs_context": {
+        "task_arn": "arn:aws:ecs:eu-central-1:274425519734:task/app/bab88a0e6d294283b9a33ac30c3a053c",
+        "cluster_name": "app",
+        "service_name": "nginx"
       }
     },
     {
@@ -3080,7 +4232,7 @@ kosli get snapshot aws-prod --output=json
             "timestamp": 1794985505.0,
             "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/fc96b29e640b88dc57d0afdf6051e9758b357662349cec2252a441c5df9de4f5?artifact_id=0a3caa48-bf45-4f8e-a1dd-d4446973",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/fc96b29e640b88dc57d0afdf6051e9758b357662349cec2252a441c5df9de4f5?artifact_id=44934ede-93ee-42c1-8b85-736c6d89",
           "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact",
           "deployment_diff": {
             "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/30111f180ac4e3611cdbd7d805381a0bb9f53cff...66785384faab54e612390a18cc8d96fc529ee6f6",
@@ -3944,7 +5096,7 @@ kosli get snapshot aws-prod --output=json
             "timestamp": 1794985505.0,
             "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/f872399b60ad6c1874390585f58cf4eeb18debec89aa90273ac30e3261be0bca?artifact_id=731a49db-12eb-4276-9ad1-4628ee51",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/f872399b60ad6c1874390585f58cf4eeb18debec89aa90273ac30e3261be0bca?artifact_id=33b2e650-8c35-48d0-8e76-8e04ec6c",
           "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact",
           "deployment_diff": {
             "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/30111f180ac4e3611cdbd7d805381a0bb9f53cff...66785384faab54e612390a18cc8d96fc529ee6f6",
@@ -4663,7 +5815,7 @@ kosli get snapshot aws-prod --output=json
             "timestamp": 1794985505.0,
             "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/f118acad38e2aa39a0b46c2776f75bfc88ac776c46493d686ab58d21d2d86271?artifact_id=0b4e6413-815d-4bb5-966e-a5ec8ffc",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/f118acad38e2aa39a0b46c2776f75bfc88ac776c46493d686ab58d21d2d86271?artifact_id=b9210b61-0c28-4cbc-8188-26d149c8",
           "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact",
           "deployment_diff": {
             "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/30111f180ac4e3611cdbd7d805381a0bb9f53cff...66785384faab54e612390a18cc8d96fc529ee6f6",
@@ -5384,7 +6536,7 @@ kosli get snapshot aws-prod --output=json
             "timestamp": 1794985505.0,
             "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/a58e61ad43754c9b7c1b31056b450a7c4c15122074b0af54eaf2f547ebe61d39?artifact_id=ea180197-d45e-4698-914c-67b914bd",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/a58e61ad43754c9b7c1b31056b450a7c4c15122074b0af54eaf2f547ebe61d39?artifact_id=a09518ec-c7d6-4a97-97c4-e502ba8b",
           "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact",
           "deployment_diff": {
             "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/359c98460f5c3aefb136a77eef08d1be4c4ca08d...66785384faab54e612390a18cc8d96fc529ee6f6",
@@ -5409,7 +6561,7 @@ kosli get snapshot aws-prod --output=json
       }
     },
     {
-      "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/custom-start-points:9efb32e@sha256:79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+      "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:f1e01c2@sha256:a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
       "compliant": true,
       "deployments": [],
       "policy_decisions": [
@@ -5431,8 +6583,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "custom-start-points-ci",
-                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
+                    "flow_name": "dashboard-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": null
                   }
                 },
@@ -5448,15 +6600,7 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
                     "artifact_status": null
                   }
                 }
@@ -5476,8 +6620,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "custom-start-points-ci",
-                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
+                    "flow_name": "dashboard-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -5493,15 +6637,7 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -5526,8 +6662,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "custom-start-points-ci",
-                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
+                    "flow_name": "dashboard-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": null
                   }
                 },
@@ -5543,15 +6679,7 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
                     "artifact_status": null
                   }
                 }
@@ -5578,8 +6706,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_satisfied",
                   "context": {
-                    "flow_name": "custom-start-points-ci",
-                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
+                    "flow_name": "dashboard-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": null
                   }
                 },
@@ -5595,15 +6723,7 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_satisfied",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_satisfied",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
                     "artifact_status": null
                   }
                 }
@@ -5623,8 +6743,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "custom-start-points-ci",
-                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
+                    "flow_name": "dashboard-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -5640,15 +6760,7 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -5673,8 +6785,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_satisfied",
                   "context": {
-                    "flow_name": "custom-start-points-ci",
-                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
+                    "flow_name": "dashboard-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": null,
                     "for_control": "SDLC-CTRL-0002"
                   }
@@ -5692,16 +6804,7 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
-                    "artifact_status": null,
-                    "for_control": "SDLC-CTRL-0002"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
                     "artifact_status": null,
                     "for_control": "SDLC-CTRL-0002"
                   }
@@ -5729,8 +6832,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "custom-start-points-ci",
-                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
+                    "flow_name": "dashboard-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": null
                   }
                 },
@@ -5746,15 +6849,7 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
                     "artifact_status": null
                   }
                 }
@@ -5774,8 +6869,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "custom-start-points-ci",
-                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
+                    "flow_name": "dashboard-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -5791,15 +6886,7 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -5824,8 +6911,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_satisfied",
                   "context": {
-                    "flow_name": "custom-start-points-ci",
-                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
+                    "flow_name": "dashboard-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": null
                   }
                 },
@@ -5841,15 +6928,7 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
                     "artifact_status": null
                   }
                 }
@@ -5876,8 +6955,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "custom-start-points-ci",
-                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
+                    "flow_name": "dashboard-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": null
                   }
                 },
@@ -5893,15 +6972,7 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
                     "artifact_status": null
                   }
                 }
@@ -5921,8 +6992,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "custom-start-points-ci",
-                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
+                    "flow_name": "dashboard-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -5938,15 +7009,7 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -5971,8 +7034,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "custom-start-points-ci",
-                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
+                    "flow_name": "dashboard-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": null,
                     "for_control": "SDLC-CTRL-0022"
                   }
@@ -5990,16 +7053,7 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_satisfied",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
-                    "artifact_status": null,
-                    "for_control": "SDLC-CTRL-0022"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
                     "artifact_status": null,
                     "for_control": "SDLC-CTRL-0022"
                   }
@@ -6027,8 +7081,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "custom-start-points-ci",
-                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
+                    "flow_name": "dashboard-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": null
                   }
                 },
@@ -6044,15 +7098,7 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_not_applicable",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
                     "artifact_status": null
                   }
                 }
@@ -6078,8 +7124,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "custom-start-points-ci",
-                    "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
+                    "flow_name": "dashboard-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -6095,15 +7141,7 @@ kosli get snapshot aws-prod --output=json
                   "type": "rule_satisfied",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+                    "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -6114,9 +7152,9 @@ kosli get snapshot aws-prod --output=json
         }
       ],
       "reasons_for_incompliance": [],
-      "fingerprint": "79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
+      "fingerprint": "a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
       "creationTimestamp": [
-        1796045432
+        1796045591
       ],
       "pods": null,
       "annotation": {
@@ -6124,58 +7162,58 @@ kosli get snapshot aws-prod --output=json
         "was": 1,
         "now": 1
       },
-      "flow_name": "custom-start-points-ci",
-      "git_commit": "9efb32ea9284ce621603fd8c38f645c486743fad",
-      "commit_url": "https://github.com/cyber-dojo/custom-start-points/commit/9efb32ea9284ce621603fd8c38f645c486743fad",
-      "html_url": "https://app.kosli.com/cyber-dojo/flows/custom-start-points-ci/artifacts/79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9?artifact_id=dc4c57be-0eb4-4ae0-9fb4-605ef817",
-      "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/custom-start-points-ci",
+      "flow_name": "dashboard-ci",
+      "git_commit": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+      "commit_url": "https://github.com/cyber-dojo/web/commit/f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+      "html_url": "https://app.kosli.com/cyber-dojo/flows/dashboard-ci/artifacts/a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb?artifact_id=a33b5676-9f42-4652-b20c-d65b31a8",
+      "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/dashboard-ci",
       "deployment_diff": {
-        "diff_url": "https://github.com/cyber-dojo/custom-start-points/compare/aad12541eaefc579b91f77059df895b032eba259...9efb32ea9284ce621603fd8c38f645c486743fad",
-        "previous_git_commit": "aad12541eaefc579b91f77059df895b032eba259",
-        "previous_git_commit_url": "https://github.com/cyber-dojo/custom-start-points/commit/aad12541eaefc579b91f77059df895b032eba259",
-        "previous_fingerprint": "aeaf9f6ae23e6b8cc7534d7efbef0e79cdec5e4b2fb27576dabd24cd746a7e97",
-        "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/custom-start-points:aad1254@sha256:aeaf9f6ae23e6b8cc7534d7efbef0e79cdec5e4b2fb27576dabd24cd746a7e97",
+        "diff_url": "https://github.com/cyber-dojo/web/compare/2bf36429ac734ade22e72033fa3d663080b53b82...f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+        "previous_git_commit": "2bf36429ac734ade22e72033fa3d663080b53b82",
+        "previous_git_commit_url": "https://github.com/cyber-dojo/web/commit/2bf36429ac734ade22e72033fa3d663080b53b82",
+        "previous_fingerprint": "82183707e4f953b1cc3db650f5effb79dc755ec024e84feb59dcb4ac9195fe3c",
+        "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:2bf3642@sha256:82183707e4f953b1cc3db650f5effb79dc755ec024e84feb59dcb4ac9195fe3c",
         "previous_artifact_compliance_state": "COMPLIANT",
         "previous_running": false,
-        "previous_trail_name": "aad12541eaefc579b91f77059df895b032eba259",
-        "previous_template_reference_name": "custom-start-points"
+        "previous_trail_name": "2bf36429ac734ade22e72033fa3d663080b53b82",
+        "previous_template_reference_name": "dashboard"
       },
-      "commit_lead_time": 1562.0,
+      "commit_lead_time": 2307.0,
       "flows": [
         {
-          "flow_name": "custom-start-points-ci",
-          "trail_name": "9efb32ea9284ce621603fd8c38f645c486743fad",
-          "template_reference_name": "custom-start-points",
-          "git_commit": "9efb32ea9284ce621603fd8c38f645c486743fad",
-          "commit_url": "https://github.com/cyber-dojo/custom-start-points/commit/9efb32ea9284ce621603fd8c38f645c486743fad",
+          "flow_name": "dashboard-ci",
+          "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+          "template_reference_name": "dashboard",
+          "git_commit": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+          "commit_url": "https://github.com/cyber-dojo/web/commit/f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
           "git_commit_info": {
-            "sha1": "9efb32ea9284ce621603fd8c38f645c486743fad",
-            "message": "Merge pull request #160 from cyber-dojo/update-base-image-e94f1d6\n\nMerge update-base-image into main",
+            "sha1": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+            "message": "Dockerfile - Automated base-image update (#486)\n\nCo-authored-by: JonJagger <JonJagger@users.noreply.github.com>",
             "author": "Jon Jagger <jon@kosli.com>",
-            "timestamp": 1796043870.0,
-            "url": "https://github.com/cyber-dojo/custom-start-points/commit/9efb32ea9284ce621603fd8c38f645c486743fad"
+            "timestamp": 1796043284.0,
+            "url": "https://github.com/cyber-dojo/web/commit/f1e01c293f3dd898c4abdcd6ac80612fe643eb6e"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/custom-start-points-ci/artifacts/79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9?artifact_id=dc4c57be-0eb4-4ae0-9fb4-605ef817",
-          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/custom-start-points-ci",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/dashboard-ci/artifacts/a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb?artifact_id=a33b5676-9f42-4652-b20c-d65b31a8",
+          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/dashboard-ci",
           "deployment_diff": {
-            "diff_url": "https://github.com/cyber-dojo/custom-start-points/compare/aad12541eaefc579b91f77059df895b032eba259...9efb32ea9284ce621603fd8c38f645c486743fad",
-            "previous_git_commit": "aad12541eaefc579b91f77059df895b032eba259",
-            "previous_git_commit_url": "https://github.com/cyber-dojo/custom-start-points/commit/aad12541eaefc579b91f77059df895b032eba259",
-            "previous_fingerprint": "aeaf9f6ae23e6b8cc7534d7efbef0e79cdec5e4b2fb27576dabd24cd746a7e97",
-            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/custom-start-points:aad1254@sha256:aeaf9f6ae23e6b8cc7534d7efbef0e79cdec5e4b2fb27576dabd24cd746a7e97",
+            "diff_url": "https://github.com/cyber-dojo/web/compare/2bf36429ac734ade22e72033fa3d663080b53b82...f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+            "previous_git_commit": "2bf36429ac734ade22e72033fa3d663080b53b82",
+            "previous_git_commit_url": "https://github.com/cyber-dojo/web/commit/2bf36429ac734ade22e72033fa3d663080b53b82",
+            "previous_fingerprint": "82183707e4f953b1cc3db650f5effb79dc755ec024e84feb59dcb4ac9195fe3c",
+            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:2bf3642@sha256:82183707e4f953b1cc3db650f5effb79dc755ec024e84feb59dcb4ac9195fe3c",
             "previous_artifact_compliance_state": "COMPLIANT",
             "previous_running": false,
-            "previous_trail_name": "aad12541eaefc579b91f77059df895b032eba259",
-            "previous_template_reference_name": "custom-start-points"
+            "previous_trail_name": "2bf36429ac734ade22e72033fa3d663080b53b82",
+            "previous_template_reference_name": "dashboard"
           },
-          "commit_lead_time": 1562.0,
+          "commit_lead_time": 2307.0,
           "artifact_compliance_in_flow": true,
           "flow_reasons_for_non_compliance": []
         },
         {
           "flow_name": "production-promotion",
           "trail_name": "promote-all-46",
-          "template_reference_name": "custom-start-points",
+          "template_reference_name": "web",
           "git_commit": "f1f6cd6bce0e887649f077657215b50f9cf47d93",
           "commit_url": "https://github.com/cyber-dojo/aws-prod-co-promotion/commit/f1f6cd6bce0e887649f077657215b50f9cf47d93",
           "git_commit_info": {
@@ -6186,27 +7224,27 @@ kosli get snapshot aws-prod --output=json
             "timestamp": 1791649272.0,
             "url": "https://github.com/cyber-dojo/aws-prod-co-promotion/commit/f1f6cd6bce0e887649f077657215b50f9cf47d93"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/production-promotion/artifacts/79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9?artifact_id=27761f9c-5a88-4135-8ae0-61461aa9",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/production-promotion/artifacts/a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb?artifact_id=30562e2b-0e86-4601-85e2-df2dd954",
           "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/production-promotion",
           "deployment_diff": {
             "diff_url": "https://github.com/cyber-dojo/aws-prod-co-promotion/compare/f1f6cd6bce0e887649f077657215b50f9cf47d93...f1f6cd6bce0e887649f077657215b50f9cf47d93",
             "previous_git_commit": "f1f6cd6bce0e887649f077657215b50f9cf47d93",
             "previous_git_commit_url": "https://github.com/cyber-dojo/aws-prod-co-promotion/commit/f1f6cd6bce0e887649f077657215b50f9cf47d93",
-            "previous_fingerprint": "aeaf9f6ae23e6b8cc7534d7efbef0e79cdec5e4b2fb27576dabd24cd746a7e97",
-            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/custom-start-points:aad1254@sha256:aeaf9f6ae23e6b8cc7534d7efbef0e79cdec5e4b2fb27576dabd24cd746a7e97",
+            "previous_fingerprint": "93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:f1e01c2@sha256:93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
             "previous_artifact_compliance_state": "COMPLIANT",
-            "previous_running": false,
-            "previous_trail_name": "promote-all-45",
-            "previous_template_reference_name": "custom-start-points"
+            "previous_running": true,
+            "previous_trail_name": "promote-all-46",
+            "previous_template_reference_name": "web"
           },
-          "commit_lead_time": 4396160.0,
+          "commit_lead_time": 4396319.0,
           "artifact_compliance_in_flow": true,
           "flow_reasons_for_non_compliance": []
         },
         {
           "flow_name": "snyk-aws-prod-per-artifact",
-          "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
-          "template_reference_name": "custom-start-points",
+          "trail_name": "web-a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb",
+          "template_reference_name": "web",
           "git_commit": "66785384faab54e612390a18cc8d96fc529ee6f6",
           "commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6",
           "git_commit_info": {
@@ -6217,63 +7255,32 @@ kosli get snapshot aws-prod --output=json
             "timestamp": 1794985505.0,
             "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9?artifact_id=b7a5ec21-f8cb-4a99-8ebc-680a459a",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/a45a4ae85425230afaa73a78e1f3fe156617ba0bbda5476cff35c5a75e9512bb?artifact_id=c7168272-5e12-44f1-967b-0b59fe70",
           "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact",
           "deployment_diff": {
             "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/30111f180ac4e3611cdbd7d805381a0bb9f53cff...66785384faab54e612390a18cc8d96fc529ee6f6",
             "previous_git_commit": "30111f180ac4e3611cdbd7d805381a0bb9f53cff",
             "previous_git_commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/30111f180ac4e3611cdbd7d805381a0bb9f53cff",
-            "previous_fingerprint": "ed0b8b8cc04f951bc7224d792c9c68010388f9ebf3c45d9a5d375be3a68d0b2e",
-            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/custom-start-points:86c839e@sha256:ed0b8b8cc04f951bc7224d792c9c68010388f9ebf3c45d9a5d375be3a68d0b2e",
+            "previous_fingerprint": "e24bd03714d2e583a2196c0eaf82b2aad8eeecf73f29aec58875994b82f0f418",
+            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:236898f@sha256:e24bd03714d2e583a2196c0eaf82b2aad8eeecf73f29aec58875994b82f0f418",
             "previous_artifact_compliance_state": "COMPLIANT",
             "previous_running": false,
-            "previous_trail_name": "custom-start-points-ed0b8b8cc04f951bc7224d792c9c68010388f9ebf3c45d9a5d375be3a68d0b2e",
-            "previous_template_reference_name": "custom-start-points"
+            "previous_trail_name": "web-e24bd03714d2e583a2196c0eaf82b2aad8eeecf73f29aec58875994b82f0f418",
+            "previous_template_reference_name": "web"
           },
-          "commit_lead_time": 1059927.0,
-          "artifact_compliance_in_flow": true,
-          "flow_reasons_for_non_compliance": []
-        },
-        {
-          "flow_name": "snyk-aws-beta-per-artifact",
-          "trail_name": "custom-start-points-79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9",
-          "template_reference_name": "custom-start-points",
-          "git_commit": "66785384faab54e612390a18cc8d96fc529ee6f6",
-          "commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6",
-          "git_commit_info": {
-            "sha1": "66785384faab54e612390a18cc8d96fc529ee6f6",
-            "message": "Merge pull request #8 from cyber-dojo/fail-find-artifacts-on-pipe-error\n\nSurface kosli failures and read the primary host",
-            "author": "Jon Jagger <jon@kosli.com>",
-            "branch": "main",
-            "timestamp": 1794985505.0,
-            "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
-          },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-beta-per-artifact/artifacts/79a96c20cc99071ac6ea985884521821a1f0c11e302e04934c3873e56307cdd9?artifact_id=69e53f43-922e-43a9-b94d-accb4853",
-          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-beta-per-artifact",
-          "deployment_diff": {
-            "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/66785384faab54e612390a18cc8d96fc529ee6f6...66785384faab54e612390a18cc8d96fc529ee6f6",
-            "previous_git_commit": "66785384faab54e612390a18cc8d96fc529ee6f6",
-            "previous_git_commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6",
-            "previous_fingerprint": "78753c1204076896b06cf85e8ae42fab94d4e07bc41cbf7be0b95756d3c6dd68",
-            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/custom-start-points:4726aea@sha256:78753c1204076896b06cf85e8ae42fab94d4e07bc41cbf7be0b95756d3c6dd68",
-            "previous_artifact_compliance_state": "COMPLIANT",
-            "previous_running": false,
-            "previous_trail_name": "custom-start-points-78753c1204076896b06cf85e8ae42fab94d4e07bc41cbf7be0b95756d3c6dd68",
-            "previous_template_reference_name": "custom-start-points"
-          },
-          "commit_lead_time": 1059927.0,
+          "commit_lead_time": 1060086.0,
           "artifact_compliance_in_flow": true,
           "flow_reasons_for_non_compliance": []
         }
       ],
       "ecs_context": {
-        "task_arn": "arn:aws:ecs:eu-central-1:274425519734:task/app/f6723a4392c04d9ba573320e966c780d",
+        "task_arn": "arn:aws:ecs:eu-central-1:274425519734:task/app/16119ce9295f405dada191d54f8f8a88",
         "cluster_name": "app",
-        "service_name": "custom-start-points"
+        "service_name": "dashboard"
       }
     },
     {
-      "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/exercises-start-points:0f0ac60@sha256:434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+      "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:f1e01c2@sha256:93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
       "compliant": true,
       "deployments": [],
       "policy_decisions": [
@@ -6295,8 +7302,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "exercises-start-points-ci",
-                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+                    "flow_name": "web-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": null
                   }
                 },
@@ -6311,16 +7318,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
                     "artifact_status": null
                   }
                 }
@@ -6340,8 +7339,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "exercises-start-points-ci",
-                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+                    "flow_name": "web-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -6356,16 +7355,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -6390,8 +7381,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "exercises-start-points-ci",
-                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+                    "flow_name": "web-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": null
                   }
                 },
@@ -6406,16 +7397,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
                     "artifact_status": null
                   }
                 }
@@ -6442,8 +7425,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_satisfied",
                   "context": {
-                    "flow_name": "exercises-start-points-ci",
-                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+                    "flow_name": "web-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": null
                   }
                 },
@@ -6458,16 +7441,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_satisfied",
                   "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_satisfied",
-                  "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
                     "artifact_status": null
                   }
                 }
@@ -6487,8 +7462,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "exercises-start-points-ci",
-                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+                    "flow_name": "web-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -6503,16 +7478,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -6537,8 +7504,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_satisfied",
                   "context": {
-                    "flow_name": "exercises-start-points-ci",
-                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+                    "flow_name": "web-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": null,
                     "for_control": "SDLC-CTRL-0002"
                   }
@@ -6555,17 +7522,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
-                    "artifact_status": null,
-                    "for_control": "SDLC-CTRL-0002"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
                     "artifact_status": null,
                     "for_control": "SDLC-CTRL-0002"
                   }
@@ -6593,8 +7551,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "exercises-start-points-ci",
-                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+                    "flow_name": "web-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": null
                   }
                 },
@@ -6609,16 +7567,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
                     "artifact_status": null
                   }
                 }
@@ -6638,8 +7588,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "exercises-start-points-ci",
-                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+                    "flow_name": "web-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -6654,16 +7604,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -6688,8 +7630,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_satisfied",
                   "context": {
-                    "flow_name": "exercises-start-points-ci",
-                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+                    "flow_name": "web-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": null
                   }
                 },
@@ -6704,16 +7646,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
                     "artifact_status": null
                   }
                 }
@@ -6740,8 +7674,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "exercises-start-points-ci",
-                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+                    "flow_name": "web-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": null
                   }
                 },
@@ -6756,16 +7690,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
                     "artifact_status": null
                   }
                 }
@@ -6785,8 +7711,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "exercises-start-points-ci",
-                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+                    "flow_name": "web-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -6801,16 +7727,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -6835,8 +7753,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "exercises-start-points-ci",
-                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+                    "flow_name": "web-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": null,
                     "for_control": "SDLC-CTRL-0022"
                   }
@@ -6851,19 +7769,10 @@ kosli get snapshot aws-prod --output=json
                   }
                 },
                 {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
-                    "artifact_status": null,
-                    "for_control": "SDLC-CTRL-0022"
-                  }
-                },
-                {
                   "type": "rule_satisfied",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
                     "artifact_status": null,
                     "for_control": "SDLC-CTRL-0022"
                   }
@@ -6891,8 +7800,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "exercises-start-points-ci",
-                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+                    "flow_name": "web-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": null
                   }
                 },
@@ -6907,16 +7816,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
                     "artifact_status": null
                   }
                 }
@@ -6942,8 +7843,8 @@ kosli get snapshot aws-prod --output=json
                 {
                   "type": "rule_not_applicable",
                   "context": {
-                    "flow_name": "exercises-start-points-ci",
-                    "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+                    "flow_name": "web-ci",
+                    "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
                     "artifact_status": "COMPLIANT"
                   }
                 },
@@ -6956,18 +7857,10 @@ kosli get snapshot aws-prod --output=json
                   }
                 },
                 {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
                   "type": "rule_satisfied",
                   "context": {
                     "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+                    "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
                     "artifact_status": "COMPLIANT"
                   }
                 }
@@ -6978,68 +7871,70 @@ kosli get snapshot aws-prod --output=json
         }
       ],
       "reasons_for_incompliance": [],
-      "fingerprint": "434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
+      "fingerprint": "93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
       "creationTimestamp": [
-        1796045363
+        1796045441,
+        1796045446,
+        1796045446
       ],
       "pods": null,
       "annotation": {
         "type": "unchanged",
-        "was": 1,
-        "now": 1
+        "was": 3,
+        "now": 3
       },
-      "flow_name": "exercises-start-points-ci",
-      "git_commit": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
-      "commit_url": "https://github.com/cyber-dojo/exercises-start-points/commit/0f0ac604f10c90ed4a56f14546975fb352ed1c07",
-      "html_url": "https://app.kosli.com/cyber-dojo/flows/exercises-start-points-ci/artifacts/434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666?artifact_id=cdf91f00-87d1-4ed9-a8e7-fb7227ce",
-      "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/exercises-start-points-ci",
+      "flow_name": "web-ci",
+      "git_commit": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+      "commit_url": "https://github.com/cyber-dojo/web/commit/f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+      "html_url": "https://app.kosli.com/cyber-dojo/flows/web-ci/artifacts/93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed?artifact_id=4123fc58-2066-47cb-818e-8d6a9dfe",
+      "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/web-ci",
       "deployment_diff": {
-        "diff_url": "https://github.com/cyber-dojo/exercises-start-points/compare/cfb37e8c1a1634799f4518186603ce6da97d0958...0f0ac604f10c90ed4a56f14546975fb352ed1c07",
-        "previous_git_commit": "cfb37e8c1a1634799f4518186603ce6da97d0958",
-        "previous_git_commit_url": "https://github.com/cyber-dojo/exercises-start-points/commit/cfb37e8c1a1634799f4518186603ce6da97d0958",
-        "previous_fingerprint": "f704b506936a4f135ab63a61eb01930e6c420eef6f2d6c8074426bace2a52235",
-        "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/exercises-start-points:cfb37e8@sha256:f704b506936a4f135ab63a61eb01930e6c420eef6f2d6c8074426bace2a52235",
+        "diff_url": "https://github.com/cyber-dojo/web/compare/bcb5902178a74126ae2593f6c3189cacb9d049fb...f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+        "previous_git_commit": "bcb5902178a74126ae2593f6c3189cacb9d049fb",
+        "previous_git_commit_url": "https://github.com/cyber-dojo/web/commit/bcb5902178a74126ae2593f6c3189cacb9d049fb",
+        "previous_fingerprint": "97119d390de442ea20818f83d061bd7e137a8d4cedcbf98b94b1bc5d4810a59f",
+        "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:bcb5902@sha256:97119d390de442ea20818f83d061bd7e137a8d4cedcbf98b94b1bc5d4810a59f",
         "previous_artifact_compliance_state": "COMPLIANT",
         "previous_running": false,
-        "previous_trail_name": "cfb37e8c1a1634799f4518186603ce6da97d0958",
-        "previous_template_reference_name": "exercises-start-points"
+        "previous_trail_name": "bcb5902178a74126ae2593f6c3189cacb9d049fb",
+        "previous_template_reference_name": "web"
       },
-      "commit_lead_time": 1498.0,
+      "commit_lead_time": 2157.0,
       "flows": [
         {
-          "flow_name": "exercises-start-points-ci",
-          "trail_name": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
-          "template_reference_name": "exercises-start-points",
-          "git_commit": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
-          "commit_url": "https://github.com/cyber-dojo/exercises-start-points/commit/0f0ac604f10c90ed4a56f14546975fb352ed1c07",
+          "flow_name": "web-ci",
+          "trail_name": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+          "template_reference_name": "web",
+          "git_commit": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+          "commit_url": "https://github.com/cyber-dojo/web/commit/f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
           "git_commit_info": {
-            "sha1": "0f0ac604f10c90ed4a56f14546975fb352ed1c07",
-            "message": "Merge pull request #163 from cyber-dojo/update-base-image-e94f1d6\n\nMerge update-base-image into main",
+            "sha1": "f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+            "message": "Dockerfile - Automated base-image update (#486)\n\nCo-authored-by: JonJagger <JonJagger@users.noreply.github.com>",
             "author": "Jon Jagger <jon@kosli.com>",
-            "timestamp": 1796043865.0,
-            "url": "https://github.com/cyber-dojo/exercises-start-points/commit/0f0ac604f10c90ed4a56f14546975fb352ed1c07"
+            "timestamp": 1796043284.0,
+            "url": "https://github.com/cyber-dojo/web/commit/f1e01c293f3dd898c4abdcd6ac80612fe643eb6e"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/exercises-start-points-ci/artifacts/434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666?artifact_id=cdf91f00-87d1-4ed9-a8e7-fb7227ce",
-          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/exercises-start-points-ci",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/web-ci/artifacts/93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed?artifact_id=4123fc58-2066-47cb-818e-8d6a9dfe",
+          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/web-ci",
           "deployment_diff": {
-            "diff_url": "https://github.com/cyber-dojo/exercises-start-points/compare/cfb37e8c1a1634799f4518186603ce6da97d0958...0f0ac604f10c90ed4a56f14546975fb352ed1c07",
-            "previous_git_commit": "cfb37e8c1a1634799f4518186603ce6da97d0958",
-            "previous_git_commit_url": "https://github.com/cyber-dojo/exercises-start-points/commit/cfb37e8c1a1634799f4518186603ce6da97d0958",
-            "previous_fingerprint": "f704b506936a4f135ab63a61eb01930e6c420eef6f2d6c8074426bace2a52235",
-            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/exercises-start-points:cfb37e8@sha256:f704b506936a4f135ab63a61eb01930e6c420eef6f2d6c8074426bace2a52235",
+            "diff_url": "https://github.com/cyber-dojo/web/compare/bcb5902178a74126ae2593f6c3189cacb9d049fb...f1e01c293f3dd898c4abdcd6ac80612fe643eb6e",
+            "previous_git_commit": "bcb5902178a74126ae2593f6c3189cacb9d049fb",
+            "previous_git_commit_url": "https://github.com/cyber-dojo/web/commit/bcb5902178a74126ae2593f6c3189cacb9d049fb",
+            "previous_fingerprint": "97119d390de442ea20818f83d061bd7e137a8d4cedcbf98b94b1bc5d4810a59f",
+            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:bcb5902@sha256:97119d390de442ea20818f83d061bd7e137a8d4cedcbf98b94b1bc5d4810a59f",
             "previous_artifact_compliance_state": "COMPLIANT",
             "previous_running": false,
-            "previous_trail_name": "cfb37e8c1a1634799f4518186603ce6da97d0958",
-            "previous_template_reference_name": "exercises-start-points"
+            "previous_trail_name": "bcb5902178a74126ae2593f6c3189cacb9d049fb",
+            "previous_template_reference_name": "web"
           },
-          "commit_lead_time": 1498.0,
+          "commit_lead_time": 2157.0,
           "artifact_compliance_in_flow": true,
           "flow_reasons_for_non_compliance": []
         },
         {
           "flow_name": "production-promotion",
           "trail_name": "promote-all-46",
-          "template_reference_name": "exercises-start-points",
+          "template_reference_name": "web",
           "git_commit": "f1f6cd6bce0e887649f077657215b50f9cf47d93",
           "commit_url": "https://github.com/cyber-dojo/aws-prod-co-promotion/commit/f1f6cd6bce0e887649f077657215b50f9cf47d93",
           "git_commit_info": {
@@ -7050,58 +7945,27 @@ kosli get snapshot aws-prod --output=json
             "timestamp": 1791649272.0,
             "url": "https://github.com/cyber-dojo/aws-prod-co-promotion/commit/f1f6cd6bce0e887649f077657215b50f9cf47d93"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/production-promotion/artifacts/434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666?artifact_id=efb6f08a-128e-4cba-b8d0-710f855b",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/production-promotion/artifacts/93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed?artifact_id=ee731693-fc02-498f-bbd2-3aba8131",
           "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/production-promotion",
           "deployment_diff": {
             "diff_url": "https://github.com/cyber-dojo/aws-prod-co-promotion/compare/f1f6cd6bce0e887649f077657215b50f9cf47d93...f1f6cd6bce0e887649f077657215b50f9cf47d93",
             "previous_git_commit": "f1f6cd6bce0e887649f077657215b50f9cf47d93",
             "previous_git_commit_url": "https://github.com/cyber-dojo/aws-prod-co-promotion/commit/f1f6cd6bce0e887649f077657215b50f9cf47d93",
-            "previous_fingerprint": "f704b506936a4f135ab63a61eb01930e6c420eef6f2d6c8074426bace2a52235",
-            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/exercises-start-points:cfb37e8@sha256:f704b506936a4f135ab63a61eb01930e6c420eef6f2d6c8074426bace2a52235",
+            "previous_fingerprint": "190c8fe875865d44caedea787e083c4abdfb9c4457d5d9693f93dda8224459b6",
+            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/creator:f1e01c2@sha256:190c8fe875865d44caedea787e083c4abdfb9c4457d5d9693f93dda8224459b6",
             "previous_artifact_compliance_state": "COMPLIANT",
-            "previous_running": false,
-            "previous_trail_name": "promote-all-45",
-            "previous_template_reference_name": "exercises-start-points"
+            "previous_running": true,
+            "previous_trail_name": "promote-all-46",
+            "previous_template_reference_name": "web"
           },
-          "commit_lead_time": 4396091.0,
-          "artifact_compliance_in_flow": true,
-          "flow_reasons_for_non_compliance": []
-        },
-        {
-          "flow_name": "snyk-aws-beta-per-artifact",
-          "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
-          "template_reference_name": "exercises-start-points",
-          "git_commit": "66785384faab54e612390a18cc8d96fc529ee6f6",
-          "commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6",
-          "git_commit_info": {
-            "sha1": "66785384faab54e612390a18cc8d96fc529ee6f6",
-            "message": "Merge pull request #8 from cyber-dojo/fail-find-artifacts-on-pipe-error\n\nSurface kosli failures and read the primary host",
-            "author": "Jon Jagger <jon@kosli.com>",
-            "branch": "main",
-            "timestamp": 1794985505.0,
-            "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
-          },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-beta-per-artifact/artifacts/434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666?artifact_id=4837c8b6-0c65-4323-a4dd-3ef34c0b",
-          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-beta-per-artifact",
-          "deployment_diff": {
-            "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/66785384faab54e612390a18cc8d96fc529ee6f6...66785384faab54e612390a18cc8d96fc529ee6f6",
-            "previous_git_commit": "66785384faab54e612390a18cc8d96fc529ee6f6",
-            "previous_git_commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6",
-            "previous_fingerprint": "93747ec121d5e2dfde7c3528cae4a90bea44818c16184ad382c9e7ad8fed1bc9",
-            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/exercises-start-points:530926a@sha256:93747ec121d5e2dfde7c3528cae4a90bea44818c16184ad382c9e7ad8fed1bc9",
-            "previous_artifact_compliance_state": "COMPLIANT",
-            "previous_running": false,
-            "previous_trail_name": "exercises-start-points-93747ec121d5e2dfde7c3528cae4a90bea44818c16184ad382c9e7ad8fed1bc9",
-            "previous_template_reference_name": "exercises-start-points"
-          },
-          "commit_lead_time": 1059858.0,
+          "commit_lead_time": 4396169.0,
           "artifact_compliance_in_flow": true,
           "flow_reasons_for_non_compliance": []
         },
         {
           "flow_name": "snyk-aws-prod-per-artifact",
-          "trail_name": "exercises-start-points-434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666",
-          "template_reference_name": "exercises-start-points",
+          "trail_name": "web-93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed",
+          "template_reference_name": "web",
           "git_commit": "66785384faab54e612390a18cc8d96fc529ee6f6",
           "commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6",
           "git_commit_info": {
@@ -7112,28 +7976,28 @@ kosli get snapshot aws-prod --output=json
             "timestamp": 1794985505.0,
             "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/434e9b4f93623576650809d96a3f1aa6423827ad1bdba622ab822301085ec666?artifact_id=93618106-bfa9-4ac0-9329-6b48595c",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/93435bc5e86de7f0eaf2dad741fa7c3bf6646dfaace6094db754b2b40b1fe9ed?artifact_id=ad5bc714-eb4a-4c75-8905-098be2b7",
           "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact",
           "deployment_diff": {
             "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/30111f180ac4e3611cdbd7d805381a0bb9f53cff...66785384faab54e612390a18cc8d96fc529ee6f6",
             "previous_git_commit": "30111f180ac4e3611cdbd7d805381a0bb9f53cff",
             "previous_git_commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/30111f180ac4e3611cdbd7d805381a0bb9f53cff",
-            "previous_fingerprint": "bc1dae4e8ce742e027a6dc6b68e44c65361cd48e588483d3fd9f6d6911a84c31",
-            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/exercises-start-points:d01bb39@sha256:bc1dae4e8ce742e027a6dc6b68e44c65361cd48e588483d3fd9f6d6911a84c31",
+            "previous_fingerprint": "e24bd03714d2e583a2196c0eaf82b2aad8eeecf73f29aec58875994b82f0f418",
+            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:236898f@sha256:e24bd03714d2e583a2196c0eaf82b2aad8eeecf73f29aec58875994b82f0f418",
             "previous_artifact_compliance_state": "COMPLIANT",
             "previous_running": false,
-            "previous_trail_name": "exercises-start-points-bc1dae4e8ce742e027a6dc6b68e44c65361cd48e588483d3fd9f6d6911a84c31",
-            "previous_template_reference_name": "exercises-start-points"
+            "previous_trail_name": "web-e24bd03714d2e583a2196c0eaf82b2aad8eeecf73f29aec58875994b82f0f418",
+            "previous_template_reference_name": "web"
           },
-          "commit_lead_time": 1059858.0,
+          "commit_lead_time": 1059936.0,
           "artifact_compliance_in_flow": true,
           "flow_reasons_for_non_compliance": []
         }
       ],
       "ecs_context": {
-        "task_arn": "arn:aws:ecs:eu-central-1:274425519734:task/app/528aeaa3cf0c4636948df30159510ab0",
+        "task_arn": "arn:aws:ecs:eu-central-1:274425519734:task/app/9a13fa34fcc14c83abeb9c65a1cea144",
         "cluster_name": "app",
-        "service_name": "exercises-start-points"
+        "service_name": "web"
       }
     },
     {
@@ -7831,7 +8695,7 @@ kosli get snapshot aws-prod --output=json
             "timestamp": 1794985505.0,
             "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
           },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/190c8fe875865d44caedea787e083c4abdfb9c4457d5d9693f93dda8224459b6?artifact_id=de9a7971-72ce-445f-9f4a-fc3c2930",
+          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/190c8fe875865d44caedea787e083c4abdfb9c4457d5d9693f93dda8224459b6?artifact_id=705826d6-6151-480a-8ca9-12a58ade",
           "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact",
           "deployment_diff": {
             "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/30111f180ac4e3611cdbd7d805381a0bb9f53cff...66785384faab54e612390a18cc8d96fc529ee6f6",
@@ -7853,870 +8717,6 @@ kosli get snapshot aws-prod --output=json
         "task_arn": "arn:aws:ecs:eu-central-1:274425519734:task/app/892a6efd30df4a95a87c9095e9084af4",
         "cluster_name": "app",
         "service_name": "creator"
-      }
-    },
-    {
-      "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/nginx:fa3bec6@sha256:56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-      "compliant": true,
-      "deployments": [],
-      "policy_decisions": [
-        {
-          "policy_version": 2,
-          "status": "COMPLIANT",
-          "rule_evaluations": [
-            {
-              "rule": {
-                "type": "provenance",
-                "definition": {
-                  "required": false,
-                  "exceptions": []
-                }
-              },
-              "satisfied": null,
-              "ignored": true,
-              "resolutions": [
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "nginx-ci",
-                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "production-promotion",
-                    "trail_name": "promotion-one-189",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": null
-                  }
-                }
-              ]
-            },
-            {
-              "rule": {
-                "type": "trail-compliance",
-                "definition": {
-                  "required": false,
-                  "exceptions": []
-                }
-              },
-              "satisfied": null,
-              "ignored": true,
-              "resolutions": [
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "nginx-ci",
-                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "production-promotion",
-                    "trail_name": "promotion-one-189",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": "COMPLIANT"
-                  }
-                }
-              ]
-            },
-            {
-              "rule": {
-                "type": "attestation",
-                "definition": {
-                  "if": {
-                    "text": "flow.name == \"production-promotion\""
-                  },
-                  "name": "snyk-scan",
-                  "type": "decision",
-                  "must_be_compliant": true,
-                  "for_control": null
-                }
-              },
-              "satisfied": true,
-              "ignored": false,
-              "resolutions": [
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "nginx-ci",
-                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_satisfied",
-                  "context": {
-                    "flow_name": "production-promotion",
-                    "trail_name": "promotion-one-189",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": null
-                  }
-                }
-              ]
-            }
-          ],
-          "policy_name": "production-promotion"
-        },
-        {
-          "policy_version": 3,
-          "status": "COMPLIANT",
-          "rule_evaluations": [
-            {
-              "rule": {
-                "type": "provenance",
-                "definition": {
-                  "required": true,
-                  "exceptions": []
-                }
-              },
-              "satisfied": true,
-              "ignored": false,
-              "resolutions": [
-                {
-                  "type": "rule_satisfied",
-                  "context": {
-                    "flow_name": "nginx-ci",
-                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_satisfied",
-                  "context": {
-                    "flow_name": "production-promotion",
-                    "trail_name": "promotion-one-189",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_satisfied",
-                  "context": {
-                    "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_satisfied",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": null
-                  }
-                }
-              ]
-            },
-            {
-              "rule": {
-                "type": "trail-compliance",
-                "definition": {
-                  "required": false,
-                  "exceptions": []
-                }
-              },
-              "satisfied": null,
-              "ignored": true,
-              "resolutions": [
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "nginx-ci",
-                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "production-promotion",
-                    "trail_name": "promotion-one-189",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": "COMPLIANT"
-                  }
-                }
-              ]
-            },
-            {
-              "rule": {
-                "type": "attestation",
-                "definition": {
-                  "if": {
-                    "text": "flow.tags.kind == \"build\""
-                  },
-                  "name": "*",
-                  "type": "decision",
-                  "must_be_compliant": true,
-                  "for_control": "SDLC-CTRL-0002"
-                }
-              },
-              "satisfied": true,
-              "ignored": false,
-              "resolutions": [
-                {
-                  "type": "rule_satisfied",
-                  "context": {
-                    "flow_name": "nginx-ci",
-                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
-                    "artifact_status": null,
-                    "for_control": "SDLC-CTRL-0002"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "production-promotion",
-                    "trail_name": "promotion-one-189",
-                    "artifact_status": null,
-                    "for_control": "SDLC-CTRL-0002"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": null,
-                    "for_control": "SDLC-CTRL-0002"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": null,
-                    "for_control": "SDLC-CTRL-0002"
-                  }
-                }
-              ]
-            }
-          ],
-          "policy_name": "provenance"
-        },
-        {
-          "policy_version": 3,
-          "status": "COMPLIANT",
-          "rule_evaluations": [
-            {
-              "rule": {
-                "type": "provenance",
-                "definition": {
-                  "required": false,
-                  "exceptions": []
-                }
-              },
-              "satisfied": null,
-              "ignored": true,
-              "resolutions": [
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "nginx-ci",
-                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "production-promotion",
-                    "trail_name": "promotion-one-189",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": null
-                  }
-                }
-              ]
-            },
-            {
-              "rule": {
-                "type": "trail-compliance",
-                "definition": {
-                  "required": false,
-                  "exceptions": []
-                }
-              },
-              "satisfied": null,
-              "ignored": true,
-              "resolutions": [
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "nginx-ci",
-                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "production-promotion",
-                    "trail_name": "promotion-one-189",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": "COMPLIANT"
-                  }
-                }
-              ]
-            },
-            {
-              "rule": {
-                "type": "attestation",
-                "definition": {
-                  "if": {
-                    "text": "flow.tags.kind == \"build\""
-                  },
-                  "name": "*",
-                  "type": "pull_request",
-                  "must_be_compliant": true,
-                  "for_control": null
-                }
-              },
-              "satisfied": true,
-              "ignored": false,
-              "resolutions": [
-                {
-                  "type": "rule_satisfied",
-                  "context": {
-                    "flow_name": "nginx-ci",
-                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "production-promotion",
-                    "trail_name": "promotion-one-189",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": null
-                  }
-                }
-              ]
-            }
-          ],
-          "policy_name": "pull-request"
-        },
-        {
-          "policy_version": 4,
-          "status": "COMPLIANT",
-          "rule_evaluations": [
-            {
-              "rule": {
-                "type": "provenance",
-                "definition": {
-                  "required": false,
-                  "exceptions": []
-                }
-              },
-              "satisfied": null,
-              "ignored": true,
-              "resolutions": [
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "nginx-ci",
-                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "production-promotion",
-                    "trail_name": "promotion-one-189",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": null
-                  }
-                }
-              ]
-            },
-            {
-              "rule": {
-                "type": "trail-compliance",
-                "definition": {
-                  "required": false,
-                  "exceptions": []
-                }
-              },
-              "satisfied": null,
-              "ignored": true,
-              "resolutions": [
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "nginx-ci",
-                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "production-promotion",
-                    "trail_name": "promotion-one-189",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": "COMPLIANT"
-                  }
-                }
-              ]
-            },
-            {
-              "rule": {
-                "type": "attestation",
-                "definition": {
-                  "if": {
-                    "text": "flow.name == \"snyk-aws-prod-per-artifact\""
-                  },
-                  "name": "snyk-container-scan",
-                  "type": "decision",
-                  "must_be_compliant": true,
-                  "for_control": "SDLC-CTRL-0022"
-                }
-              },
-              "satisfied": true,
-              "ignored": false,
-              "resolutions": [
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "nginx-ci",
-                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
-                    "artifact_status": null,
-                    "for_control": "SDLC-CTRL-0022"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "production-promotion",
-                    "trail_name": "promotion-one-189",
-                    "artifact_status": null,
-                    "for_control": "SDLC-CTRL-0022"
-                  }
-                },
-                {
-                  "type": "rule_satisfied",
-                  "context": {
-                    "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": null,
-                    "for_control": "SDLC-CTRL-0022"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": null,
-                    "for_control": "SDLC-CTRL-0022"
-                  }
-                }
-              ]
-            }
-          ],
-          "policy_name": "snyk-scan-aws-prod"
-        },
-        {
-          "policy_version": 2,
-          "status": "COMPLIANT",
-          "rule_evaluations": [
-            {
-              "rule": {
-                "type": "provenance",
-                "definition": {
-                  "required": false,
-                  "exceptions": []
-                }
-              },
-              "satisfied": null,
-              "ignored": true,
-              "resolutions": [
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "nginx-ci",
-                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "production-promotion",
-                    "trail_name": "promotion-one-189",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": null
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": null
-                  }
-                }
-              ]
-            },
-            {
-              "rule": {
-                "type": "trail-compliance",
-                "definition": {
-                  "required": true,
-                  "exceptions": [
-                    {
-                      "if": {
-                        "text": "exists(flow.tags.env) and flow.tags.env != \"aws-prod\""
-                      }
-                    }
-                  ]
-                }
-              },
-              "satisfied": true,
-              "ignored": false,
-              "resolutions": [
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "nginx-ci",
-                    "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_satisfied",
-                  "context": {
-                    "flow_name": "production-promotion",
-                    "trail_name": "promotion-one-189",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_satisfied",
-                  "context": {
-                    "flow_name": "snyk-aws-prod-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": "COMPLIANT"
-                  }
-                },
-                {
-                  "type": "rule_not_applicable",
-                  "context": {
-                    "flow_name": "snyk-aws-beta-per-artifact",
-                    "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-                    "artifact_status": "COMPLIANT"
-                  }
-                }
-              ]
-            }
-          ],
-          "policy_name": "trail-compliance-aws-prod"
-        }
-      ],
-      "reasons_for_incompliance": [],
-      "fingerprint": "56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-      "creationTimestamp": [
-        1796040848
-      ],
-      "pods": null,
-      "annotation": {
-        "type": "unchanged",
-        "was": 1,
-        "now": 1
-      },
-      "flow_name": "nginx-ci",
-      "git_commit": "fa3bec61816437f32d8f1ee86728de7addec9641",
-      "commit_url": "https://github.com/cyber-dojo/nginx/commit/fa3bec61816437f32d8f1ee86728de7addec9641",
-      "html_url": "https://app.kosli.com/cyber-dojo/flows/nginx-ci/artifacts/56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2?artifact_id=456327ba-a3de-4a51-bfd2-e64ccd28",
-      "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/nginx-ci",
-      "deployment_diff": {
-        "diff_url": "https://github.com/cyber-dojo/nginx/compare/a173ddba4169059477911c4fa0c73674407712a5...fa3bec61816437f32d8f1ee86728de7addec9641",
-        "previous_git_commit": "a173ddba4169059477911c4fa0c73674407712a5",
-        "previous_git_commit_url": "https://github.com/cyber-dojo/nginx/commit/a173ddba4169059477911c4fa0c73674407712a5",
-        "previous_fingerprint": "7acc042e14f2b5d32bffdf245459315adcc54a913c861b18826f76b4d07fa329",
-        "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/nginx:a173ddb@sha256:7acc042e14f2b5d32bffdf245459315adcc54a913c861b18826f76b4d07fa329",
-        "previous_artifact_compliance_state": "COMPLIANT",
-        "previous_running": false,
-        "previous_trail_name": "a173ddba4169059477911c4fa0c73674407712a5",
-        "previous_template_reference_name": "nginx"
-      },
-      "commit_lead_time": 5458.0,
-      "flows": [
-        {
-          "flow_name": "nginx-ci",
-          "trail_name": "fa3bec61816437f32d8f1ee86728de7addec9641",
-          "template_reference_name": "nginx",
-          "git_commit": "fa3bec61816437f32d8f1ee86728de7addec9641",
-          "commit_url": "https://github.com/cyber-dojo/nginx/commit/fa3bec61816437f32d8f1ee86728de7addec9641",
-          "git_commit_info": {
-            "sha1": "fa3bec61816437f32d8f1ee86728de7addec9641",
-            "message": "Merge pull request #192 from cyber-dojo/run-workflow-162\n\nRun workflow to fix new libxml2 snyk vuln",
-            "author": "Jon Jagger <jon@kosli.com>",
-            "timestamp": 1796035390.0,
-            "url": "https://github.com/cyber-dojo/nginx/commit/fa3bec61816437f32d8f1ee86728de7addec9641"
-          },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/nginx-ci/artifacts/56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2?artifact_id=456327ba-a3de-4a51-bfd2-e64ccd28",
-          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/nginx-ci",
-          "deployment_diff": {
-            "diff_url": "https://github.com/cyber-dojo/nginx/compare/a173ddba4169059477911c4fa0c73674407712a5...fa3bec61816437f32d8f1ee86728de7addec9641",
-            "previous_git_commit": "a173ddba4169059477911c4fa0c73674407712a5",
-            "previous_git_commit_url": "https://github.com/cyber-dojo/nginx/commit/a173ddba4169059477911c4fa0c73674407712a5",
-            "previous_fingerprint": "7acc042e14f2b5d32bffdf245459315adcc54a913c861b18826f76b4d07fa329",
-            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/nginx:a173ddb@sha256:7acc042e14f2b5d32bffdf245459315adcc54a913c861b18826f76b4d07fa329",
-            "previous_artifact_compliance_state": "COMPLIANT",
-            "previous_running": false,
-            "previous_trail_name": "a173ddba4169059477911c4fa0c73674407712a5",
-            "previous_template_reference_name": "nginx"
-          },
-          "commit_lead_time": 5458.0,
-          "artifact_compliance_in_flow": true,
-          "flow_reasons_for_non_compliance": []
-        },
-        {
-          "flow_name": "production-promotion",
-          "trail_name": "promotion-one-189",
-          "template_reference_name": "nginx",
-          "git_commit": "f1f6cd6bce0e887649f077657215b50f9cf47d93",
-          "commit_url": "https://github.com/cyber-dojo/aws-prod-co-promotion/commit/f1f6cd6bce0e887649f077657215b50f9cf47d93",
-          "git_commit_info": {
-            "sha1": "f1f6cd6bce0e887649f077657215b50f9cf47d93",
-            "message": "Merge pull request #19 from cyber-dojo/cap-parallel-prod-applies\n\nCap promote-all prod applies at three at a time",
-            "author": "Jon Jagger <jon@kosli.com>",
-            "branch": "main",
-            "timestamp": 1791649272.0,
-            "url": "https://github.com/cyber-dojo/aws-prod-co-promotion/commit/f1f6cd6bce0e887649f077657215b50f9cf47d93"
-          },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/production-promotion/artifacts/56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2?artifact_id=c0dcae58-0716-4136-9565-1ddbf9c6",
-          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/production-promotion",
-          "deployment_diff": {
-            "diff_url": "https://github.com/cyber-dojo/aws-prod-co-promotion/compare/f1f6cd6bce0e887649f077657215b50f9cf47d93...f1f6cd6bce0e887649f077657215b50f9cf47d93",
-            "previous_git_commit": "f1f6cd6bce0e887649f077657215b50f9cf47d93",
-            "previous_git_commit_url": "https://github.com/cyber-dojo/aws-prod-co-promotion/commit/f1f6cd6bce0e887649f077657215b50f9cf47d93",
-            "previous_fingerprint": "7acc042e14f2b5d32bffdf245459315adcc54a913c861b18826f76b4d07fa329",
-            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/nginx:a173ddb@sha256:7acc042e14f2b5d32bffdf245459315adcc54a913c861b18826f76b4d07fa329",
-            "previous_artifact_compliance_state": "COMPLIANT",
-            "previous_running": false,
-            "previous_trail_name": "promote-all-44",
-            "previous_template_reference_name": "nginx"
-          },
-          "commit_lead_time": 4391576.0,
-          "artifact_compliance_in_flow": true,
-          "flow_reasons_for_non_compliance": []
-        },
-        {
-          "flow_name": "snyk-aws-prod-per-artifact",
-          "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-          "template_reference_name": "nginx",
-          "git_commit": "66785384faab54e612390a18cc8d96fc529ee6f6",
-          "commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6",
-          "git_commit_info": {
-            "sha1": "66785384faab54e612390a18cc8d96fc529ee6f6",
-            "message": "Merge pull request #8 from cyber-dojo/fail-find-artifacts-on-pipe-error\n\nSurface kosli failures and read the primary host",
-            "author": "Jon Jagger <jon@kosli.com>",
-            "branch": "main",
-            "timestamp": 1794985505.0,
-            "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
-          },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact/artifacts/56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2?artifact_id=1328d5ba-ee21-4706-800a-d26881d5",
-          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-prod-per-artifact",
-          "deployment_diff": {
-            "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/30111f180ac4e3611cdbd7d805381a0bb9f53cff...66785384faab54e612390a18cc8d96fc529ee6f6",
-            "previous_git_commit": "30111f180ac4e3611cdbd7d805381a0bb9f53cff",
-            "previous_git_commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/30111f180ac4e3611cdbd7d805381a0bb9f53cff",
-            "previous_fingerprint": "aa63057d266fea8e2336b5d046a85889dd2ec37023cb81a465f6fff6c999c2c5",
-            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/nginx:bd3938c@sha256:aa63057d266fea8e2336b5d046a85889dd2ec37023cb81a465f6fff6c999c2c5",
-            "previous_artifact_compliance_state": "COMPLIANT",
-            "previous_running": false,
-            "previous_trail_name": "nginx-aa63057d266fea8e2336b5d046a85889dd2ec37023cb81a465f6fff6c999c2c5",
-            "previous_template_reference_name": "nginx"
-          },
-          "commit_lead_time": 1055343.0,
-          "artifact_compliance_in_flow": true,
-          "flow_reasons_for_non_compliance": []
-        },
-        {
-          "flow_name": "snyk-aws-beta-per-artifact",
-          "trail_name": "nginx-56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2",
-          "template_reference_name": "nginx",
-          "git_commit": "66785384faab54e612390a18cc8d96fc529ee6f6",
-          "commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6",
-          "git_commit_info": {
-            "sha1": "66785384faab54e612390a18cc8d96fc529ee6f6",
-            "message": "Merge pull request #8 from cyber-dojo/fail-find-artifacts-on-pipe-error\n\nSurface kosli failures and read the primary host",
-            "author": "Jon Jagger <jon@kosli.com>",
-            "branch": "main",
-            "timestamp": 1794985505.0,
-            "url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6"
-          },
-          "html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-beta-per-artifact/artifacts/56399163ccdd2f7cf6231e7fe478117d9b9d268d8b75d206a782bf59499fd4f2?artifact_id=45b7d3c1-1830-40e7-97e6-c9d4369f",
-          "flow_html_url": "https://app.kosli.com/cyber-dojo/flows/snyk-aws-beta-per-artifact",
-          "deployment_diff": {
-            "diff_url": "https://github.com/cyber-dojo/snyk-scanning/compare/66785384faab54e612390a18cc8d96fc529ee6f6...66785384faab54e612390a18cc8d96fc529ee6f6",
-            "previous_git_commit": "66785384faab54e612390a18cc8d96fc529ee6f6",
-            "previous_git_commit_url": "https://github.com/cyber-dojo/snyk-scanning/commit/66785384faab54e612390a18cc8d96fc529ee6f6",
-            "previous_fingerprint": "7acc042e14f2b5d32bffdf245459315adcc54a913c861b18826f76b4d07fa329",
-            "previous_artifact_name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/nginx:a173ddb@sha256:7acc042e14f2b5d32bffdf245459315adcc54a913c861b18826f76b4d07fa329",
-            "previous_artifact_compliance_state": "COMPLIANT",
-            "previous_running": false,
-            "previous_trail_name": "nginx-7acc042e14f2b5d32bffdf245459315adcc54a913c861b18826f76b4d07fa329",
-            "previous_template_reference_name": "nginx"
-          },
-          "commit_lead_time": 1055343.0,
-          "artifact_compliance_in_flow": true,
-          "flow_reasons_for_non_compliance": []
-        }
-      ],
-      "ecs_context": {
-        "task_arn": "arn:aws:ecs:eu-central-1:274425519734:task/app/bab88a0e6d294283b9a33ac30c3a053c",
-        "cluster_name": "app",
-        "service_name": "nginx"
       }
     }
   ],
