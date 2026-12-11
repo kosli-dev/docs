@@ -70,7 +70,7 @@ kosli diff snapshots aws-beta aws-prod --output=json
 ```json
 {
   "snappish1": {
-    "snapshot_id": "aws-beta#9046",
+    "snapshot_id": "aws-beta#9047",
     "artifacts": [
       {
         "fingerprint": "258949b0f1344283f271c2477ee02ae6aa2856d6238556759d4bf5699d928646",
@@ -131,7 +131,7 @@ kosli diff snapshots aws-beta aws-prod --output=json
     ]
   },
   "snappish2": {
-    "snapshot_id": "aws-prod#5689",
+    "snapshot_id": "aws-prod#5691",
     "artifacts": [
       {
         "fingerprint": "190c8fe875865d44caedea787e083c4abdfb9c4457d5d9693f93dda8224459b6",

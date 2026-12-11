@@ -67,7 +67,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: drift-detection\n      type: decision\n",
     "repo_url": "",
     "tags": {},
-    "latest_activity_at": 1796850962.1710434,
+    "latest_activity_at": 1796943592.0883687,
     "latest_state": "COMPLIANT"
   },
   {
@@ -79,7 +79,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: drift-detection\n      type: decision\n",
     "repo_url": "",
     "tags": {},
-    "latest_activity_at": 1796850969.352561,
+    "latest_activity_at": 1796943580.2275558,
     "latest_state": "COMPLIANT"
   },
   {
@@ -287,7 +287,7 @@ kosli list flows --output=json
       "kind": "run",
       "repo_url": "https://github.com/cyber-dojo/secrets"
     },
-    "latest_activity_at": 1796828773.692013,
+    "latest_activity_at": 1796921968.261291,
     "latest_state": "COMPLIANT"
   },
   {
@@ -304,7 +304,7 @@ kosli list flows --output=json
       "workflow_url": "https://github.com/cyber-dojo/snyk-scanning/blob/main/.github/workflows/aws-beta.yml",
       "env": "aws-beta"
     },
-    "latest_activity_at": 1796823596.1833735,
+    "latest_activity_at": 1796918658.2392113,
     "latest_state": "COMPLIANT"
   },
   {
@@ -321,7 +321,7 @@ kosli list flows --output=json
       "kind": "run",
       "workflow_url": "https://github.com/cyber-dojo/snyk-scanning/blob/main/.github/workflows/artifact_snyk_test.yml"
     },
-    "latest_activity_at": 1796823554.2128344,
+    "latest_activity_at": 1796918613.1237504,
     "latest_state": "COMPLIANT"
   },
   {
@@ -338,7 +338,7 @@ kosli list flows --output=json
       "workflow_url": "https://github.com/cyber-dojo/snyk-scanning/blob/main/.github/workflows/aws-prod.yml",
       "env": "aws-prod"
     },
-    "latest_activity_at": 1796823429.7494607,
+    "latest_activity_at": 1796918684.7798095,
     "latest_state": "COMPLIANT"
   },
   {
@@ -355,7 +355,7 @@ kosli list flows --output=json
       "kind": "run",
       "workflow_url": "https://github.com/cyber-dojo/snyk-scanning/blob/main/.github/workflows/artifact_snyk_test.yml"
     },
-    "latest_activity_at": 1796823393.050172,
+    "latest_activity_at": 1796918591.758902,
     "latest_state": "COMPLIANT"
   },
   {
