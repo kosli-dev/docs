@@ -82,7 +82,7 @@ The commit is read from the git repository at `--repo-root`, which must be the r
 	<Tab title="GitHub">
 	View an example of the `kosli attest pullrequest github` command in GitHub.
 
-	In [this YAML file](https://github.com/cyber-dojo/differ/blob/fef125685db7b8031c7b5b49280bbf9051abd74e/.github/workflows/main.yml#L84), which created [this Kosli Event](https://app.kosli.com/cyber-dojo/flows/differ-ci/trails/fef125685db7b8031c7b5b49280bbf9051abd74e?attestation_id=3997188e-1341-4308-9eb8-097fbe15).
+	In [this YAML file](https://github.com/cyber-dojo/differ/blob/cd348305ef018f74c515bb3e96e5249ba7f446e2/.github/workflows/main.yml#L84), which created [this Kosli Event](https://app.kosli.com/cyber-dojo/flows/differ-ci/trails/cd348305ef018f74c515bb3e96e5249ba7f446e2?attestation_id=a7463eae-7020-4fa4-bf20-1d2b2059).
 	</Tab>
 </Tabs>
 

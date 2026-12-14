@@ -115,7 +115,7 @@ To drop the file from the fingerprint safely, move its entries to `--exclude` an
 	<Tab title="GitHub">
 	View an example of the `kosli attest sonar` command in GitHub.
 
-	In [this YAML file](https://github.com/cyber-dojo/dashboard/blob/a6ece2b597888f7ab149759daadda08e3afab0c1/.github/workflows/main.yml#L166), which created [this Kosli Event](https://app.kosli.com/cyber-dojo/flows/dashboard-ci/trails/f1e01c293f3dd898c4abdcd6ac80612fe643eb6e?attestation_id=f72889a4-48c0-443d-b1fe-fe631a37).
+	In [this YAML file](https://github.com/cyber-dojo/dashboard/blob/a6ece2b597888f7ab149759daadda08e3afab0c1/.github/workflows/main.yml#L166), which created [this Kosli Event](https://app.kosli.com/cyber-dojo/flows/dashboard-ci/trails/2b1ae19dd21f42e8c725021e4be3130cfe328a8f?attestation_id=44431fc9-fcec-402d-8169-e08cc3d8).
 	</Tab>
 </Tabs>
 
