@@ -116,7 +116,7 @@ a successful build prints a warning and exits 0; any other 4xx response, such as
 	<Tab title="GitLab">
 	View an example of the `kosli attest artifact` command in GitLab.
 
-	In [this YAML file](https://gitlab.com/cyber-dojo/creator/-/blob/65fd2bfa2478534ea4bc5ccf30f6bfc6aab7550c/.gitlab/workflows/main.yml#L111), which created [this Kosli Event](https://app.kosli.com/cyber-dojo/flows/creator-ci/trails/2b1ae19dd21f42e8c725021e4be3130cfe328a8f?attestation_id=4dfa1ebb-f160-490e-b54e-aae8f502).
+	In [this YAML file](https://gitlab.com/cyber-dojo/creator/-/blob/65fd2bfa2478534ea4bc5ccf30f6bfc6aab7550c/.gitlab/workflows/main.yml#L111), which created [this Kosli Event](https://app.kosli.com/cyber-dojo/flows/creator-ci/trails/b7df57ea619a7f69cbea5e8c8344bf4d3809af38?attestation_id=11969900-2a94-47d9-ac57-cc0afbdc).
 	</Tab>
 </Tabs>
 
