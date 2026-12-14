@@ -15,14 +15,13 @@ This is useful when you need to:
 ## Prerequisites
 
 - [Install Kosli CLI](/getting_started/install) (v2.11.35 or higher).
-- [Get a Kosli API token](/getting_started/authenticating_to_kosli).
+- [Log in to Kosli](/user/cli_login) with `kosli auth login`.
 - Have a [Flow](/getting_started/flows) and [Trail](/getting_started/trails) already created.
 
 ## Setup
 
 ```shell
 export KOSLI_ORG=<your-org>
-export KOSLI_API_TOKEN=<your-api-token>
 ```
 
 ## Creating a repository

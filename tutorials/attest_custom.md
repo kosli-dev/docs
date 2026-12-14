@@ -11,7 +11,7 @@ In this tutorial, you'll report a <Tooltip tip="A user-defined attestation type 
 
 ## Prerequisites
 
-* [Install Kosli CLI](/getting_started/install) and [set the common env vars](/getting_started/install/#assigning-flags-via-environment-variables) (`KOSLI_API_TOKEN`, `KOSLI_ORG`, `KOSLI_FLOW`, `KOSLI_TRAIL`).
+* [Install Kosli CLI](/getting_started/install) and [set the common env vars](/getting_started/install/#assigning-flags-via-environment-variables) (`KOSLI_ORG`, `KOSLI_FLOW`, `KOSLI_TRAIL`). At a terminal, [log in with `kosli auth login`](/user/cli_login); in CI, also set `KOSLI_API_TOKEN`.
 * A Kosli flow and trail — see the [Getting started guide](/getting_started/flows) if you don't have one.
 * A **custom attestation type** that already exists in your org. This is a hard requirement — `kosli attest custom --type <name>` will fail if `<name>` hasn't been created yet.
 

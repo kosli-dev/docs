@@ -5,7 +5,7 @@ icon: code-branch
 ---
 
 <Info>
-  **Prerequisites**: Complete [Lab 1: Get Ready](/labs/lab-01-get-ready) before starting this lab. You should have the Kosli CLI installed and an API key configured.
+  **Prerequisites**: Complete [Lab 1: Get Ready](/labs/lab-01-get-ready) before starting this lab. You should have the Kosli CLI installed and be logged in with `kosli auth login`.
 </Info>
 
 ## Learning goals
@@ -111,13 +111,20 @@ Think of a Flow as the template for your process, and Trails as individual insta
   </Step>
 
   <Step title="Add Kosli secrets to GitHub">
-    1. In your repository, go to **Settings → Secrets and variables → Actions**
-    2. Click **New repository secret**, name it `KOSLI_API_TOKEN`, and paste your API key
-    3. Click **Variables → New repository variable**, name it `KOSLI_ORG`, and enter your GitHub username
+    The pipeline can't log in through a browser as you did in Lab 1, so it authenticates with an API key.
+
+    1. Open [app.kosli.com/settings/profile](https://app.kosli.com/settings/profile). In the **API keys** section, click **Add API key**, give it a label (e.g., "Labs pipeline"), and copy the key immediately — it won't be shown again
+    2. In your repository, go to **Settings → Secrets and variables → Actions**
+    3. Click **New repository secret**, name it `KOSLI_API_TOKEN`, and paste your API key
+    4. Click **Variables → New repository variable**, name it `KOSLI_ORG`, and enter your GitHub username
 
     <Warning>
       Never commit API keys to your repository. Always use GitHub Secrets.
     </Warning>
+
+    <Note>
+      This lab uses a personal API key because your personal organization has no service accounts. In a shared organization, give pipelines a [service account](/administration/authentication/service_accounts) API key instead.
+    </Note>
   </Step>
 
   <Step title="Update the GitHub Actions workflow">

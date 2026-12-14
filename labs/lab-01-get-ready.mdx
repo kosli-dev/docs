@@ -8,7 +8,7 @@ icon: rocket
 
 - Create a copy of the sample application repository
 - Verify the CI/CD pipeline runs successfully
-- Install the Kosli CLI and create an API key
+- Install the Kosli CLI and log in to Kosli
 - Understand the basic structure of the application and its deployment process
 
 ## Introduction
@@ -85,15 +85,16 @@ This lab uses a simple Java application with a complete CI/CD pipeline already c
     </Tip>
   </Step>
 
-  <Step title="Create a Kosli API key">
-    - Log in to [app.kosli.com/settings/profile](https://app.kosli.com/settings/profile)
-    - Navigate to the **API Keys** section
-    - Click **Add API Key**, give it a name (e.g., "CLI Access"), and copy the key immediately — it won't be shown again
-
-    Configure it for local use:
+  <Step title="Log in to Kosli from the CLI">
+    Log in, and approve the login in the browser page that opens:
 
     ```bash
-    export KOSLI_API_TOKEN="your-api-key-here"
+    kosli auth login
+    ```
+
+    Set the organization your commands run against:
+
+    ```bash
     export KOSLI_ORG="your-gh-username"
     ```
 
@@ -105,11 +106,11 @@ This lab uses a simple Java application with a complete CI/CD pipeline already c
 
     You should see "No flows were found" — which confirms authentication is working.
 
-    <Warning>
-      Never commit API keys to your repository. You'll add this key to GitHub Secrets in Lab 2.
-    </Warning>
+    <Note>
+      A login lasts 8 hours. When it ends, run `kosli auth login` again. You don't need an API key for your own terminal. You'll create one for the pipeline in Lab 2, because a pipeline can't log in through a browser.
+    </Note>
 
-    See [Authenticating to Kosli](/getting_started/authenticating_to_kosli) for more on API key management.
+    See [Log in from the command line](/user/cli_login) for more on `kosli auth login`, and [Authenticating to Kosli](/getting_started/authenticating_to_kosli) for the other ways to authenticate.
   </Step>
 
   <Step title="Explore the workflow file">
@@ -143,7 +144,7 @@ Before moving to the next lab, confirm:
 - [ ] GitHub Actions completed all jobs successfully
 - [ ] Docker image published to your GitHub Container Registry
 - [ ] Kosli CLI installed (`kosli version` works)
-- [ ] API key created and `kosli list flows` returns successfully
+- [ ] Logged in with `kosli auth login` and `kosli list flows` returns successfully
 - [ ] You understand the basic pipeline structure
 
 ## Next steps

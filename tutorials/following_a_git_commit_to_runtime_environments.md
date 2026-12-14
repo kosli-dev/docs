@@ -16,7 +16,7 @@ The commit we follow fixed a misconfiguration: `runner` should run with three re
 ## Prerequisites
 
 * [Install Kosli CLI](/getting_started/install).
-* Optional: [get a Kosli API token](/getting_started/authenticating_to_kosli). You need one to query your own organization, but not for this tutorial.
+* Optional: a Kosli account. You need one to query your own organization, but not for this tutorial.
 
 ## Setup
 

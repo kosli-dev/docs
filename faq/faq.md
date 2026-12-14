@@ -13,7 +13,7 @@ Each Kosli instance also serves interactive Swagger docs: [app.kosli.com/api/v2/
 </Accordion>
 
 <Accordion title="Do I have to provide all the flags all the time?">
-A number of flags won't change their values often (or at all) between commands, like `--org` or `--api-token`. Some will differ between e.g. workflows, like `--flow`. You can define them as environment variables to avoid unnecessary redundancy. Check [Environment variables](/getting_started/install#assigning-flags-via-environment-variables) to learn more.
+A number of flags won't change their values often (or at all) between commands, like `--org` or `--host`. Some will differ between e.g. workflows, like `--flow`. You can define them as environment variables to avoid unnecessary redundancy. Check [Environment variables](/getting_started/install#assigning-flags-via-environment-variables) to learn more.
 </Accordion>
 
 <Accordion title="What is dry run and how to use it?">
@@ -26,7 +26,7 @@ There are three ways to enable a dry run:
 </Accordion>
 
 <Accordion title="What is the --config-file flag?">
-A config file is an alternative to using Kosli flags or environment variables. Usually you'd use a config file for values that rarely change — like api token or org — but you can represent all Kosli flags in a config file. The key for each value is the same as the flag name, capitalized, so `--api-token` becomes `API-TOKEN`, and `--org` becomes `ORG`, etc.
+A config file is an alternative to using Kosli flags or environment variables. Usually you'd use a config file for values that rarely change — like org or host — but you can represent all Kosli flags in a config file. Keeping a long-lived API token in a config file is not recommended: on your own machine, [log in with `kosli auth login`](/user/cli_login) instead. The key for each value is the same as the flag name, capitalized, so `--api-token` becomes `API-TOKEN`, and `--org` becomes `ORG`, etc.
 
 You can use JSON, YAML, or TOML format:
 

@@ -7,10 +7,15 @@ icon: "key"
 A personal API key authenticates as **you**. It inherits your permissions across every organization you belong to, unless an organization refuses personal API keys.
 
 <Warning>
-For CI/CD pipelines and any other automation, use a [service account](/administration/authentication/service_accounts) instead. Service account keys are scoped to a single organization, have an explicit role, and produce cleaner audit trails.
+Personal API keys are not recommended. They are long-lived secrets that act as you wherever they end up.
+
+- When you run the CLI yourself, [log in with `kosli auth login`](/user/cli_login) instead. It uses short-lived access tokens, with no key to store or rotate.
+- For CI/CD pipelines and any other automation, use a [service account](/administration/authentication/service_accounts) instead. Service account keys are scoped to a single organization, have an explicit role, and produce cleaner audit trails.
+
+A personal API key is still the right choice where neither fits: automation in a personal organization, which has no service accounts, and managing your own API keys from the CLI.
 </Warning>
 
-An organization admin can [refuse personal API keys](/administration/authentication/service_accounts#refuse-personal-api-keys). Your personal keys then get HTTP `403` in that organization and keep working in your other organizations. Use a service account API key there instead.
+An organization admin can [refuse personal API keys](/administration/authentication/service_accounts#refuse-personal-api-keys). Your personal keys then get HTTP `403` in that organization and keep working in your other organizations. A login from `kosli auth login` is refused there in the same way. Use a service account API key there instead.
 
 An admin can also [refuse personal API keys issued before a cut-off](/administration/authentication/service_accounts#refuse-old-personal-api-keys), such as a date or a number of days ago. Your older keys then get HTTP `403` in that organization, so create a new key from your **Profile** page.
 
@@ -51,6 +56,8 @@ To delete a personal API key, open **Profile → API keys**, open the key's menu
 ## Manage keys from the CLI
 
 The `kosli` API key commands manage your own personal keys when you pass `--personal` instead of `--service-account`. Personal keys belong to you, not to an organization, so `--org` is not needed. You can't combine `--personal` with `--service-account`.
+
+These commands need an API key. A login from [`kosli auth login`](/user/cli_login) can list your keys, but it gets HTTP `403` when it tries to create, rotate, or delete one, so that a short-lived login can't be turned into a credential that outlasts it.
 
 ```shell
 # list your personal API keys

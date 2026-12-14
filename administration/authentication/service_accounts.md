@@ -108,7 +108,7 @@ The raw `key` is returned only when Terraform creates the key, and is stored in 
 
 ## Refuse personal API keys
 
-By default, an organization accepts both service account API keys and members' [personal API keys](/user/personal_api_keys). An admin can make the organization accept only service account API keys. This applies to shared organizations only.
+By default, an organization accepts both service account API keys and members' [personal API keys](/user/personal_api_keys). An admin can make the organization accept only service account API keys. The organization then also refuses members' logins from [`kosli auth login`](/user/cli_login), because a login is a personal credential too. This applies to shared organizations only.
 
 <Steps>
   <Step title="Open the general settings">
@@ -171,7 +171,7 @@ A key's issue date is when its secret was issued:
 - A key created or rotated with another API key, for example with `kosli create api-key --personal` or `kosli rotate api-key --personal`, counts as issued when that API key was. An old key can't create a fresh key that gets past the cut-off.
 - During a rotation's grace period, the replaced secret keeps its own issue date.
 
-Service account keys and signing in to the Kosli app in a browser are not affected. To change the cut-off, click **Edit** next to **Oldest personal key accepted**, enter the new date or number of days, and click **Save**. While the cut-off is on, confirm the change in the **Apply this cut-off?** dialog by clicking **Apply cut-off**. To stop applying the cut-off, set **Oldest personal key accepted** to **Off**, and in the **Turn off the cut-off?** dialog, click **Turn off**. The saved cut-off stays and applies again when you turn it back on. If you also [refuse all personal API keys](#refuse-personal-api-keys), that setting takes precedence.
+Service account keys, logins from [`kosli auth login`](/user/cli_login), and signing in to the Kosli app in a browser are not affected. To change the cut-off, click **Edit** next to **Oldest personal key accepted**, enter the new date or number of days, and click **Save**. While the cut-off is on, confirm the change in the **Apply this cut-off?** dialog by clicking **Apply cut-off**. To stop applying the cut-off, set **Oldest personal key accepted** to **Off**, and in the **Turn off the cut-off?** dialog, click **Turn off**. The saved cut-off stays and applies again when you turn it back on. If you also [refuse all personal API keys](#refuse-personal-api-keys), that setting takes precedence.
 
 To set the cut-off through the API, send `PATCH` to `/api/v2/organizations/<org>/settings` with an API key that has the Admin role. Set `personal_api_key_cutoff` to an object with exactly one of `issued_on_or_after` (a `YYYY-MM-DD` date) or `issued_within_days` (a whole number), and `personal_api_key_cutoff_enabled` to `true` or `false`. Fields you leave out keep their saved values. The API can replace a saved cut-off but not clear it, so send `"personal_api_key_cutoff_enabled": false` to stop applying it.
 
