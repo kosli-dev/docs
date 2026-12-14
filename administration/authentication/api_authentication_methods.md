@@ -1,6 +1,6 @@
 ---
 title: API authentication methods
-description: How to authenticate to the Kosli API using bearer tokens or HTTP basic auth.
+description: How to authenticate to the Kosli API and CLI using bearer tokens or HTTP basic auth.
 icon: "shield-halved"
 ---
 
@@ -8,7 +8,7 @@ The Kosli API supports two authentication methods:
 
 | Method | Status | When to use |
 |--------|--------|-------------|
-| [Bearer token](#bearer-token) | **Recommended** | All new integrations. Works for service account and personal API keys. |
+| [Bearer token](#bearer-token) | **Recommended** | All new integrations. Works for API keys and for the access tokens of a CLI login. |
 | [HTTP basic auth](#http-basic-auth) | Legacy | Fallback for tools that cannot send an `Authorization: Bearer` header. |
 
 <Tip>
@@ -17,15 +17,33 @@ If you are integrating Kosli for the first time, use bearer tokens. Basic auth r
 
 ## Bearer token
 
-Bearer tokens work with both [service account](/administration/authentication/service_accounts) and [personal](/user/personal_api_keys) API keys.
+Kosli accepts these bearer tokens:
+
+| Credential | Lifetime | Use it for |
+|---|---|---|
+| Access token from [`kosli auth login`](/user/cli_login) | Short-lived: 5 minutes, renewed by the CLI until the login ends | Running the CLI yourself (recommended) |
+| [Service account](/administration/authentication/service_accounts) API key | Long-lived | CI/CD pipelines and other automation |
+| [Personal](/user/personal_api_keys) API key | Long-lived | Not recommended. Prefer one of the two above. |
+
+An organization admin can [refuse personal API keys](/administration/authentication/service_accounts#refuse-personal-api-keys). That organization then answers a personal API key, and an access token from `kosli auth login`, with HTTP `403`, so use a service account API key there.
 
 ### In the CLI
 
-Pass the token to any `kosli` command using one of:
+When you run the CLI yourself, log in instead of passing a token:
+
+```shell
+kosli auth login
+```
+
+Commands then use your login whenever no API token is set. See [Log in from the command line](/user/cli_login).
+
+In CI/CD pipelines and other automation, pass an API key to any `kosli` command using one of:
 
 - The `--api-token` flag.
 - The `KOSLI_API_TOKEN` environment variable.
 - A config file passed via `--config-file` — see [Assigning flags via config files](/getting_started/install#assigning-flags-via-config-files).
+
+An API token set in any of these ways takes precedence over a login.
 
 ### In API requests
 

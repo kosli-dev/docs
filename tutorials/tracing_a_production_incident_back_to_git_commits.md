@@ -12,11 +12,11 @@ By the end of this tutorial, you will have traced a production incident from a 5
 ## Prerequisites
 
 * [Install Kosli CLI](/getting_started/install).
-* Optional: [get a Kosli API token](/getting_started/authenticating_to_kosli). You need one to query your own organization, but not for this tutorial.
+* Optional: a Kosli account. You need one to query your own organization, but not for this tutorial.
 
 ## Setup
 
-The `cyber-dojo` Kosli organization is public, so you can follow this tutorial before you have a token of your own. When you query your own organization, replace `ignored` with a real API token.
+The `cyber-dojo` Kosli organization is public, so you can follow this tutorial before you have an account of your own. When you query your own organization, unset `KOSLI_API_TOKEN` and [log in with `kosli auth login`](/user/cli_login).
 
 ```shell
 export KOSLI_ORG=cyber-dojo

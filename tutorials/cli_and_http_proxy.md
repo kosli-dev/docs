@@ -15,7 +15,7 @@ If you already have an HTTP proxy running, skip to [Use the HTTP proxy with Kosl
 
 * [Install Docker](https://docs.docker.com/engine/install/).
 * [Install Kosli CLI](/getting_started/install).
-* [Get a Kosli API token](/getting_started/authenticating_to_kosli).
+* [Log in to Kosli](/user/cli_login) with `kosli auth login`. In CI, set an API key with `KOSLI_API_TOKEN` instead.
 
 ## Start the HTTP proxy
 
@@ -40,7 +40,7 @@ You should see Tinyproxy log output in the terminal, confirming it is listening 
 In a new terminal, verify the setup by listing environments from the public `cyber-dojo` demo org:
 
 ```shell
-kosli list envs --org cyber-dojo --http-proxy http://localhost:8888 --api-token <your-token>
+kosli list envs --org cyber-dojo --http-proxy http://localhost:8888
 ```
 
 Your request is routed through the proxy and forwarded to Kosli. You should see output similar to:
@@ -56,7 +56,7 @@ terraform-state-differ-prod  S3    2024-04-18T15:18:17+02:00  2024-04-18T15:18:1
 If your proxy requires authentication, embed the credentials in the proxy URL:
 
 ```shell
-kosli list envs --org cyber-dojo --http-proxy http://username:password@proxy-host:8080 --api-token <your-token>
+kosli list envs --org cyber-dojo --http-proxy http://username:password@proxy-host:8080
 ```
 
 ## More examples
@@ -72,7 +72,6 @@ kosli attest artifact my-app:latest \
   --trail $(git rev-parse HEAD) \
   --name my-app \
   --http-proxy http://localhost:8888 \
-  --api-token <your-token> \
   --org <your-org>
 ```
 
@@ -83,7 +82,6 @@ kosli snapshot k8s my-k8s-env \
   --kubeconfig ~/.kube/config \
   --namespaces production \
   --http-proxy http://localhost:8888 \
-  --api-token <your-token> \
   --org <your-org>
 ```
 
@@ -96,7 +94,6 @@ kosli attest junit \
   --trail $(git rev-parse HEAD) \
   --results-dir ./test-results \
   --http-proxy http://localhost:8888 \
-  --api-token <your-token> \
   --org <your-org>
 ```
 

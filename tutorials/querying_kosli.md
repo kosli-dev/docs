@@ -11,7 +11,7 @@ We will query **cyber-dojo**, an open-source project whose Kosli data is public.
 ## Prerequisites
 
 * [Install Kosli CLI](/getting_started/install).
-* Optional: [get a Kosli API token](/getting_started/authenticating_to_kosli). You need one to query your own organization, but not for this tutorial.
+* Optional: a Kosli account. You need one to query your own organization, but not for this tutorial.
 
 ## Setup
 
@@ -21,7 +21,7 @@ export KOSLI_ORG=cyber-dojo
 export KOSLI_API_TOKEN=ignored
 ```
 
-cyber-dojo is a public organization, so you can follow this tutorial before you have a token of your own. When you query your own organization, replace `ignored` with a real API token.
+cyber-dojo is a public organization, so you can follow this tutorial before you have an account of your own. When you query your own organization, unset `KOSLI_API_TOKEN` and [log in with `kosli auth login`](/user/cli_login).
 
 ## Search by commit SHA
 

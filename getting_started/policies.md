@@ -31,7 +31,7 @@ artifacts: # the rules apply to artifacts in an environment snapshot
       type: junit # must be a 'junit' attestation type
 ```
 
-You can create and manage policies using the Kosli CLI (global flags like org and api-token are omitted for brevity):
+You can create and manage policies using the Kosli CLI (global flags like org and api-token are omitted for brevity; at a terminal, [log in with `kosli auth login`](/user/cli_login) instead of passing an API token):
 
 ```shell
 kosli create policy prod-requirements prod-policy.yaml

@@ -70,6 +70,7 @@
           "group": "Your account",
           "pages": [
             "user/default_organization",
+            "user/cli_login",
             "user/personal_api_keys"
           ]
         },

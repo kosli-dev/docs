@@ -153,12 +153,20 @@ To assign a CLI flag using environment variables, generate a variable prefixed w
 * `--api-token` corresponds to `KOSLI_API_TOKEN`
 * `--org` corresponds to `KOSLI_ORG`
 
+<Tip>
+At your own terminal, you don't need to set an API token at all: [log in with `kosli auth login`](/user/cli_login). Set `KOSLI_API_TOKEN` in CI/CD pipelines and other automation, from your CI system's secret store.
+</Tip>
+
 
 ### Assigning flags via config files
 
 A config file is an alternative to using Kosli flags or environment variables.
-You could use a config file for the values that rarely change - like API token or org,
+You could use a config file for the values that rarely change - like org or host,
 but you can represent all Kosli flags in a config file.
+
+<Warning>
+Keeping a long-lived API token in a config file is not recommended: it sits on disk in plain text. On your own machine, [log in with `kosli auth login`](/user/cli_login) instead, which keeps short-lived tokens in the system credentials store. In CI, pass the API token from your CI system's secret store as `KOSLI_API_TOKEN`.
+</Warning>
 
 Each key in the config file corresponds to the flag name, capitalized. For instance:
 

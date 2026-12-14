@@ -26,7 +26,7 @@ curl -H "Authorization: Bearer $KOSLI_API_TOKEN" \
   https://app.kosli.com/api/v2/environments/<your-org>
 ```
 
-Use a [service account](/administration/authentication/service_accounts) API key for automation, or a [personal API key](/user/personal_api_keys) for trying things out. For HTTP basic auth and other options, see [API authentication methods](/administration/authentication/api_authentication_methods).
+Use a [service account](/administration/authentication/service_accounts) API key for automation. A [personal API key](/user/personal_api_keys) works for trying things out, but is not recommended for anything lasting. If you are using the CLI and not calling the API yourself, [log in with `kosli auth login`](/user/cli_login) instead: it needs no API key. For HTTP basic auth and other options, see [API authentication methods](/administration/authentication/api_authentication_methods).
 
 ## Interactive Swagger docs
 

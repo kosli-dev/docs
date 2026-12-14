@@ -13,14 +13,13 @@ To follow the steps in this tutorial, you need to:
 * [Install Helm](https://helm.sh/docs/intro/install/) if you want to try Snyk IaC attestations, otherwise skip.
 * [Install Docker](https://docs.docker.com/engine/install/) if you want to try Snyk container attestations, otherwise skip.
 * [Install Kosli CLI](/getting_started/install).
-* [Get a Kosli API token](/getting_started/authenticating_to_kosli).
+* [Log in to Kosli](/user/cli_login) with `kosli auth login`.
 
 ## Setup
 
-Set the `KOSLI_ORG` environment variable to your personal org name and `KOSLI_API_TOKEN` to your token:
+Set the `KOSLI_ORG` environment variable to your personal org name:
 ```shell
 export KOSLI_ORG=<your-personal-kosli-org-name>
-export KOSLI_API_TOKEN=<your-api-token>
 ```
 
 Clone the Kosli CLI git repo:

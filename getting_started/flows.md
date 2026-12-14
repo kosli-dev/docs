@@ -7,7 +7,7 @@ icon: "wave-sine"
 A Kosli Flow represents a business or software process that requires change tracking. It allows you to monitor changes across all steps within a process or focus specifically on a subset of critical steps.
 
 <Note>
-In all the commands below we skip the required `--api-token` and `--org` flags for brevity. These can be set as described [here](/getting_started/install#assigning-flags-via-config-files).
+In all the commands below we skip the `--org` flag for brevity, and assume you have [logged in with `kosli auth login`](/user/cli_login). In CI, set `--org` and `--api-token` as described [here](/getting_started/install#assigning-flags-via-environment-variables).
 </Note>
 
 ## Create a flow
