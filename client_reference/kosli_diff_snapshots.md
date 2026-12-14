@@ -70,11 +70,11 @@ kosli diff snapshots aws-beta aws-prod --output=json
 ```json
 {
   "snappish1": {
-    "snapshot_id": "aws-beta#9073",
+    "snapshot_id": "aws-beta#9081",
     "artifacts": []
   },
   "snappish2": {
-    "snapshot_id": "aws-prod#5707",
+    "snapshot_id": "aws-prod#5712",
     "artifacts": []
   },
   "changed": {
@@ -82,14 +82,6 @@ kosli diff snapshots aws-beta aws-prod --output=json
   },
   "not-changed": {
     "artifacts": [
-      {
-        "fingerprint": "14b1f5910b9b9ae38f7b28f5807d22b9c1276814952dc47eba20b238f0ac41db",
-        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:64a990a@sha256:14b1f5910b9b9ae38f7b28f5807d22b9c1276814952dc47eba20b238f0ac41db",
-        "most_recent_timestamp": 1797259661,
-        "flow": "web-ci",
-        "commit_url": "https://github.com/cyber-dojo/web/commit/64a990a32de2ec7579d264d2852c1009018446a6",
-        "instance_count": 3
-      },
       {
         "fingerprint": "1997382e27d42e9df5281c487d33d4513e368113ae1efac96022a81ec3ec2df1",
         "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/spooler:0479b92@sha256:1997382e27d42e9df5281c487d33d4513e368113ae1efac96022a81ec3ec2df1",
@@ -104,6 +96,14 @@ kosli diff snapshots aws-beta aws-prod --output=json
         "most_recent_timestamp": 1797259653,
         "flow": "languages-start-points-ci",
         "commit_url": "https://github.com/cyber-dojo/languages-start-points/commit/7eefad966f64b790f60299db8dde290a71db0855",
+        "instance_count": 1
+      },
+      {
+        "fingerprint": "337631b9d8608569cf0647d62546aa3886997d74b16deee0a5aabcf2a9c7793d",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/creator:b7df57e@sha256:337631b9d8608569cf0647d62546aa3886997d74b16deee0a5aabcf2a9c7793d",
+        "most_recent_timestamp": 1797263848,
+        "flow": "creator-ci",
+        "commit_url": "https://github.com/cyber-dojo/web/commit/b7df57ea619a7f69cbea5e8c8344bf4d3809af38",
         "instance_count": 1
       },
       {
@@ -123,20 +123,12 @@ kosli diff snapshots aws-beta aws-prod --output=json
         "instance_count": 1
       },
       {
-        "fingerprint": "607215afda62d3015ce2a4b53c9fd0b5408eb11b2e6e81962f2d2b4ae20c1f97",
-        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:2b1ae19@sha256:607215afda62d3015ce2a4b53c9fd0b5408eb11b2e6e81962f2d2b4ae20c1f97",
-        "most_recent_timestamp": 1797259886,
-        "flow": "dashboard-ci",
-        "commit_url": "https://github.com/cyber-dojo/web/commit/2b1ae19dd21f42e8c725021e4be3130cfe328a8f",
-        "instance_count": 1
-      },
-      {
-        "fingerprint": "912c67e77e52b0432a9855abfac257f69ee4924c602503c6f211fb9e3d4c116d",
-        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/creator:2b1ae19@sha256:912c67e77e52b0432a9855abfac257f69ee4924c602503c6f211fb9e3d4c116d",
-        "most_recent_timestamp": 1797260097,
-        "flow": "creator-ci",
-        "commit_url": "https://github.com/cyber-dojo/web/commit/2b1ae19dd21f42e8c725021e4be3130cfe328a8f",
-        "instance_count": 1
+        "fingerprint": "872fea8b540e372e892373bef749b3efe8eb905dee1f53a150b4cb12c6c24a5f",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:b7df57e@sha256:872fea8b540e372e892373bef749b3efe8eb905dee1f53a150b4cb12c6c24a5f",
+        "most_recent_timestamp": 1797263867,
+        "flow": "web-ci",
+        "commit_url": "https://github.com/cyber-dojo/web/commit/b7df57ea619a7f69cbea5e8c8344bf4d3809af38",
+        "instance_count": 3
       },
       {
         "fingerprint": "a813f2d4114d20ba40b947842384011c1d5be4480138304c7332ac49f9750446",
@@ -152,6 +144,14 @@ kosli diff snapshots aws-beta aws-prod --output=json
         "most_recent_timestamp": 1797260132,
         "flow": "differ-ci",
         "commit_url": "https://github.com/cyber-dojo/differ/commit/cd348305ef018f74c515bb3e96e5249ba7f446e2",
+        "instance_count": 1
+      },
+      {
+        "fingerprint": "e51a3364236695cd478712020c40f3e6af862f27010d325982f50871b3686218",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:b7df57e@sha256:e51a3364236695cd478712020c40f3e6af862f27010d325982f50871b3686218",
+        "most_recent_timestamp": 1797263856,
+        "flow": "dashboard-ci",
+        "commit_url": "https://github.com/cyber-dojo/web/commit/b7df57ea619a7f69cbea5e8c8344bf4d3809af38",
         "instance_count": 1
       },
       {
