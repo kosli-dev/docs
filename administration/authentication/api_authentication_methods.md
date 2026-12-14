@@ -17,7 +17,7 @@ If you are integrating Kosli for the first time, use bearer tokens. Basic auth r
 
 ## Bearer token
 
-Kosli accepts two kinds of bearer token:
+Kosli accepts these bearer tokens:
 
 | Credential | Lifetime | Use it for |
 |---|---|---|

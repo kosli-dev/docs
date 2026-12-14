@@ -17,7 +17,7 @@ The `--attestation-data` JSON payload sent by `kosli attest custom` is limited t
 ## Prerequisites
 
 * [Install Kosli CLI](/getting_started/install).
-* [Get a Kosli API token](/getting_started/authenticating_to_kosli).
+* [Log in to Kosli](/user/cli_login) with `kosli auth login`.
 * A Kosli flow and trail to attest to — follow the [Getting started guide](/getting_started/flows) if you need one.
 * A report file to attest (e.g. an SBOM in JSON format, or a SARIF vulnerability report).
 
