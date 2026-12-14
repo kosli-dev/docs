@@ -92,12 +92,12 @@ In other CI systems, set them explicitly to capture repository metadata.
 	<Tab title="GitHub">
 	View an example of the `kosli attest junit` command in GitHub.
 
-	In [this YAML file](https://github.com/cyber-dojo/differ/blob/fef125685db7b8031c7b5b49280bbf9051abd74e/.github/workflows/main.yml#L104), which created [this Kosli Event](https://app.kosli.com/cyber-dojo/flows/differ-ci/trails/fef125685db7b8031c7b5b49280bbf9051abd74e?attestation_id=a328e406-fff9-4ae9-9fe3-2aa409fb).
+	In [this YAML file](https://github.com/cyber-dojo/differ/blob/cd348305ef018f74c515bb3e96e5249ba7f446e2/.github/workflows/main.yml#L104), which created [this Kosli Event](https://app.kosli.com/cyber-dojo/flows/differ-ci/trails/cd348305ef018f74c515bb3e96e5249ba7f446e2?attestation_id=3ce4fa8f-8cbd-4a5e-be07-e8a4cf4d).
 	</Tab>
 	<Tab title="GitLab">
 	View an example of the `kosli attest junit` command in GitLab.
 
-	In [this YAML file](https://gitlab.com/cyber-dojo/creator/-/blob/65fd2bfa2478534ea4bc5ccf30f6bfc6aab7550c/.gitlab/workflows/main.yml#L126), which created [this Kosli Event](https://app.kosli.com/cyber-dojo/flows/creator-ci/trails/f1e01c293f3dd898c4abdcd6ac80612fe643eb6e?attestation_id=88e7c7fb-fc4b-4879-8b00-7ff955e1).
+	In [this YAML file](https://gitlab.com/cyber-dojo/creator/-/blob/65fd2bfa2478534ea4bc5ccf30f6bfc6aab7550c/.gitlab/workflows/main.yml#L126), which created [this Kosli Event](https://app.kosli.com/cyber-dojo/flows/creator-ci/trails/2b1ae19dd21f42e8c725021e4be3130cfe328a8f?attestation_id=98985088-31d6-44b2-b894-2e6e0597).
 	</Tab>
 </Tabs>
 

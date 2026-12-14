@@ -328,6 +328,14 @@
               ]
             },
             {
+              "group": "kosli auth",
+              "pages": [
+                "client_reference/kosli_auth_login",
+                "client_reference/kosli_auth_logout",
+                "client_reference/kosli_auth_whoami"
+              ]
+            },
+            {
               "group": "kosli begin",
               "pages": [
                 "client_reference/kosli_begin_trail"
