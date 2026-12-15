@@ -37,12 +37,9 @@ With `--output json`, this command prints the response of the [Get environment](
 
 ## Live Example
 
-To view a live example of 'kosli get environment' you can run the command below (for the [cyber-dojo](https://app.kosli.com/cyber-dojo) demo organization).
+Here is `kosli get environment` run against the cyber-dojo Kosli organization:
 
 ```shell
-export KOSLI_ORG=cyber-dojo
-# The API token below is read-only
-export KOSLI_API_TOKEN=Pj_XT2deaVA6V1qrTlthuaWsmjVt4eaHQwqnwqjRO3A
 kosli get environment aws-prod --output=json
 ```
 
@@ -55,8 +52,8 @@ kosli get environment aws-prod --output=json
   "name": "aws-prod",
   "type": "ECS",
   "description": "The ECS cluster for production cyber-dojo",
-  "last_modified_at": 1797337860.073888,
-  "last_reported_at": 1797337860.073888,
+  "last_modified_at": 1797342720.360853,
+  "last_reported_at": 1797342720.360853,
   "last_changed_at": 1797265320.2122965,
   "state": true,
   "include_scaling": false,

@@ -44,12 +44,9 @@ With `--output json`, this command prints the response of the [List flows](/api-
 
 ## Live Example
 
-To view a live example of 'kosli list flows' you can run the command below (for the [cyber-dojo](https://app.kosli.com/cyber-dojo) demo organization).
+Here is `kosli list flows` run against the cyber-dojo Kosli organization:
 
 ```shell
-export KOSLI_ORG=cyber-dojo
-# The API token below is read-only
-export KOSLI_API_TOKEN=Pj_XT2deaVA6V1qrTlthuaWsmjVt4eaHQwqnwqjRO3A
 kosli list flows --output=json
 ```
 

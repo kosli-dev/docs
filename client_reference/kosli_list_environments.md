@@ -48,12 +48,9 @@ With `--output json`, this command prints the response of the [List environments
 
 ## Live Example
 
-To view a live example of 'kosli list environments' you can run the command below (for the [cyber-dojo](https://app.kosli.com/cyber-dojo) demo organization).
+Here is `kosli list environments` run against the cyber-dojo Kosli organization:
 
 ```shell
-export KOSLI_ORG=cyber-dojo
-# The API token below is read-only
-export KOSLI_API_TOKEN=Pj_XT2deaVA6V1qrTlthuaWsmjVt4eaHQwqnwqjRO3A
 kosli list environments --output=json
 ```
 
@@ -67,8 +64,8 @@ kosli list environments --output=json
     "name": "aws-beta",
     "type": "ECS",
     "description": "The ECS cluster for staging cyber-dojo",
-    "last_modified_at": 1797337825.6208117,
-    "last_reported_at": 1797337825.6208117,
+    "last_modified_at": 1797342745.5185869,
+    "last_reported_at": 1797342745.5185869,
     "last_changed_at": 1797336985.8434207,
     "state": true,
     "include_scaling": false,
@@ -90,8 +87,8 @@ kosli list environments --output=json
     "name": "aws-beta-terraform-drift-detection",
     "type": "server",
     "description": "Detection of drift of the Infrastructure-as-code components of aws-beta",
-    "last_modified_at": 1797337809.6141758,
-    "last_reported_at": 1797337809.6141758,
+    "last_modified_at": 1797342608.7015085,
+    "last_reported_at": 1797342608.7015085,
     "last_changed_at": 1797337209.7882404,
     "state": true,
     "include_scaling": false,
@@ -108,8 +105,8 @@ kosli list environments --output=json
     "name": "aws-prod",
     "type": "ECS",
     "description": "The ECS cluster for production cyber-dojo",
-    "last_modified_at": 1797337860.073888,
-    "last_reported_at": 1797337860.073888,
+    "last_modified_at": 1797342720.360853,
+    "last_reported_at": 1797342720.360853,
     "last_changed_at": 1797265320.2122965,
     "state": true,
     "include_scaling": false,
@@ -132,8 +129,8 @@ kosli list environments --output=json
     "name": "aws-prod-terraform-drift-detection",
     "type": "server",
     "description": "Detection of drift of the Infrastructure-as-code components of aws-prod",
-    "last_modified_at": 1797337712.0207663,
-    "last_reported_at": 1797337712.0207663,
+    "last_modified_at": 1797342512.0328188,
+    "last_reported_at": 1797342512.0328188,
     "last_changed_at": 1797264211.8378747,
     "state": true,
     "include_scaling": false,
