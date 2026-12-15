@@ -38,12 +38,9 @@ With `--output json`, this command prints the response of the [Get trail](/api-r
 
 ## Live Example
 
-To view a live example of 'kosli get trail' you can run the command below (for the [cyber-dojo](https://app.kosli.com/cyber-dojo) demo organization).
+Here is `kosli get trail` run against the cyber-dojo Kosli organization:
 
 ```shell
-export KOSLI_ORG=cyber-dojo
-# The API token below is read-only
-export KOSLI_API_TOKEN=Pj_XT2deaVA6V1qrTlthuaWsmjVt4eaHQwqnwqjRO3A
 kosli get trail dashboard-ci e4757683b74df7033c95aa544a7824b395c2f8bb --output=json
 ```
 

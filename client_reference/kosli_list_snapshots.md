@@ -53,12 +53,9 @@ With `--output json`, this command prints the response of the [List snapshots](/
 
 ## Live Example
 
-To view a live example of 'kosli list snapshots' you can run the command below (for the [cyber-dojo](https://app.kosli.com/cyber-dojo) demo organization).
+Here is `kosli list snapshots` run against the cyber-dojo Kosli organization:
 
 ```shell
-export KOSLI_ORG=cyber-dojo
-# The API token below is read-only
-export KOSLI_API_TOKEN=Pj_XT2deaVA6V1qrTlthuaWsmjVt4eaHQwqnwqjRO3A
 kosli list snapshots aws-prod --output=json
 ```
 
@@ -72,7 +69,7 @@ kosli list snapshots aws-prod --output=json
     "from": 1797265320.2122965,
     "to": 0.0,
     "compliant": true,
-    "duration": 72565.87274217606
+    "duration": 77459.02262353897
   },
   {
     "index": 5711,
