@@ -62,9 +62,9 @@ With `--output json`, this command prints JSON that the CLI builds itself. The s
 
 <Tabs>
 	<Tab title="GitHub">
-	View an example of the `kosli evaluate trail` command in GitHub.
+	[View an example](https://github.com/cyber-dojo/snyk-scanning/blob/9cc4c900ed581834931a9596a49b5033b7ffa12f/.github/workflows/artifact_snyk_test.yml#L325) of the `kosli evaluate trail` command in GitHub.
 
-	In [this YAML file](https://github.com/cyber-dojo/snyk-scanning/blob/9cc4c900ed581834931a9596a49b5033b7ffa12f/.github/workflows/artifact_snyk_test.yml#L325)
+
 	</Tab>
 </Tabs>
 

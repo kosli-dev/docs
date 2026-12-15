@@ -80,9 +80,9 @@ The commit is read from the git repository at `--repo-root`, which must be the r
 
 <Tabs>
 	<Tab title="GitLab">
-	View an example of the `kosli attest pullrequest gitlab` command in GitLab.
+	[View an example](https://gitlab.com/cyber-dojo/creator/-/blob/65fd2bfa2478534ea4bc5ccf30f6bfc6aab7550c/.gitlab/workflows/main.yml#L75) of the `kosli attest pullrequest gitlab` command in GitLab.
 
-	In [this YAML file](https://gitlab.com/cyber-dojo/creator/-/blob/65fd2bfa2478534ea4bc5ccf30f6bfc6aab7550c/.gitlab/workflows/main.yml#L75), which created [this Kosli Event](https://app.kosli.com/cyber-dojo/flows/creator-ci/trails/b7df57ea619a7f69cbea5e8c8344bf4d3809af38?attestation_id=25dfbd1d-bf90-4948-aea3-1daa45da).
+
 	</Tab>
 </Tabs>
 

@@ -70,9 +70,9 @@ With `--output json`, this command prints JSON that the CLI builds itself. The s
 
 <Tabs>
 	<Tab title="GitHub">
-	View an example of the `kosli evaluate input` command in GitHub.
+	[View an example](https://github.com/cyber-dojo/snyk-scanning/blob/66785384faab54e612390a18cc8d96fc529ee6f6/tests/test_rego_rules.sh#L392) of the `kosli evaluate input` command in GitHub.
 
-	In [this YAML file](https://github.com/cyber-dojo/snyk-scanning/blob/66785384faab54e612390a18cc8d96fc529ee6f6/tests/test_rego_rules.sh#L392)
+
 	</Tab>
 </Tabs>
 

@@ -44,14 +44,14 @@ You can specify flow parameters in flags.
 
 <Tabs>
 	<Tab title="GitHub">
-	View an example of the `kosli create flow` command in GitHub.
+	[View an example](https://github.com/cyber-dojo/runner/blob/bcf912346ae0a104698da4560e82d5eb277fc0e9/.github/workflows/main.yml#L71) of the `kosli create flow` command in GitHub.
 
-	In [this YAML file](https://github.com/cyber-dojo/runner/blob/bcf912346ae0a104698da4560e82d5eb277fc0e9/.github/workflows/main.yml#L71)
+
 	</Tab>
 	<Tab title="GitLab">
-	View an example of the `kosli create flow` command in GitLab.
+	[View an example](https://gitlab.com/cyber-dojo/creator/-/blob/65fd2bfa2478534ea4bc5ccf30f6bfc6aab7550c/.gitlab/workflows/main.yml#L53) of the `kosli create flow` command in GitLab.
 
-	In [this YAML file](https://gitlab.com/cyber-dojo/creator/-/blob/65fd2bfa2478534ea4bc5ccf30f6bfc6aab7550c/.gitlab/workflows/main.yml#L53)
+
 	</Tab>
 </Tabs>
 

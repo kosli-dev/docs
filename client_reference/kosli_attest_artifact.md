@@ -109,14 +109,14 @@ a successful build prints a warning and exits 0; any other 4xx response, such as
 
 <Tabs>
 	<Tab title="GitHub">
-	View an example of the `kosli attest artifact` command in GitHub.
+	[View an example](https://github.com/cyber-dojo/reusable-actions-workflows/blob/25f0b797c18403de1c8490a9a71bbe9789c809a9/.github/workflows/secure-docker-build.yml#L210) of the `kosli attest artifact` command in GitHub.
 
-	In [this YAML file](https://github.com/cyber-dojo/reusable-actions-workflows/blob/25f0b797c18403de1c8490a9a71bbe9789c809a9/.github/workflows/secure-docker-build.yml#L210), which created [this Kosli Event](https://app.kosli.com/cyber-dojo/flows/differ-ci/trails/cd348305ef018f74c515bb3e96e5249ba7f446e2?attestation_id=04606af2-e055-493c-a2d1-6a2e0fcf).
+
 	</Tab>
 	<Tab title="GitLab">
-	View an example of the `kosli attest artifact` command in GitLab.
+	[View an example](https://gitlab.com/cyber-dojo/creator/-/blob/65fd2bfa2478534ea4bc5ccf30f6bfc6aab7550c/.gitlab/workflows/main.yml#L111) of the `kosli attest artifact` command in GitLab.
 
-	In [this YAML file](https://gitlab.com/cyber-dojo/creator/-/blob/65fd2bfa2478534ea4bc5ccf30f6bfc6aab7550c/.gitlab/workflows/main.yml#L111), which created [this Kosli Event](https://app.kosli.com/cyber-dojo/flows/creator-ci/trails/b7df57ea619a7f69cbea5e8c8344bf4d3809af38?attestation_id=11969900-2a94-47d9-ac57-cc0afbdc).
+
 	</Tab>
 </Tabs>
 

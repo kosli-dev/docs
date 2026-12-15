@@ -61,14 +61,14 @@ In other CI systems, set them explicitly to capture repository metadata.
 
 <Tabs>
 	<Tab title="GitHub">
-	View an example of the `kosli begin trail` command in GitHub.
+	[View an example](https://github.com/cyber-dojo/runner/blob/bcf912346ae0a104698da4560e82d5eb277fc0e9/.github/workflows/main.yml#L78) of the `kosli begin trail` command in GitHub.
 
-	In [this YAML file](https://github.com/cyber-dojo/runner/blob/bcf912346ae0a104698da4560e82d5eb277fc0e9/.github/workflows/main.yml#L78), which created [this Kosli Event](https://app.kosli.com/cyber-dojo/flows/runner-ci/trails/764a8d1ae459ed46260eb17321b6a10fdf65aa61?attestation_id=1).
+
 	</Tab>
 	<Tab title="GitLab">
-	View an example of the `kosli begin trail` command in GitLab.
+	[View an example](https://gitlab.com/cyber-dojo/creator/-/blob/65fd2bfa2478534ea4bc5ccf30f6bfc6aab7550c/.gitlab/workflows/main.yml#L55) of the `kosli begin trail` command in GitLab.
 
-	In [this YAML file](https://gitlab.com/cyber-dojo/creator/-/blob/65fd2bfa2478534ea4bc5ccf30f6bfc6aab7550c/.gitlab/workflows/main.yml#L55), which created [this Kosli Event](https://app.kosli.com/cyber-dojo/flows/creator-ci/trails/b7df57ea619a7f69cbea5e8c8344bf4d3809af38?attestation_id=1).
+
 	</Tab>
 </Tabs>
 
