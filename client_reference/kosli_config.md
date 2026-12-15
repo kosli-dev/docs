@@ -23,10 +23,14 @@ with --config-file or KOSLI_CONFIG_FILE.
 You can configure global Kosli flags (the ones that apply to all/most commands) using their dedicated
 convenience flags (e.g. --org). 
 
-API tokens are stored in the suitable credentials manager on your machine. 
+The API token is stored encrypted in the config file, whether it is given with --api-token or with
+--set API-TOKEN=value. Its encryption key is kept in the credentials manager on your machine.
 
 Other Kosli flags can be configured using the --set flag which takes a comma-separated list of key=value pairs.
 Keys correspond to the specific flag name, capitalized. For instance: --flow would be set using --set FLOW=value
+Any other value given with --set is stored as given, in plain text.
+
+The config file is made readable by your user only each time this command writes it.
 
 
 ## Flags
