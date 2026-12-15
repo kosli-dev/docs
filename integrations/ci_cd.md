@@ -7,7 +7,7 @@ description: Use Kosli in CI Systems like GitHub Actions, GitLab CI, and more.
   different CI systems.
 
   <Note>
-  Note that **all** CLI command flags can be set as environment variables by adding the the `KOSLI_` prefix and capitalizing them.
+  Note that **all** CLI command flags can be set as environment variables by adding the `KOSLI_` prefix and capitalizing them.
   </Note>
 
   ## Defaulted Kosli command flags from CI variables
