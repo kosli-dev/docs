@@ -1,7 +1,7 @@
 """
 Shared helpers for live-docs unit tests.
 
-Stub file helpers (pathed_test_data, aws_prod_stub, flow_trail_stub) rely on
+Stub file helpers (pathed_test_data, aws_prod_stub) rely on
 JSON files under tests/testdata/live_docs/. Regenerate them whenever
 _MODIFIERS changes (new commands, renamed flows, etc.) by running:
 
@@ -18,8 +18,7 @@ def clear_live_docs_caches():
     """Clear all lru_caches in live_docs_fetch so stubs are used on the next call."""
     live_docs_fetch.yaml_lines.cache_clear()
     live_docs_fetch.resolve_head_sha.cache_clear()
-    live_docs_fetch.fetch_trail.cache_clear()
-    live_docs_fetch._fetch_latest_snapshot.cache_clear()
+    live_docs_fetch.fetch_latest_snapshot.cache_clear()
     live_docs_fetch.fetch_cli_json.cache_clear()
 
 
@@ -38,20 +37,23 @@ class HttpStub:
         """Initialise with an ordered list of stub responses to return one per call."""
         self.stubs = stubs
         self.index = 0
+        self.requests = []
 
     def get(self, url, **kwargs):
-        """Return the next stub response and advance the index."""
+        """Record the request, then return the next stub response."""
+        self.requests.append((url, kwargs.get("headers")))
         response = self.stubs[self.index]
         self.index += 1
         return response
 
 
 class StubResponseStatusCode:
-    """Stub response with only a status code."""
+    """Stub response with a status code and an optional body."""
 
-    def __init__(self, status_code):
-        """Initialise with the given HTTP status code."""
+    def __init__(self, status_code, text=""):
+        """Initialise with the given HTTP status code and response body."""
         self.status_code = status_code
+        self.text = text
 
 
 class StubResponseJson(StubResponseStatusCode):
@@ -96,10 +98,4 @@ def pathed_test_data(filename):
 def aws_prod_stub():
     """Return a StubResponseJson loaded from the cyber_dojo_aws_prod.json fixture."""
     with open(pathed_test_data("cyber_dojo_aws_prod.json"), "rt") as f:
-        return StubResponseJson(json.loads(f.read()))
-
-
-def flow_trail_stub(flow_name):
-    """Return a StubResponseJson loaded from the trail fixture for flow_name."""
-    with open(pathed_test_data(f"cyber_dojo_trail_{flow_name}.json"), "rt") as f:
         return StubResponseJson(json.loads(f.read()))

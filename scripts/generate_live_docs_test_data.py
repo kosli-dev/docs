@@ -2,7 +2,8 @@
 """
 Fetch live JSON from app.kosli.com and save as stub files for live-docs unit tests.
 
-Run from the repo root whenever _MODIFIERS changes (new commands, renamed flows):
+Run from the repo root whenever _MODIFIERS changes (new commands, renamed flows),
+with KOSLI_API_TOKEN_CYBER_DOJO set to a token that can read the cyber-dojo org:
   python3 scripts/generate_live_docs_test_data.py
 """
 
@@ -10,10 +11,9 @@ import json
 import os
 import sys
 
-import requests
-
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import live_docs_modifiers_data
+from live_docs_fetch import fetch_latest_snapshot
 
 _OUT_DIR = os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
@@ -33,14 +33,6 @@ def save(filename, data):
     print(f"  saved: {filename}")
 
 
-def fetch_aws_prod_snapshot():
-    """Fetch the latest aws-prod snapshot from app.kosli.com and return its JSON."""
-    url = "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/%40%7Bnow%7D"
-    response = requests.get(url)
-    response.raise_for_status()
-    return response.json()
-
-
 def flow_names_from_modifiers():
     """Return the set of flow names referenced in _MODIFIERS."""
     names = set()
@@ -51,45 +43,22 @@ def flow_names_from_modifiers():
     return names
 
 
-def find_trail_urls(snapshot, wanted_flow_names):
-    """Return a dict mapping flow_name to its latest trail URL from the snapshot."""
-    result = {}
-    for artifact in snapshot["artifacts"]:
-        for flow in artifact["flows"]:
-            flow_name = flow["flow_name"]
-            if flow_name not in wanted_flow_names:
-                continue
-            timestamp = flow["git_commit_info"]["timestamp"]
-            if flow_name not in result or timestamp > result[flow_name]["timestamp"]:
-                trail_name = flow["trail_name"]
-                result[flow_name] = {
-                    "timestamp": timestamp,
-                    "url": f"https://app.kosli.com/api/v2/trails/cyber-dojo/{flow_name}/{trail_name}",
-                }
-    return result
-
-
-def fetch_trail(url):
-    """Fetch a trail JSON from app.kosli.com and return it."""
-    response = requests.get(url)
-    response.raise_for_status()
-    return response.json()
+def flow_names_in_snapshot(snapshot):
+    """Return the set of flow names that have an artifact running in snapshot."""
+    return {
+        flow["flow_name"]
+        for artifact in snapshot["artifacts"]
+        for flow in artifact["flows"]
+    }
 
 
 if __name__ == "__main__":
     print("Fetching aws-prod snapshot...")
-    snapshot = fetch_aws_prod_snapshot()
+    snapshot = fetch_latest_snapshot()
     save("cyber_dojo_aws_prod.json", snapshot)
 
-    wanted = flow_names_from_modifiers()
-    trail_urls = find_trail_urls(snapshot, wanted)
-    missing = wanted - set(trail_urls.keys())
+    missing = flow_names_from_modifiers() - flow_names_in_snapshot(snapshot)
     if missing:
         print(f"WARNING: flows not found in snapshot: {missing}", file=sys.stderr)
-
-    print(f"Fetching {len(trail_urls)} trail(s)...")
-    for flow_name, data in sorted(trail_urls.items()):
-        trail = fetch_trail(data["url"])
-        save(f"cyber_dojo_trail_{flow_name}.json", trail)
 
     print("Done.")

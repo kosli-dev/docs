@@ -2,7 +2,7 @@
 
 _MODIFIERS maps CLI commands to per-CI metadata. Each CI entry has:
 - yaml: repo, workflow, and backup (commit and line for the fallback YAML URL)
-- event: flow, and backup (trail and attestation_id for the fallback event URL)
+- event: flow (the Kosli flow whose Trail the command reports to, or '' if none)
 
 To audit backup commit ages and check which commands are still present at HEAD:
   python3 scripts/audit_live_docs_backup_commits.py
@@ -49,15 +49,6 @@ def backup_yaml_url(command, ci):
         b = y["backup"]
         return f"https://gitlab.com/cyber-dojo/{y['repo']}/-/blob/{b['commit']}/{y['workflow']}#L{b['line']}"
     return ""
-
-
-def backup_event_url(command, ci):
-    """Return the fallback event URL for command/ci."""
-    e = _MODIFIERS[command][ci]["event"]
-    b = e["backup"]
-    if not b["trail"]:
-        return ""
-    return f"https://app.kosli.com/cyber-dojo/flows/{e['flow']}/trails/{b['trail']}?attestation_id={b['attestation_id']}"
 
 
 def raw_yaml_url(command, ci, commit_sha):
@@ -113,7 +104,7 @@ _MODIFIERS = {
     # as they appear in reusable workflows, called FROM the main differ workflow,
     # and NOT in the main differ workflow itself.
     # So the URL for the workflow yaml is NOT for the differ repo, it is the HEAD
-    # of the target repo. But the URL for the Kosli Trail event IS in the differ Trail,
+    # of the target repo. But the Kosli Trail event IS in the differ Trail,
     # and this is as designed.
     "kosli attest artifact": {
         "github": {
@@ -125,13 +116,7 @@ _MODIFIERS = {
                     "line": 210,
                 },
             },
-            "event": {
-                "flow": "differ-ci",
-                "backup": {
-                    "trail": "2e482ef95263c81570a82f0456b026e29203d550",
-                    "attestation_id": "1386703c-8d8f-47cf-a03e-d6a3328b",
-                },
-            },
+            "event": {"flow": "differ-ci"},
         },
         "gitlab": {
             "yaml": {
@@ -142,13 +127,7 @@ _MODIFIERS = {
                     "line": 111,
                 },
             },
-            "event": {
-                "flow": "creator-ci",
-                "backup": {
-                    "trail": "a184b5b7d2053ce2b2f7064bf46f0b6f72f9f393",
-                    "attestation_id": "e2345d6b-2220-414a-9bb1-26ab8e26",
-                },
-            },
+            "event": {"flow": "creator-ci"},
         },
     },
     "kosli attest snyk": {
@@ -161,13 +140,7 @@ _MODIFIERS = {
                     "line": 70,
                 },
             },
-            "event": {
-                "flow": "differ-ci",
-                "backup": {
-                    "trail": "2e482ef95263c81570a82f0456b026e29203d550",
-                    "attestation_id": "c4d17fb4-05d2-4894-bca7-f21e56ab",
-                },
-            },
+            "event": {"flow": "differ-ci"},
         },
         "gitlab": {
             "yaml": {
@@ -178,13 +151,7 @@ _MODIFIERS = {
                     "line": 146,
                 },
             },
-            "event": {
-                "flow": "creator-ci",
-                "backup": {
-                    "trail": "a184b5b7d2053ce2b2f7064bf46f0b6f72f9f393",
-                    "attestation_id": "3e9cd5ee-4fd3-403f-ba59-6d431dec",
-                },
-            },
+            "event": {"flow": "creator-ci"},
         },
     },
     # Then we have commands that do NOT have a corresponding trail event
@@ -198,13 +165,7 @@ _MODIFIERS = {
                     "line": 56,
                 },
             },
-            "event": {
-                "flow": "",
-                "backup": {
-                    "trail": "",
-                    "attestation_id": "",
-                },
-            },
+            "event": {"flow": ""},
         }
     },
     "kosli create flow": {
@@ -217,13 +178,7 @@ _MODIFIERS = {
                     "line": 71,
                 },
             },
-            "event": {
-                "flow": "runner-ci",
-                "backup": {
-                    "trail": "",
-                    "attestation_id": "",
-                },
-            },
+            "event": {"flow": "runner-ci"},
         },
         "gitlab": {
             "yaml": {
@@ -234,13 +189,7 @@ _MODIFIERS = {
                     "line": 53,
                 },
             },
-            "event": {
-                "flow": "creator-ci",
-                "backup": {
-                    "trail": "",
-                    "attestation_id": "",
-                },
-            },
+            "event": {"flow": "creator-ci"},
         },
     },
     "kosli begin trail": {
@@ -253,13 +202,7 @@ _MODIFIERS = {
                     "line": 78,
                 },
             },
-            "event": {
-                "flow": "runner-ci",
-                "backup": {
-                    "trail": "",
-                    "attestation_id": "",
-                },
-            },
+            "event": {"flow": "runner-ci"},
         },
         "gitlab": {
             "yaml": {
@@ -270,13 +213,7 @@ _MODIFIERS = {
                     "line": 55,
                 },
             },
-            "event": {
-                "flow": "creator-ci",
-                "backup": {
-                    "trail": "",
-                    "attestation_id": "",
-                },
-            },
+            "event": {"flow": "creator-ci"},
         },
     },
     "kosli tag": {
@@ -289,13 +226,7 @@ _MODIFIERS = {
                     "line": 74,
                 },
             },
-            "event": {
-                "flow": "",
-                "backup": {
-                    "trail": "",
-                    "attestation_id": "",
-                },
-            },
+            "event": {"flow": ""},
         },
         "gitlab": {
             "yaml": {
@@ -306,13 +237,7 @@ _MODIFIERS = {
                     "line": 52,
                 },
             },
-            "event": {
-                "flow": "",
-                "backup": {
-                    "trail": "",
-                    "attestation_id": "",
-                },
-            },
+            "event": {"flow": ""},
         },
     },
     "kosli fingerprint": {
@@ -325,13 +250,7 @@ _MODIFIERS = {
                     "line": 177,
                 },
             },
-            "event": {
-                "flow": "",
-                "backup": {
-                    "trail": "",
-                    "attestation_id": "",
-                },
-            },
+            "event": {"flow": ""},
         }
     },
     "kosli assert artifact": {
@@ -344,13 +263,7 @@ _MODIFIERS = {
                     "line": 329,
                 },
             },
-            "event": {
-                "flow": "",
-                "backup": {
-                    "trail": "",
-                    "attestation_id": "",
-                },
-            },
+            "event": {"flow": ""},
         },
         "gitlab": {
             "yaml": {
@@ -361,13 +274,7 @@ _MODIFIERS = {
                     "line": 153,
                 },
             },
-            "event": {
-                "flow": "",
-                "backup": {
-                    "trail": "",
-                    "attestation_id": "",
-                },
-            },
+            "event": {"flow": ""},
         },
     },
     "kosli evaluate trail": {
@@ -380,13 +287,7 @@ _MODIFIERS = {
                     "line": 325,
                 },
             },
-            "event": {
-                "flow": "",
-                "backup": {
-                    "trail": "",
-                    "attestation_id": "",
-                },
-            },
+            "event": {"flow": ""},
         },
     },
     "kosli evaluate input": {
@@ -399,13 +300,7 @@ _MODIFIERS = {
                     "line": 153,
                 },
             },
-            "event": {
-                "flow": "",
-                "backup": {
-                    "trail": "",
-                    "attestation_id": "",
-                },
-            },
+            "event": {"flow": ""},
         },
     },
     # Lastly we have commands that DO create events in a Trail.
@@ -419,13 +314,7 @@ _MODIFIERS = {
                     "line": 265,
                 },
             },
-            "event": {
-                "flow": "differ-ci",
-                "backup": {
-                    "trail": "ed88bbeb6e93195d2d8447a69b93431969cc71db",
-                    "attestation_id": "4af90662-7e2d-4948-b149-c24f9350",
-                },
-            },
+            "event": {"flow": "differ-ci"},
         }
     },
     "kosli attest junit": {
@@ -438,13 +327,7 @@ _MODIFIERS = {
                     "line": 250,
                 },
             },
-            "event": {
-                "flow": "differ-ci",
-                "backup": {
-                    "trail": "ed88bbeb6e93195d2d8447a69b93431969cc71db",
-                    "attestation_id": "f54eae29-61cb-4b27-897a-4296a6a2",
-                },
-            },
+            "event": {"flow": "differ-ci"},
         },
         "gitlab": {
             "yaml": {
@@ -455,13 +338,7 @@ _MODIFIERS = {
                     "line": 126,
                 },
             },
-            "event": {
-                "flow": "creator-ci",
-                "backup": {
-                    "trail": "a184b5b7d2053ce2b2f7064bf46f0b6f72f9f393",
-                    "attestation_id": "dbee2e2c-6397-402f-ae76-267d9fba",
-                },
-            },
+            "event": {"flow": "creator-ci"},
         },
     },
     "kosli attest pullrequest github": {
@@ -474,13 +351,7 @@ _MODIFIERS = {
                     "line": 95,
                 },
             },
-            "event": {
-                "flow": "differ-ci",
-                "backup": {
-                    "trail": "ed88bbeb6e93195d2d8447a69b93431969cc71db",
-                    "attestation_id": "c8f9c24c-b9d5-4659-8cd6-3121ef9a",
-                },
-            },
+            "event": {"flow": "differ-ci"},
         },
     },
     "kosli attest pullrequest gitlab": {
@@ -493,13 +364,7 @@ _MODIFIERS = {
                     "line": 75,
                 },
             },
-            "event": {
-                "flow": "creator-ci",
-                "backup": {
-                    "trail": "a184b5b7d2053ce2b2f7064bf46f0b6f72f9f393",
-                    "attestation_id": "2f796a5f-3c49-496f-be16-6faae913",
-                },
-            },
+            "event": {"flow": "creator-ci"},
         },
     },
     "kosli attest sonar": {
@@ -512,13 +377,7 @@ _MODIFIERS = {
                     "line": 166,
                 },
             },
-            "event": {
-                "flow": "dashboard-ci",
-                "backup": {
-                    "trail": "678e0d67225f16adc9c76596161b673f6eb4ba68",
-                    "attestation_id": "82383544-ed40-496a-a0e1-ed1f5cc8",
-                },
-            },
+            "event": {"flow": "dashboard-ci"},
         },
     },
     "-Dsonar.analysis.kosli_flow": {
@@ -531,13 +390,7 @@ _MODIFIERS = {
                     "line": 292,
                 },
             },
-            "event": {
-                "flow": "differ-ci",
-                "backup": {
-                    "trail": "12fae04cac4bce5bd7a561d86557ed3122dda2d1",
-                    "attestation_id": "a0ef02d8-b373-450a-98a8-e3931b4b",
-                },
-            },
+            "event": {"flow": "differ-ci"},
         },
     },
     "kosli attest generic": {
@@ -550,13 +403,7 @@ _MODIFIERS = {
                     "line": 249,
                 },
             },
-            "event": {
-                "flow": "dashboard-ci",
-                "backup": {
-                    "trail": "44ca5fa2630947cf375fdbda10972a4bedaaaba3",
-                    "attestation_id": "6a99303c-b7b3-4f4a-b576-9cdacc1d",
-                },
-            },
+            "event": {"flow": "dashboard-ci"},
         },
         "gitlab": {
             "yaml": {
@@ -567,13 +414,7 @@ _MODIFIERS = {
                     "line": 131,
                 },
             },
-            "event": {
-                "flow": "creator-ci",
-                "backup": {
-                    "trail": "a184b5b7d2053ce2b2f7064bf46f0b6f72f9f393",
-                    "attestation_id": "7befb7ac-ddcf-4e89-a3d7-558eb0c5",
-                },
-            },
+            "event": {"flow": "creator-ci"},
         },
     }
 }
