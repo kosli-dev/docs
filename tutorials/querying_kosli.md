@@ -1,31 +1,21 @@
 ---
 title: "Querying Kosli"
-description: "This tutorial shows you how to use Kosli's query commands to search for artifacts, inspect their history, and browse runtime environment snapshots."
+description: "An example showing you how to use Kosli's query commands to search for artifacts, inspect their history, and browse runtime environment snapshots."
 ---
 
 `get`, `list`, `log`, and `diff` commands let you query everything Kosli knows about your artifacts and environments directly from your terminal.
-By the end of this tutorial, you will have searched for an artifact by commit SHA, inspected its full history, browsed environment snapshots, and compared two snapshots to see what changed.
+In this tutorial, you will see searching for an artifact by commit SHA, inspecting its full history, browsing environment snapshots, and comparing two snapshots to see what changed.
 
-We will query **cyber-dojo**, an open-source project whose Kosli data is public.
-
-## Prerequisites
-
-* [Install Kosli CLI](/getting_started/install).
-* Optional: a Kosli account. You need one to query your own organization, but not for this tutorial.
+We will query **cyber-dojo**, an open-source project which uses Kosli to demonstrate continuous compliance.
 
 ## Setup
 
-```shell
-export KOSLI_ORG=cyber-dojo
-# cyber-dojo is public, so the token is not checked; the CLI only needs a non-empty value
-export KOSLI_API_TOKEN=ignored
-```
-
-cyber-dojo is a public organization, so you can follow this tutorial before you have an account of your own. When you query your own organization, unset `KOSLI_API_TOKEN` and [log in with `kosli auth login`](/user/cli_login).
+The commands issued below assume the KOSLI_ORG env-var has been set to `cyber-dojo` 
+and the KOSLI_API_TOKEN to an api-token with read-only access.
 
 ## Search by commit SHA
 
-If you have a git commit SHA, `kosli search` will find any artifact built from it:
+If you have a git commit SHA, such as `99d7b74`, `kosli search` will find any artifact built from it:
 
 ```shell
 kosli search 99d7b74
@@ -57,7 +47,7 @@ One commit can produce several artifacts, and `kosli search` prints each one as 
 
 ## List flows and artifacts
 
-The search result tells us this artifact belongs to the `creator-ci` flow. If you don't know which flows exist in your org, you can list them all:
+The search result tells us this artifact belongs to the `creator-ci` flow. We can list all the flows in the `cyber-dojo` org:
 
 ```shell
 kosli list flows
@@ -73,7 +63,6 @@ differ-ci               Diff files from two traffic-lights  private     [ci=gith
 web-ci                  UX for practicing TDD               private     [ci=github], [repo_url=https://github.com/cyber-dojo/web], [kind=build], [env=aws-beta]
 ```
 
-The `VISIBILITY` column is a legacy per-flow field and does not affect who can read a flow. Access is determined by the organization's visibility. cyber-dojo is a public organization, so every flow listed here is readable without a real token.
 
 Once you know the flow name, you can list the artifacts reported to it:
 
@@ -133,7 +122,8 @@ History:
 
 ## Browse environment snapshots
 
-The artifact history shows it was deployed to `aws-beta` and `aws-prod`. To explore those environments, start by listing what Kosli knows about them:
+The artifact history shows it was deployed to `aws-beta` and `aws-prod` (cyber-dojo's staging and prod environments).
+To explore those environments, start by listing what Kosli knows about them:
 
 ```shell
 kosli list environments
@@ -184,7 +174,7 @@ You can also reference snapshots relatively — `aws-beta~1` means one behind th
 
 ## Compare snapshots
 
-Now that you can see individual snapshots, you can also diff two of them to find out exactly what changed between any two points in time. Comparing snapshot `#8339` with the one before it shows the `creator` deployment:
+You can also diff two snapshots to find out exactly what changed between any two points in time. Comparing snapshot `#8339` with the one before it shows the `creator` deployment:
 
 ```shell
 kosli diff snapshots aws-beta#8339 aws-beta#8338
@@ -220,9 +210,9 @@ If you need to act on Kosli data programmatically — for example, to fail a pip
 
 As a rule of thumb: if you're tempted to `grep COMPLIANT` or `grep NON-COMPLIANT` in a script, switch to the exit-code check or JSON field - it will keep working across CLI upgrades.
 
-## What you've accomplished
+## What we've accomplished
 
-You have searched for an artifact by commit SHA, inspected a flow's artifact list, fetched an artifact's full history, browsed environment snapshots, and diffed two snapshots to see exactly what changed.
+We have searched for an artifact by commit SHA, inspected a flow's artifact list, fetched an artifact's full history, browsed environment snapshots, and diffed two snapshots to see exactly what changed.
 
 From here you can:
 * Learn more about [`kosli search`](/client_reference/kosli_search), [`kosli get artifact`](/client_reference/kosli_get_artifact), and [`kosli diff snapshots`](/client_reference/kosli_diff_snapshots) in the CLI reference

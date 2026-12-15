@@ -4,39 +4,29 @@ description: "In this 5 minute tutorial you'll learn how Kosli tracks \"life aft
 ---
 
 We will follow an actual git commit from a CI pipeline all the way into production runtime environments.
-By the end, you will have queried Kosli to see an artifact's history — from creation in CI through running in production to eventual shutdown — without any access to the production environment.
+By the end, we will have queried Kosli to see an artifact's history — from creation in CI through running in production to eventual shutdown — without any access to the production environment.
 
-We will use **cyber-dojo**, an open-source microservice platform whose Kosli data is public.
+We will query **cyber-dojo**, an open-source project which uses Kosli to demonstrate continuous compliance.
 The commit we follow fixed a misconfiguration: `runner` should run with three replicas but was accidentally running with one after a migration from GKE to ECS.
 
 <Info>
-[cyber-dojo](https://cyber-dojo.org) is a web platform where teams practice TDD. It has a dozen microservices, each with its own GitHub Actions CI pipeline producing a Docker image, running in two AWS environments: `aws-beta` and `aws-prod`.
+[cyber-dojo](https://cyber-dojo.org) is a web platform where teams practice TDD. It has about a dozen microservices, each with its own GitHub Actions CI pipeline producing a Docker image, running in two AWS environments: `aws-beta` and `aws-prod`.
 </Info>
-
-## Prerequisites
-
-* [Install Kosli CLI](/getting_started/install).
-* Optional: a Kosli account. You need one to query your own organization, but not for this tutorial.
 
 ## Setup
 
-Set your environment variables to use the public `cyber-dojo` Kosli organization:
-
-```shell
-export KOSLI_ORG=cyber-dojo
-# cyber-dojo is public, so the token is not checked; the CLI only needs a non-empty value
-export KOSLI_API_TOKEN=ignored
-```
+The commands issued below assume the KOSLI_ORG env-var has been set to `cyber-dojo` 
+and the KOSLI_API_TOKEN to an api-token with read-only access.
 
 ## List flows
 
-Find out which `cyber-dojo` repositories have a CI pipeline reporting to Kosli:
+We find out which `cyber-dojo` repositories have a CI pipeline reporting to Kosli:
 
 ```shell
 kosli list flows
 ```
 
-You will see:
+We see:
 
 ```plaintext
 NAME                                         DESCRIPTION                                                VISIBILITY  TAGS
@@ -56,17 +46,15 @@ production-promotion                         Promotes sets of Artifacts from aws
 ...some output elided...
 ```
 
-The `VISIBILITY` column is a legacy per-flow field and does not affect who can read a flow. Access is determined by the organization's visibility. cyber-dojo is a public organization, so every flow listed here is readable without a real token.
-
 ## Follow the artifact
 
-The commit that fixed the replica count was [16d9990](https://github.com/cyber-dojo/runner/commit/16d9990ad23a40eecaf087abac2a58a2d2a4b3f4) in the `runner` repository. Fetch its history from Kosli with `kosli search`, which accepts a git commit (full or short-form) or an artifact fingerprint:
+The commit that fixed the replica count was [16d9990](https://github.com/cyber-dojo/runner/commit/16d9990ad23a40eecaf087abac2a58a2d2a4b3f4) in the `runner` repository. We fetch its history from Kosli with `kosli search`, which accepts a git commit (full or short-form) or an artifact fingerprint:
 
 ```shell
 kosli search 16d9990
 ```
 
-You will see:
+We see:
 
 ```plaintext
 Search result resolved to commit 16d9990ad23a40eecaf087abac2a58a2d2a4b3f4
@@ -95,17 +83,15 @@ When this commit was made, the runner repository reported to a flow simply named
 
 The **History** shows the artifact's lifecycle: created by CI, running in both environments, and eventually replaced by a newer version. `Has provenance: true` means the artifact was reported to Kosli by a CI pipeline, so its build history is known. The compliance state `COMPLIANT` means all required evidence was provided before deployment.
 
-The same information is available in the [Kosli web interface](https://app.kosli.com/cyber-dojo/flows/runner-archived-at-1709658802/artifacts/9af401c4350b21e3f1df17d6ad808da43d9646e75b6da902cc7c492bcfb9c625).
-
 ## Inspect the environment snapshot
 
-The History shows the artifact started running in snapshot `aws-prod#65`. Query that snapshot to see everything running in production at that moment:
+The History shows the artifact started running in snapshot `aws-prod#65`. We query that snapshot to see everything running in production at that moment:
 
 ```shell
 kosli get snapshot aws-prod#65
 ```
 
-The output will be:
+The output we see is:
 
 ```plaintext
 COMMIT   ARTIFACT                                                                              FLOW                                           COMPLIANCE  RUNNING_SINCE  REPLICAS
@@ -124,17 +110,17 @@ COMMIT   ARTIFACT                                                               
          Fingerprint: d8440b94f7f9174c180324ceafd4148360d9d7c916be2b910f132c58b8a943ae
 ```
 
-You can see `runner:16d9990` is running with 3 replicas — the fix worked. You also notice two versions of `runner` running simultaneously: this is a blue-green deployment in progress. `runner:85d83c6` (the old version, 1 replica) will be stopped in the next snapshot.
+We can see `runner:16d9990` is running with 3 replicas — the fix worked. We also notice two versions of `runner` running simultaneously: this is a rolling deployment in progress. `runner:85d83c6` (the old version, 1 replica) will be stopped in the next snapshot.
 
 ## Diff two snapshots
 
-To see exactly what changed between snapshots `aws-prod#64` and `aws-prod#65`:
+We can see exactly what changed between snapshots `aws-prod#64` and `aws-prod#65`:
 
 ```shell
 kosli diff snapshots aws-prod#64 aws-prod#65
 ```
 
-The response will be:
+The response is:
 
 ```plaintext
 Only present in aws-prod#65
@@ -149,11 +135,10 @@ Only present in aws-prod#65
 
 This confirms that `runner:16d9990` is the only new artifact in snapshot 65 — exactly the commit that fixed the replica count.
 
-## What you've accomplished
+## What we've accomplished
 
-You have traced a git commit from its creation in CI through deployment and into production, querying its compliance state, runtime replicas, and the exact moment it appeared in the environment — all without any direct access to `aws-prod`.
+We have traced a git commit from its creation in CI through deployment and into production, querying its compliance state, runtime replicas, and the exact moment it appeared in the environment — all without any direct access to `aws-prod`.
 
 From here you can:
-* Explore more of cyber-dojo's data at [app.kosli.com/cyber-dojo](https://app.kosli.com/cyber-dojo)
 * Learn how to report your own environments with [`kosli snapshot`](/client_reference/kosli_snapshot_k8s)
 * Set up your own flows and trails with the [Getting started guide](/getting_started/flows)
