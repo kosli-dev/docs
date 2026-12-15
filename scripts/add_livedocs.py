@@ -18,7 +18,6 @@ from live_docs_modifiers_data import has_command, cis_for, has_trail_event
 from live_docs_queries_data import has_cli_command, full_command as cli_full_command
 from live_docs_fetch import (
     yaml_url as _resolve_yaml_url,
-    event_url as _resolve_event_url,
     fetch_cli_json,
 )
 
@@ -56,23 +55,13 @@ def yaml_url(command, ci):
     return _resolve_yaml_url(command, ci)
 
 
-def event_url(command, ci):
-    """Return the resolved static URL for a Kosli Event live example."""
-    return _resolve_event_url(command, ci)
-
-
 def generate_modifiers_section(command):
     """Return the full MDX live-docs section string for a modifier command."""
     parts = ["## Live Examples in different CI systems\n\n<Tabs>\n"]
     for ci in (ci for ci in _CI_ORDER if ci in list(cis_for(command))):
         display = _CI_DISPLAY[ci]
         parts.append(f'\t<Tab title="{display}">\n')
-        parts.append(f'\tView an example of the `{command}` command in {display}.\n\n')
-        parts.append(f'\tIn [this YAML file]({yaml_url(command, ci)})')
-        if has_trail_event(command, ci):
-            resolved_event = event_url(command, ci)
-            if resolved_event:
-                parts.append(f', which created [this Kosli Event]({resolved_event}).')
+        parts.append(f'\t[View an example]({yaml_url(command, ci)}) of the `{command}` command in {display}.\n\n')
         parts.append('\n\t</Tab>\n')
     parts.append('</Tabs>\n\n')
     return ''.join(parts)
