@@ -70,17 +70,100 @@ kosli diff snapshots aws-beta aws-prod --output=json
 ```json
 {
   "snappish1": {
-    "snapshot_id": "aws-beta#9081",
-    "artifacts": []
+    "snapshot_id": "aws-beta#9097",
+    "artifacts": [
+      {
+        "fingerprint": "140a466153cd395d5ad63d866bb2e7c96f7adfd7e9e485fdb14f402c54743c26",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/spooler:6a221cf@sha256:140a466153cd395d5ad63d866bb2e7c96f7adfd7e9e485fdb14f402c54743c26",
+        "most_recent_timestamp": 1797335172,
+        "flow": "spooler-ci",
+        "commit_url": "https://github.com/cyber-dojo/spooler/commit/6a221cf1644caf5d7001a66a12a69e8178708ab3",
+        "instance_count": 1
+      },
+      {
+        "fingerprint": "1f023596fd8dc8005c8df00c65c6ba2f057e33d66ab424a5fe24e9fe76c82f8f",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/nginx:33916bf@sha256:1f023596fd8dc8005c8df00c65c6ba2f057e33d66ab424a5fe24e9fe76c82f8f",
+        "most_recent_timestamp": 1797334504,
+        "flow": "nginx-ci",
+        "commit_url": "https://github.com/cyber-dojo/nginx/commit/33916bfb5b6bb467a8097b964b7d138bf2b18475",
+        "instance_count": 1
+      },
+      {
+        "fingerprint": "24276578941244283f42377f160bda02a262a849bbbae597b1e773fcd36ab66a",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:ce0d572@sha256:24276578941244283f42377f160bda02a262a849bbbae597b1e773fcd36ab66a",
+        "most_recent_timestamp": 1797335825,
+        "flow": "dashboard-ci",
+        "commit_url": "https://github.com/cyber-dojo/web/commit/ce0d5720b25879288a011476c271932acc014378",
+        "instance_count": 1
+      },
+      {
+        "fingerprint": "26a875f96f78be08d5d9be7c5e7cd3657cab2aa2eb145aee66be3a6af0670b75",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:ce0d572@sha256:26a875f96f78be08d5d9be7c5e7cd3657cab2aa2eb145aee66be3a6af0670b75",
+        "most_recent_timestamp": 1797335848,
+        "flow": "web-ci",
+        "commit_url": "https://github.com/cyber-dojo/web/commit/ce0d5720b25879288a011476c271932acc014378",
+        "instance_count": 3
+      },
+      {
+        "fingerprint": "368e3e4b5d9285a31005288acf56346c49cc531febfd56d73d533157b784ef26",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/saver:0872ad1@sha256:368e3e4b5d9285a31005288acf56346c49cc531febfd56d73d533157b784ef26",
+        "most_recent_timestamp": 1797335153,
+        "flow": "saver-ci",
+        "commit_url": "https://github.com/cyber-dojo/saver/commit/0872ad1c48858ca001c6e4d1d59de958efbb447b",
+        "instance_count": 1
+      },
+      {
+        "fingerprint": "65073838923a0a880420fb8cf0cd62b1c4f89dac319f5dd5902b5f94d132b58e",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/differ:d8c56cd@sha256:65073838923a0a880420fb8cf0cd62b1c4f89dac319f5dd5902b5f94d132b58e",
+        "most_recent_timestamp": 1797331715,
+        "flow": "differ-ci",
+        "commit_url": "https://github.com/cyber-dojo/differ/commit/d8c56cd0e8d9d45fe4e26ff26daaafe1c12f1082",
+        "instance_count": 1
+      },
+      {
+        "fingerprint": "8331c7917e2b663ae5449214f2ac49c2e42ee5dde6d1c58a91dd0734ecac6a43",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/creator:ce0d572@sha256:8331c7917e2b663ae5449214f2ac49c2e42ee5dde6d1c58a91dd0734ecac6a43",
+        "most_recent_timestamp": 1797335888,
+        "flow": "creator-ci",
+        "commit_url": "https://github.com/cyber-dojo/web/commit/ce0d5720b25879288a011476c271932acc014378",
+        "instance_count": 1
+      },
+      {
+        "fingerprint": "962fc51f328b2087d9cd0a4abef7e46a5b0c2129103752a84985867b7aa08b02",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/runner:bdb823a@sha256:962fc51f328b2087d9cd0a4abef7e46a5b0c2129103752a84985867b7aa08b02",
+        "most_recent_timestamp": 1797336889,
+        "flow": "runner-ci",
+        "commit_url": "https://github.com/cyber-dojo/runner/commit/bdb823a53e7f497e7cc91fa8e200e10881eb5500",
+        "instance_count": 3
+      },
+      {
+        "fingerprint": "c9bc832c56a8da96ac438bf366088adb78dec176b2e3530d7904b0803e5f7847",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/languages-start-points:9245e7f@sha256:c9bc832c56a8da96ac438bf366088adb78dec176b2e3530d7904b0803e5f7847",
+        "most_recent_timestamp": 1797331608,
+        "flow": "languages-start-points-ci",
+        "commit_url": "https://github.com/cyber-dojo/languages-start-points/commit/9245e7f05d8d9dc6134567a45336593d842053c0",
+        "instance_count": 1
+      },
+      {
+        "fingerprint": "def24237c44396fe36df9fdbc3267126dbb28a695a050c4d3f32c2970fec0a85",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/exercises-start-points:6fd7ae5@sha256:def24237c44396fe36df9fdbc3267126dbb28a695a050c4d3f32c2970fec0a85",
+        "most_recent_timestamp": 1797331321,
+        "flow": "exercises-start-points-ci",
+        "commit_url": "https://github.com/cyber-dojo/exercises-start-points/commit/6fd7ae55a2cb9a5f613881cf0b99c06ab04d90f7",
+        "instance_count": 1
+      },
+      {
+        "fingerprint": "fa7b0a9ba3c4bfcf6cfeee4da8e9506125a1b399a56e2ee1c56d5a20a2d1dc2f",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/custom-start-points:546af9b@sha256:fa7b0a9ba3c4bfcf6cfeee4da8e9506125a1b399a56e2ee1c56d5a20a2d1dc2f",
+        "most_recent_timestamp": 1797330765,
+        "flow": "custom-start-points-ci",
+        "commit_url": "https://github.com/cyber-dojo/custom-start-points/commit/546af9b03a537dc3e5929eb92e7e0988445fb5e8",
+        "instance_count": 1
+      }
+    ]
   },
   "snappish2": {
     "snapshot_id": "aws-prod#5712",
-    "artifacts": []
-  },
-  "changed": {
-    "artifacts": []
-  },
-  "not-changed": {
     "artifacts": [
       {
         "fingerprint": "1997382e27d42e9df5281c487d33d4513e368113ae1efac96022a81ec3ec2df1",
@@ -171,6 +254,12 @@ kosli diff snapshots aws-beta aws-prod --output=json
         "instance_count": 1
       }
     ]
+  },
+  "changed": {
+    "artifacts": []
+  },
+  "not-changed": {
+    "artifacts": []
   }
 }
 ```
