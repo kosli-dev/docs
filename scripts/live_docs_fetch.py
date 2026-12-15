@@ -3,6 +3,8 @@
 Results are memoized in-process to avoid redundant HTTP calls within a single run.
 """
 import json
+import os
+import sys
 import requests
 from functools import lru_cache
 from urllib import parse
@@ -11,8 +13,27 @@ import live_docs_modifiers_data
 import live_docs_queries_data
 
 _KOSLI_API_BASE = "https://app.kosli.com/api/v2"
-#The below is an intentionally public example key. 
-_KOSLI_API_TOKEN = "Pj_XT2deaVA6V1qrTlthuaWsmjVt4eaHQwqnwqjRO3A"
+
+
+def _kosli_get(path):
+    """Return the JSON body of a GET of path under the Kosli API.
+
+    cyber-dojo is a private Kosli organization, so every request carries the
+    token from KOSLI_API_TOKEN_CYBER_DOJO, and none is sent without it. A
+    refused request exits with its URL, status and body, so a run can never
+    publish pages built from data it failed to read.
+    """
+    token = os.environ.get("KOSLI_API_TOKEN_CYBER_DOJO")
+    if not token:
+        sys.exit(
+            "KOSLI_API_TOKEN_CYBER_DOJO is not set: it is needed to read"
+            " the private cyber-dojo Kosli organization."
+        )
+    url = f"{_KOSLI_API_BASE}/{path}"
+    response = requests.get(url, headers={"Authorization": f"Bearer {token}"})
+    if response.status_code != 200:
+        sys.exit(f"Kosli API request failed: GET {url} -> HTTP {response.status_code}\n{response.text}")
+    return response.json()
 
 
 @lru_cache(maxsize=None)
@@ -46,31 +67,15 @@ def resolve_head_sha(command, ci):
     return None
 
 
-@lru_cache(maxsize=None)
-def fetch_trail(flow_name, trail_name):
-    """Fetch trail JSON from app.kosli.com; return None if the request fails."""
-    url = f"https://app.kosli.com/api/v2/trails/cyber-dojo/{flow_name}/{trail_name}"
-    response = requests.get(url)
-    if response.status_code != 200:
-        return None
-    return response.json()
-
-
 @lru_cache(maxsize=1)
-def _fetch_latest_snapshot():
-    """Fetch and return the latest aws-prod snapshot JSON, or None on failure."""
-    url = "https://app.kosli.com/api/v2/snapshots/cyber-dojo/aws-prod/@{now}"
-    response = requests.get(url)
-    if response.status_code != 200:
-        return None
-    return response.json()
+def fetch_latest_snapshot():
+    """Return the latest aws-prod snapshot JSON."""
+    return _kosli_get("snapshots/cyber-dojo/aws-prod/@{now}")
 
 
 def flow_in_latest_snapshot(flow_name):
-    """Return the flow entry for flow_name from the latest aws-prod snapshot, or None."""
-    snapshot = _fetch_latest_snapshot()
-    if snapshot is None:
-        return None
+    """Return the flow entry for flow_name from the latest aws-prod snapshot, or None if it is not running there."""
+    snapshot = fetch_latest_snapshot()
     for artifact in snapshot["artifacts"]:
         for flow in artifact["flows"]:
             if flow["flow_name"] == flow_name:
@@ -104,91 +109,9 @@ def yaml_url(command, ci):
     return backup
 
 
-def event_url(command, ci):
-    """Return a URL to the matching event in app.kosli.com for command and ci.
-
-    Falls back to backup_event_url when live data cannot be resolved.
-    """
-    backup = live_docs_modifiers_data.backup_event_url(command, ci)
-
-    if not live_docs_modifiers_data.has_trail_event(command, ci):
-        return backup
-
-    flow_name = live_docs_modifiers_data.flow_name(command, ci)
-    flow = flow_in_latest_snapshot(flow_name)
-    if not flow:
-        return backup
-
-    trail_name = flow["trail_name"]
-    trail_json = fetch_trail(flow_name, trail_name)
-    if trail_json is None:
-        return backup
-
-    query_string = _find_event_query_string(trail_json["events"], command)
-    if query_string:
-        return f"https://app.kosli.com/cyber-dojo/flows/{flow_name}/trails/{trail_name}?{query_string}"
-    return backup
-
-
-def _find_event_query_string(events, command):
-    """Return a query string identifying the event for command in events, or False if not found."""
-    if command == "kosli begin trail":
-        return "attestation_id=1"
-    for event in reversed(events):
-        query_string = _matching_event_query_string(event, command)
-        if query_string:
-            return query_string
-    return False
-
-
-def _matching_event_query_string(event, command):
-    """Return the query string that identifies event as matching command, or False."""
-    if command == "kosli attest snyk":
-        if _is_attestation_type(event, "snyk"):
-            return f"attestation_id={event['attestation_id']}"
-    elif command == "kosli attest sonar":
-        if _is_attestation_type(event, "sonar"):
-            return f"attestation_id={event['attestation_id']}"
-    elif command == "-Dsonar.analysis.kosli_flow":
-        if _is_attestation_type(event, "sonar"):
-            return f"attestation_id={event['attestation_id']}"
-    elif command == "kosli attest junit":
-        if _is_attestation_type(event, "junit"):
-            return f"attestation_id={event['attestation_id']}"
-    elif command == "kosli attest generic":
-        if _is_attestation_type(event, "generic"):
-            return f"attestation_id={event['attestation_id']}"
-    elif command in ("kosli attest pullrequest github", "kosli attest pullrequest gitlab"):
-        if _is_attestation_type(event, "pull_request"):
-            return f"attestation_id={event['attestation_id']}"
-    elif command == "kosli attest artifact":
-        if _is_attestation_type(event, "artifact_creation_reported"):
-            return f"attestation_id={event['artifact_id']}"
-    elif command == "kosli attest custom":
-        if _is_attestation_type(event, "custom"):
-            return f"attestation_id={event['attestation_id']}"
-    else:
-        return False
-
-
-def _is_attestation_type(event, wanted_type):
-    """Return True if event matches the wanted attestation type."""
-    actual_type = event.get("type", None)
-    if wanted_type == "artifact_creation_reported":
-        return actual_type == wanted_type
-    if wanted_type == "custom" and actual_type == "artifact_attestation_reported":
-        attestation_type = event.get("attestation_type", None)
-        return isinstance(attestation_type, str) and attestation_type.startswith("custom:")
-    return event.get("attestation_type", None) == wanted_type
-
-
 @lru_cache(maxsize=None)
 def fetch_cli_json(command):
-    """Fetch the Kosli API response for command and return pretty-printed JSON, or None on failure."""
+    """Return the Kosli API response for command as pretty-printed JSON."""
     full_cmd = live_docs_queries_data.full_command(command)
     path = live_docs_queries_data.api_path(full_cmd)
-    url = f"{_KOSLI_API_BASE}/{path}"
-    response = requests.get(url, headers={"Authorization": f"Bearer {_KOSLI_API_TOKEN}"})
-    if response.status_code != 200:
-        return None
-    return json.dumps(response.json(), indent=2)
+    return json.dumps(_kosli_get(path), indent=2)

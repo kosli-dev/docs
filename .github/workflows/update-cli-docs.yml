@@ -63,6 +63,8 @@ jobs:
         run: python scripts/update-cli-nav.py --docs-dir client_reference/ --nav-file config/navigation.json
 
       - name: Add live-docs sections
+        env:
+          KOSLI_API_TOKEN_CYBER_DOJO: ${{ secrets.KOSLI_API_TOKEN_CYBER_DOJO }}
         run: python scripts/add_livedocs.py
 
       - name: Install helm-docs
