@@ -14,14 +14,12 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from live_docs_modifiers_data import has_command, cis_for, has_trail_event
+from live_docs_modifiers_data import has_command, cis_for
 from live_docs_queries_data import has_cli_command, full_command as cli_full_command
 from live_docs_fetch import (
     yaml_url as _resolve_yaml_url,
     fetch_cli_json,
 )
-
-_KOSLI_API_TOKEN = "Pj_XT2deaVA6V1qrTlthuaWsmjVt4eaHQwqnwqjRO3A"
 
 _CI_ORDER = ["github", "gitlab"]
 _CI_DISPLAY = {"github": "GitHub", "gitlab": "GitLab"}
@@ -69,32 +67,20 @@ def generate_modifiers_section(command):
 
 def generate_cli_section(command):
     """Return the full MDX live-docs section string for a CLI query command."""
-    full_cmd = cli_full_command(command)
-    cli_json = fetch_cli_json(command)
-
     parts = [
         "## Live Example\n\n",
-        f"To view a live example of '{command}' you can run the command below ",
-        "(for the [cyber-dojo](https://app.kosli.com/cyber-dojo) demo organization).\n\n",
+        f"Here is `{command}` run against the cyber-dojo Kosli organization:\n\n",
         "```shell\n",
-        "export KOSLI_ORG=cyber-dojo\n",
-        "# The API token below is read-only\n",
-        f"export KOSLI_API_TOKEN={_KOSLI_API_TOKEN}\n",
-        f"{full_cmd}\n",
+        f"{cli_full_command(command)}\n",
         "```\n\n",
+        '<Accordion title="View example output">\n',
+        '<div style={{maxHeight: "50vh", overflowY: "auto"}}>\n\n',
+        "```json\n",
+        fetch_cli_json(command),
+        "\n```\n\n",
+        "</div>\n",
+        "</Accordion>\n\n",
     ]
-
-    if cli_json:
-        parts += [
-            '<Accordion title="View example output">\n',
-            '<div style={{maxHeight: "50vh", overflowY: "auto"}}>\n\n',
-            "```json\n",
-            cli_json,
-            "\n```\n\n",
-            "</div>\n",
-            "</Accordion>\n\n",
-        ]
-
     return ''.join(parts)
 
 
