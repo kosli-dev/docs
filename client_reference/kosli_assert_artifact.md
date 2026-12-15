@@ -78,14 +78,14 @@ With `--output json`, this command prints the response of the [Assert artifact](
 
 <Tabs>
 	<Tab title="GitHub">
-	View an example of the `kosli assert artifact` command in GitHub.
+	[View an example](https://github.com/cyber-dojo/differ/blob/d8c56cd0e8d9d45fe4e26ff26daaafe1c12f1082/.github/workflows/main.yml#L377) of the `kosli assert artifact` command in GitHub.
 
-	In [this YAML file](https://github.com/cyber-dojo/differ/blob/cd348305ef018f74c515bb3e96e5249ba7f446e2/.github/workflows/main.yml#L377)
+
 	</Tab>
 	<Tab title="GitLab">
-	View an example of the `kosli assert artifact` command in GitLab.
+	[View an example](https://gitlab.com/cyber-dojo/creator/-/blob/65fd2bfa2478534ea4bc5ccf30f6bfc6aab7550c/.gitlab/workflows/main.yml#L153) of the `kosli assert artifact` command in GitLab.
 
-	In [this YAML file](https://gitlab.com/cyber-dojo/creator/-/blob/65fd2bfa2478534ea4bc5ccf30f6bfc6aab7550c/.gitlab/workflows/main.yml#L153)
+
 	</Tab>
 </Tabs>
 

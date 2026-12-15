@@ -85,14 +85,14 @@ In other CI systems, set them explicitly to capture repository metadata.
 
 <Tabs>
 	<Tab title="GitHub">
-	View an example of the `kosli attest generic` command in GitHub.
+	[View an example](https://github.com/cyber-dojo/dashboard/blob/a6ece2b597888f7ab149759daadda08e3afab0c1/.github/workflows/main.yml#L249) of the `kosli attest generic` command in GitHub.
 
-	In [this YAML file](https://github.com/cyber-dojo/dashboard/blob/a6ece2b597888f7ab149759daadda08e3afab0c1/.github/workflows/main.yml#L249), which created [this Kosli Event](https://app.kosli.com/cyber-dojo/flows/dashboard-ci/trails/b7df57ea619a7f69cbea5e8c8344bf4d3809af38?attestation_id=a68e4854-1fda-4355-8d11-dc503a99).
+
 	</Tab>
 	<Tab title="GitLab">
-	View an example of the `kosli attest generic` command in GitLab.
+	[View an example](https://gitlab.com/cyber-dojo/creator/-/blob/65fd2bfa2478534ea4bc5ccf30f6bfc6aab7550c/.gitlab/workflows/main.yml#L131) of the `kosli attest generic` command in GitLab.
 
-	In [this YAML file](https://gitlab.com/cyber-dojo/creator/-/blob/65fd2bfa2478534ea4bc5ccf30f6bfc6aab7550c/.gitlab/workflows/main.yml#L131), which created [this Kosli Event](https://app.kosli.com/cyber-dojo/flows/creator-ci/trails/b7df57ea619a7f69cbea5e8c8344bf4d3809af38?attestation_id=e548ce8c-13f8-4812-af36-3ea827df).
+
 	</Tab>
 </Tabs>
 

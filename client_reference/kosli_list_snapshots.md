@@ -72,7 +72,7 @@ kosli list snapshots aws-prod --output=json
     "from": 1797265320.2122965,
     "to": 0.0,
     "compliant": true,
-    "duration": 10851.504929065704
+    "duration": 72565.87274217606
   },
   {
     "index": 5711,
