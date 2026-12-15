@@ -80,7 +80,7 @@ For basic auth and full examples, see [API authentication methods](/administrati
 
 ## See also
 
-- [Log in from the command line](/user/cli_login): `kosli auth login`, `kosli auth whoami`, and `kosli auth logout`.
+- [Log in from the command line](/user/cli_login): [`kosli auth login`](/client_reference/kosli_auth_login), [`kosli auth whoami`](/client_reference/kosli_auth_whoami), and [`kosli auth logout`](/client_reference/kosli_auth_logout).
 - [Single sign-on](/administration/authentication/single_sign_on): configure sign-in through your identity provider.
 - [Magic Link](/administration/authentication/magic_link): sign in with an emailed link, without an identity provider.
 - [GitHub sign-in](/administration/authentication/github_login): sign in with a GitHub account, including GitHub IP allow lists.

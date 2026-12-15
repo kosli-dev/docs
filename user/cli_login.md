@@ -27,7 +27,7 @@ Use it whenever you run the CLI yourself. It is the recommended way to authentic
     kosli auth login --host https://app.us.kosli.com
     ```
 
-    If the CLI does not know the `auth` command, [upgrade it](/getting_started/install).
+    `kosli auth` needs Kosli CLI v2.65.0 or later. If the CLI does not know the `auth` command, [upgrade it](/getting_started/install).
   </Step>
   <Step title="Approve the login in your browser">
     The CLI opens a page on Kosli in your browser. Sign in to Kosli if you are not signed in already, then approve the login. Your browser is sent back to the CLI, so there is nothing to copy or type.
@@ -157,3 +157,9 @@ A login acts as you, with your role in each organization you belong to. Two thin
 - **A login is bounded.** It lasts 12 hours at most, however often it is renewed, and the person can end it at any time from the CLI or the app.
 - **A token can't be turned into a lasting credential.** A token from `kosli auth login` can't create an API key.
 - **The standard flows are used.** Logging in through the browser is the OAuth authorization code flow with PKCE, redirecting to `127.0.0.1`. Logging in with a one-time code is the OAuth device authorization flow ([RFC 8628](https://www.rfc-editor.org/rfc/rfc8628)).
+
+## See also
+
+- [`kosli auth login`](/client_reference/kosli_auth_login): every flag, including `--device-code`, `--no-browser`, and `--duration`.
+- [`kosli auth whoami`](/client_reference/kosli_auth_whoami)
+- [`kosli auth logout`](/client_reference/kosli_auth_logout)
