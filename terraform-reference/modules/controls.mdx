@@ -176,7 +176,7 @@ All inputs are optional.
 
 | Name | Description |
 | --- | --- |
-| `versions` | Control version in Kosli, keyed by identifier. Kosli increments it on every update. |
+| `versions` | Control version in Kosli, keyed by identifier. Kosli increments it when a name, description or link changes, not when only tags change. |
 | `identifiers` | Identifiers of every control the module manages, sorted. |
 | `controls` | Every control the module manages, from files and from the inline map, keyed by identifier. Each has `name`, `description`, `links` and `tags` as written, before `common_tags` are merged in. |
 | `files` | File name of each control loaded from `controls_dir`, keyed by identifier. Inline controls are not listed. |
