@@ -114,6 +114,10 @@ The other `assert` commands are narrower checks: `kosli assert pullrequest <prov
 To learn more, see [Enforce policies](/getting_started/enforce_policies) for `assert`, and [Evaluate trails with OPA policies](/tutorials/evaluate_trails_with_opa) and the [Rego policy reference](/policy-reference/rego_policy) for `evaluate`.
 </Accordion>
 
+<Accordion title="I moved my repo to a new VCS host and now see two repos in Kosli. How do I merge them?">
+Kosli finds a repo by the ID its VCS host gives it, and the new host gives the repo a new ID. An org admin can record the move on the old repo's **Settings** tab, so the new repo shows the whole history. See [Moving a repository to a new VCS host](/tutorials/repositories#moving-a-repository-to-a-new-vcs-host).
+</Accordion>
+
 <Accordion title="Why can't I delete or archive an environment policy?">
 It's not possible to delete an environment policy in Kosli. This is by design, because there can be snapshots that were previously evaluated using the policy. Deleting it would compromise the integrity of those historical evaluations.
 
