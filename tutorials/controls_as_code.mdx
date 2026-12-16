@@ -1,0 +1,231 @@
+---
+title: "Manage controls as code with Terraform"
+sidebarTitle: "Controls as code"
+description: "Learn how to keep your Kosli control catalog in Git as one YAML file per control, and apply changes to it with Terraform."
+---
+
+In this tutorial you keep a control catalog in a Git repository, one YAML file per control, and apply it to Kosli with Terraform. A change to a control becomes a pull request that a reviewer can read, and Kosli records each change as a new version of the control.
+
+You use the [controls module](/terraform-reference/modules/controls), which loads the files, checks them when you plan, and creates one control per file.
+
+By the end you have:
+
+- A repository with a Terraform configuration and two control files
+- Both controls created in Kosli
+- A change to one control, reviewed in a pull request and recorded in Kosli as version 2
+
+If you have not used controls before, read [Controls](/understand_kosli/controls) first. To create controls by hand, and to record decisions against them, see [Working with controls](/tutorials/working_with_controls).
+
+## Prerequisites
+
+- [Terraform](https://developer.hashicorp.com/terraform/install) 1.10 or later.
+- A Kosli API key for a [service account](/administration/authentication/service_accounts) with the **Admin** role. Only org admins can create or edit controls.
+- A Git repository to hold the catalog. An empty one is fine.
+
+<Warning>
+Removing a control with Terraform archives it in Kosli, and an archived identifier stays taken. Follow this tutorial in an organization where `CTRL-001` and `CTRL-002` are free to use, or replace them with identifiers of your own.
+</Warning>
+
+## Set up
+
+Set the credentials the Kosli provider reads:
+
+```bash
+export KOSLI_ORG=<your-org>
+export KOSLI_API_TOKEN=<your-api-token>
+```
+
+## Build the catalog
+
+<Steps>
+  <Step title="Create the configuration">
+    In the root of the repository, create `versions.tf`:
+
+    ```terraform versions.tf
+    terraform {
+      required_version = ">= 1.10"
+
+      required_providers {
+        kosli = {
+          source  = "kosli-dev/kosli"
+          version = ">= 0.15"
+        }
+      }
+    }
+    ```
+
+    Then create `main.tf`, with the provider and one call to the module:
+
+    ```terraform main.tf
+    # The provider reads KOSLI_API_TOKEN and KOSLI_ORG from the environment.
+    provider "kosli" {}
+
+    module "controls" {
+      source  = "kosli-dev/controls/kosli"
+      version = "0.1.0"
+
+      controls_dir = "${path.module}/controls"
+
+      common_tags       = { managed-by = "terraform" }
+      required_tag_keys = ["lifecycle"]
+      allowed_tag_values = {
+        lifecycle = ["build", "run"]
+      }
+
+      require_filename_prefix = true
+    }
+
+    output "versions" {
+      description = "Control version in Kosli, keyed by identifier."
+      value       = module.controls.versions
+    }
+    ```
+
+    The tag settings are rules for your own catalog. Here every control gets the tag `managed-by`, every control must carry a `lifecycle` tag, and that tag must be `build` or `run`. `require_filename_prefix` makes each file name start with its control's identifier.
+  </Step>
+
+  <Step title="Add two control files">
+    Create a `controls` directory with one file per control.
+
+    ```yaml controls/CTRL-001-code-review.yaml
+    identifier: CTRL-001
+    name: Code review
+    description: |-
+      Every change to the main branch is reviewed by a second person before it is merged.
+
+      The reviewer is not the author.
+    links:
+      policy: https://example.com/policies/code-review
+    tags:
+      lifecycle: build
+    ```
+
+    ```yaml controls/CTRL-002-vulnerability-scan.yaml
+    identifier: CTRL-002
+    name: Vulnerability scan
+    description: Every artifact is scanned for known vulnerabilities before it is deployed.
+    tags:
+      lifecycle: run
+    ```
+
+    `identifier` and `name` are required. `description`, `links` and `tags` are optional. The `|-` in the first file keeps the two paragraphs of the description.
+  </Step>
+
+  <Step title="Plan and apply">
+    Download the provider and the module, then plan:
+
+    ```bash
+    terraform init
+    terraform plan
+    ```
+
+    The plan lists two controls to create and ends with:
+
+    ```text
+    Plan: 2 to add, 0 to change, 0 to destroy.
+    ```
+
+    Apply it:
+
+    ```bash
+    terraform apply
+    ```
+
+    Both controls now exist in Kosli at version 1. In the [Kosli app](https://app.kosli.com), open **Controls** to see them, each with its tags and the `managed-by` tag the module added.
+  </Step>
+
+  <Step title="Commit the catalog">
+    Commit `versions.tf`, `main.tf`, `.terraform.lock.hcl` and the `controls` directory, and push them to your main branch. Do not commit the `.terraform` directory or the state file `terraform.tfstate`.
+
+    <Note>
+    This tutorial keeps the Terraform state in a local file. Before more than one person applies the catalog, move the state to a [remote backend](https://developer.hashicorp.com/terraform/language/backend) so that everyone plans against the same state.
+    </Note>
+  </Step>
+</Steps>
+
+## See a check reject a mistake
+
+The module checks every file when you plan, before anything reaches Kosli. To see a check fail, change the `lifecycle` tag in `controls/CTRL-002-vulnerability-scan.yaml` to a value the configuration does not allow:
+
+```yaml
+tags:
+  lifecycle: runtime
+```
+
+Run `terraform plan`. It fails and names the control, the file and the allowed values:
+
+```text
+Error: Module output value precondition failed
+...
+Tag values not allowed: CTRL-002 (CTRL-002-vulnerability-scan.yaml) has
+lifecycle = 'runtime', allowed: build, run.
+```
+
+Change the value back to `run`. The [module reference](/terraform-reference/modules/controls#checks-at-plan-time) lists every check.
+
+## Change a control through a pull request
+
+<Steps>
+  <Step title="Edit the control on a branch">
+    Create a branch, and extend the description in `controls/CTRL-001-code-review.yaml`:
+
+    ```yaml controls/CTRL-001-code-review.yaml
+    description: |-
+      Every change to the main branch is reviewed by a second person before it is merged.
+
+      The reviewer is not the author. A change made in an emergency is reviewed within one working day.
+    ```
+  </Step>
+
+  <Step title="Plan and open the pull request">
+    Run `terraform plan`. It shows one control updated in place, with the old and the new description:
+
+    ```text
+    Plan: 0 to add, 1 to change, 0 to destroy.
+    ```
+
+    Commit the change and open a pull request. The diff of the YAML file is what the reviewer reads, and the plan shows what Terraform will do with it.
+  </Step>
+
+  <Step title="Merge and apply">
+    After the pull request is merged, apply from the main branch:
+
+    ```bash
+    git switch main && git pull
+    terraform apply
+    ```
+  </Step>
+</Steps>
+
+## Read the new version in Kosli
+
+Editing a name, a description or a link creates a new version of the control. The `versions` output shows it:
+
+```bash
+terraform output versions
+```
+
+```text
+{
+  "CTRL-001" = 2
+  "CTRL-002" = 1
+}
+```
+
+In the [Kosli app](https://app.kosli.com), open **Controls** and select `CTRL-001`. The header shows version 2 and the new description. With the [Kosli CLI](/getting_started/install), `kosli get control CTRL-001` prints the same control.
+
+Decisions recorded against `CTRL-001` before the change still reference version 1, so the audit trail shows which wording of the control each decision was made under.
+
+<Tip>
+A change to tags alone updates the control without creating a new version.
+</Tip>
+
+## What you've accomplished
+
+You have a control catalog in Git, applied to Kosli with Terraform. Each control is one reviewed file, the module rejects a malformed file before it reaches Kosli, and Kosli keeps a version for every change to a control's name, description or links.
+
+From here you can:
+
+- Read the [controls module reference](/terraform-reference/modules/controls) for the file format, every check, and what happens when you rename or remove a control.
+- Test the catalog in CI without a Kosli token, as described under [Testing your own catalog](/terraform-reference/modules/controls#testing-your-own-catalog).
+- Record decisions against the controls and require them in environment policies, as described in [Working with controls](/tutorials/working_with_controls).
