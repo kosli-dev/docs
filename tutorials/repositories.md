@@ -258,7 +258,7 @@ You can also record and undo a move with the API: `PUT` or `DELETE` on `/api/v2/
 
 Archive a repo you no longer need to take it out of the repo list. An org admin opens the repo's **Settings** tab and selects **Archive this repo**.
 
-An archived repo is listed on the **Archived** tab of the repo list. Its evidence is not changed, and Kosli still accepts new reports for it without unarchiving it. To return it to the repo list, select **Unarchive this repo** on the same tab.
+An archived repo is listed on the **Archived** tab of the repo list. Its evidence is not changed, and Kosli still accepts new reports for it without unarchiving it. To return it to the repo list, open the repo's **Settings** tab and select **Unarchive this repo**.
 
 With the API, archive and unarchive a repo with `POST` on `/api/v2/repos/{org}/{repo}/archive` and `/api/v2/repos/{org}/{repo}/unarchive`.
 
