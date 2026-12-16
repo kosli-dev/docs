@@ -64,8 +64,8 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: drift-detection\n      type: decision\n",
     "repo_url": "",
     "tags": {},
-    "latest_activity_at": 1797300425.6383884,
-    "latest_state": "INCOMPLETE"
+    "latest_activity_at": 1797388058.3193316,
+    "latest_state": "COMPLIANT"
   },
   {
     "id": "382e04fe-38d6-4926-a495-a2c18307",
@@ -76,7 +76,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: drift-detection\n      type: decision\n",
     "repo_url": "",
     "tags": {},
-    "latest_activity_at": 1797300104.1085408,
+    "latest_activity_at": 1797388052.1474617,
     "latest_state": "COMPLIANT"
   },
   {
@@ -292,7 +292,7 @@ kosli list flows --output=json
       "kind": "run",
       "repo_url": "https://github.com/cyber-dojo/secrets"
     },
-    "latest_activity_at": 1797270139.4625204,
+    "latest_activity_at": 1797371529.664592,
     "latest_state": "COMPLIANT"
   },
   {
@@ -309,7 +309,7 @@ kosli list flows --output=json
       "workflow_url": "https://github.com/cyber-dojo/snyk-scanning/blob/main/.github/workflows/aws-beta.yml",
       "env": "aws-beta"
     },
-    "latest_activity_at": 1797265265.374047,
+    "latest_activity_at": 1797368072.1540008,
     "latest_state": "COMPLIANT"
   },
   {
@@ -343,7 +343,7 @@ kosli list flows --output=json
       "workflow_url": "https://github.com/cyber-dojo/snyk-scanning/blob/main/.github/workflows/aws-prod.yml",
       "env": "aws-prod"
     },
-    "latest_activity_at": 1797265237.7830586,
+    "latest_activity_at": 1797368032.4722736,
     "latest_state": "COMPLIANT"
   },
   {

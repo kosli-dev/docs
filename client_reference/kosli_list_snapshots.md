@@ -65,11 +65,18 @@ kosli list snapshots aws-prod --output=json
 ```json
 [
   {
-    "index": 5712,
-    "from": 1797265320.2122965,
+    "index": 5713,
+    "from": 1797368040.1471498,
     "to": 0.0,
     "compliant": true,
-    "duration": 91582.38104820251
+    "duration": 55734.64035797119
+  },
+  {
+    "index": 5712,
+    "from": 1797265320.2122965,
+    "to": 1797368040.1471498,
+    "compliant": true,
+    "duration": 102719.93485331535
   },
   {
     "index": 5711,
@@ -161,13 +168,6 @@ kosli list snapshots aws-prod --output=json
     "to": 1797259680.167912,
     "compliant": true,
     "duration": 85380.0533490181
-  },
-  {
-    "index": 5698,
-    "from": 1797174180.2779217,
-    "to": 1797174300.114563,
-    "compliant": true,
-    "duration": 119.83664131164551
   }
 ]
 ```
