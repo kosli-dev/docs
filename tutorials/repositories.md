@@ -55,6 +55,8 @@ Use the plain web URL without `.git` (e.g. `https://bitbucket.org/my-workspace/m
 
 The `--repo-id` should be a **stable, unique identifier** for the repository in your VCS provider. Avoid using the repository name, as it can change if the repo is renamed or moved to another provider.
 
+Kosli finds a repo by its provider and this ID, so a repo that moves to a new VCS host gets a new ID and appears in Kosli as a second repo. Keep reporting the ID the new host gives it, and [record the move](#moving-a-repository-to-a-new-vcs-host) so the history stays together.
+
 Good choices for `--repo-id`:
 - **GitHub**: The numeric repository ID (available via the GitHub API).
 - **GitLab**: The `CI_PROJECT_ID` environment variable.
@@ -222,9 +224,47 @@ Use the environment filter to narrow the view to specific environments.
 
 <Frame><img src="/images/repos-run-tab.png" alt="Kosli app showing the Run tab with live artifacts, their commits, environments, and compliance status" /></Frame>
 
+## Moving a repository to a new VCS host
+
+When you move a repo to a new VCS host, for example from Bitbucket Data Center to GitHub, the new host gives it a new ID. The first report from the new host creates a second repo in Kosli, and builds, deployments and DORA metrics split between the two.
+
+Kosli can't tell a moved repo from a fork, because both share the same commits. So an org admin records the move:
+
+<Steps>
+<Step title="Open the old repo's settings">
+In the [Kosli app](https://app.kosli.com), open the repo on the old host and select the **Settings** tab. Only org admins see this tab.
+</Step>
+<Step title="Record the move">
+In the **Repo moves** panel, select **Record a move…**, search for the repo on the new host, and select **Record move**.
+</Step>
+</Steps>
+
+After the move is recorded:
+
+- The new repo's **Build**, **Release** and **Run** tabs include the old repo's builds, deployments and live artifacts, so its DORA metrics cover the repo's whole history.
+- The new repo's page shows **Moved from** with the old repo's name and provider.
+- The old repo leaves the repo list, and links to its page open the new repo instead.
+- Evidence already reported is not changed. Old builds keep the commit URLs from the old host.
+
+Both hosts can keep reporting while you migrate. Reports that still arrive from the old host are recorded against the old repo and show with the new one.
+
+If you move a repo again, record the latest move on the repo it last moved to. Repos that had moved to it move to the new one too, so the history stays together. You can't move a repo to a repo that has itself moved.
+
+To undo a move, open the new repo's **Settings** tab and select **Revert move…** next to the old repo. The old repo returns to the repo list with its own history.
+
+You can also record and undo a move with the API: `PUT` or `DELETE` on `/api/v2/repos/{org}/{repo}/moved-to`, where `{repo}` is the old repo's internal ID. See the [API reference](/api-reference/overview).
+
+## Archiving a repository
+
+Archive a repo you no longer need to take it out of the repo list. An org admin opens the repo's **Settings** tab and selects **Archive this repo**.
+
+An archived repo is listed on the **Archived** tab of the repo list. Its evidence is not changed, and Kosli still accepts new reports for it without unarchiving it. To return it to the repo list, select **Unarchive this repo** on the same tab.
+
+With the API, archive and unarchive a repo with `POST` on `/api/v2/repos/{org}/{repo}/archive` and `/api/v2/repos/{org}/{repo}/unarchive`.
+
 ## What you've accomplished
 
-You have learned how Kosli automatically captures repositories from attestations and how to use the Kosli app to monitor builds, deployments, and live artifacts for a repository.
+You have learned how Kosli automatically captures repositories from attestations, how to use the Kosli app to monitor builds, deployments, and live artifacts for a repository, and how to keep a repo's history together when it moves to a new VCS host.
 
 From here you can:
 
