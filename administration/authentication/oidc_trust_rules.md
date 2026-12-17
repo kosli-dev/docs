@@ -108,10 +108,15 @@ You need to be an admin of the Kosli organization.
     Naming any permission turns the unnamed ones off, so keep the ones the job already uses, such
     as `contents: read` for a checkout. The Kosli CLI needs no change: it reads `KOSLI_API_TOKEN`
     as it does an API key.
+
+    If the workflow already maps a stored key, with
+    `KOSLI_API_TOKEN: ${{ secrets.KOSLI_API_TOKEN }}` in an `env:` block, remove that mapping. A
+    value set there can hide the one the action exports, and the job would go on using the API
+    key. The same goes for `KOSLI_HOST` and `KOSLI_ORG`.
   </Step>
   <Step title="Remove the stored API key">
-    Once the job passes, delete the `KOSLI_API_TOKEN` secret from the repository or the GitHub
-    organization, and revoke the API key with
+    Once the job passes without the mapping, delete the `KOSLI_API_TOKEN` secret from the
+    repository or the GitHub organization, and revoke the API key with
     [`kosli delete api-key`](/client_reference/kosli_delete_api-key) when nothing else uses it.
   </Step>
 </Steps>
@@ -279,6 +284,7 @@ it act as the service account, with the service account's
 An access token cannot create, rotate, or revoke API keys, and cannot create or delete trust
 rules, whatever the service account's role. Kosli answers those requests with HTTP `403`. A
 credential that lasts minutes is safe to lose only while it cannot be turned into one that lasts.
+The same holds for the access tokens of a [`kosli auth login`](/user/cli_login).
 
 A service account's access token is not a personal credential, so an organization that
 [refuses personal API keys](/administration/authentication/service_accounts#refuse-personal-api-keys)
@@ -310,7 +316,8 @@ those rules, and they cannot be duplicated or deleted.
 ### With the API
 
 The API suits rules that are kept in code. Create and delete requests need an API key that has
-the Admin role: an access token is refused.
+the Admin role. Kosli refuses them when they are made with an access token, whether it came from
+a trust rule or from `kosli auth login`.
 
 ```shell
 curl -X POST \

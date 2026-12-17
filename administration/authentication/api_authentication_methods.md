@@ -26,7 +26,7 @@ Kosli accepts these bearer tokens:
 | [Service account](/administration/authentication/service_accounts) API key | Long-lived | Runtime reporters, other automation, and CI systems that issue no OIDC token |
 | [Personal](/user/personal_api_keys) API key | Long-lived | Not recommended. Prefer one of the three above. |
 
-An organization admin can [refuse personal API keys](/administration/authentication/service_accounts#refuse-personal-api-keys). That organization then answers a personal API key, and an access token from `kosli auth login`, with HTTP `403`, so use a service account API key there.
+An organization admin can [refuse personal API keys](/administration/authentication/service_accounts#refuse-personal-api-keys). That organization then answers a personal API key, and an access token from `kosli auth login`, with HTTP `403`, so use a service account there, with a trust rule or an API key.
 
 ### In the CLI
 

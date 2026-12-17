@@ -37,6 +37,10 @@ description: Use Kosli in CI Systems like GitHub Actions, GitLab CI, and more.
   To use Kosli in [Github Actions](https://docs.github.com/en/actions) workflows, you can use the [`setup-kosli-cli` GitHub Action](/github-action-reference/setup_cli_action) to install the CLI on your Github Actions Runner.
   Then, you can use all the [CLI commands](/client_reference) in your workflows. See the GitHub Action reference for its inputs, outputs, and version-pinning options.
 
+  <Tip>
+  A GitHub Actions job can authenticate to Kosli without a stored secret, by exchanging its OIDC identity token for a short-lived access token. See [OIDC trust rules](/administration/authentication/oidc_trust_rules#set-up-github-actions). The secret mapping below is for jobs that use an API key.
+  </Tip>
+
   ### GitHub Secrets
 
   Keep in mind that secrets in Github actions are not automatically exported as environment variables. You need to add required secrets to your GITHUB environment explicitly. E.g. to make kosli_api_token secret available for all cli commands as an environment variable use following:
