@@ -22,8 +22,9 @@ Kosli accepts these bearer tokens:
 | Credential | Lifetime | Use it for |
 |---|---|---|
 | Access token from [`kosli auth login`](/user/cli_login) | Short-lived: 5 minutes, renewed by the CLI until the login ends | Running the CLI yourself (recommended) |
-| [Service account](/administration/authentication/service_accounts) API key | Long-lived | CI/CD pipelines and other automation |
-| [Personal](/user/personal_api_keys) API key | Long-lived | Not recommended. Prefer one of the two above. |
+| Access token from an [OIDC trust rule](/administration/authentication/oidc_trust_rules) | Short-lived: 5 minutes by default, an hour at most | CI/CD pipelines (recommended) |
+| [Service account](/administration/authentication/service_accounts) API key | Long-lived | Runtime reporters, other automation, and CI systems that issue no OIDC token |
+| [Personal](/user/personal_api_keys) API key | Long-lived | Not recommended. Prefer one of the three above. |
 
 An organization admin can [refuse personal API keys](/administration/authentication/service_accounts#refuse-personal-api-keys). That organization then answers a personal API key, and an access token from `kosli auth login`, with HTTP `403`, so use a service account API key there.
 
@@ -37,7 +38,7 @@ kosli auth login
 
 Commands then use your login whenever no API token is set. See [Log in from the command line](/user/cli_login).
 
-In CI/CD pipelines and other automation, pass an API key to any `kosli` command using one of:
+In CI/CD pipelines and other automation, pass an API key, or the access token from an OIDC trust rule, to any `kosli` command using one of:
 
 - The `--api-token` flag.
 - The `KOSLI_API_TOKEN` environment variable.

@@ -11,12 +11,13 @@ Most interactions with Kosli, from the CLI, the API, or CI/CD pipelines, need a 
 | What is calling Kosli | How to authenticate | Credential lifetime |
 |---|---|---|
 | You, running the CLI at a terminal | [`kosli auth login`](/user/cli_login) (recommended) | Short-lived: a login lasts 8 hours by default |
-| CI/CD pipelines, runtime reporters, other automation | [Service account](/administration/authentication/service_accounts) API key | Long-lived: until it expires or you rotate it |
+| A CI/CD pipeline | OIDC token for a [service account](/administration/authentication/service_accounts), through an [OIDC trust rule](/administration/authentication/oidc_trust_rules) (recommended) | Short-lived: 5 minutes by default, an hour at most |
+| Runtime reporters, other automation, and CI systems that issue no OIDC token | [Service account](/administration/authentication/service_accounts#use-an-api-key-instead) API key | Long-lived: until it expires or you rotate it |
 | Your own scripts calling the API directly | [Service account](/administration/authentication/service_accounts) API key, or a [personal API key](/user/personal_api_keys) (not recommended) | Long-lived |
 | An AI assistant, through the [Kosli MCP server](/integrations/mcp_server) | API key | Long-lived |
 
 <Tip>
-Prefer short-lived credentials wherever they are available. A long-lived API key is a secret that works for anyone who holds it until it expires, so it has to be stored safely and rotated. At a terminal, `kosli auth login` replaces it with access tokens that last minutes and that the CLI renews for you.
+Prefer short-lived credentials wherever they are available. A long-lived API key is a secret that works for anyone who holds it until it expires, so it has to be stored safely and rotated. At a terminal, `kosli auth login` replaces it with access tokens that last minutes and that the CLI renews for you. In a pipeline, an OIDC trust rule replaces it with an access token that the job gets for itself and that expires minutes later.
 </Tip>
 
 Personal API keys are not recommended. They inherit your permissions across every organization you belong to, and an organization can [refuse them](/administration/authentication/service_accounts#refuse-personal-api-keys) altogether. Log in with `kosli auth login` when you run the CLI yourself, and use a service account for anything automated.
@@ -42,9 +43,43 @@ Personal API keys are not recommended. They inherit your permissions across ever
 
 See [Log in from the command line](/user/cli_login) for logging in over SSH, how long a login lasts, logging out, and what is stored on your computer.
 
+## Authenticate a pipeline with OIDC
+
+Pipelines and other unattended systems can't approve a login in a browser. A pipeline whose CI
+system issues OIDC identity tokens, such as GitHub Actions, doesn't need a stored secret either:
+the job presents its identity token and Kosli gives it an access token that lasts minutes.
+
+<Steps>
+  <Step title="Create a service account">
+    In the Kosli web app, go to **Settings → Service accounts** and add a
+    [service account](/administration/authentication/service_accounts) for the pipeline.
+  </Step>
+  <Step title="Add a trust rule">
+    Open the service account's menu and choose **Add trust rule**. The rule names the issuer of
+    your CI system's identity tokens and the claims a job's token must carry, such as the
+    repository and branch it runs for. See
+    [OIDC trust rules](/administration/authentication/oidc_trust_rules) for what to enter.
+  </Step>
+  <Step title="Get a token in the job">
+    In GitHub Actions, give the job `id-token: write` and run the
+    [`kosli-dev/configure-kosli-credentials`](https://github.com/kosli-dev/configure-kosli-credentials)
+    action before the steps that call Kosli. It sets `KOSLI_API_TOKEN` for them:
+
+    ```yaml
+    - uses: kosli-dev/configure-kosli-credentials@ac98db7276f728abb270d9a2205015d8900fe929 # v0.1.0
+      with:
+        org: <your-org>
+        service-account: <service-account-name>
+    ```
+  </Step>
+</Steps>
+
+Service accounts are only available in shared organizations.
+
 ## Get an API key for automation
 
-Pipelines and other unattended systems can't approve a login in a browser, so they authenticate with an API key.
+Runtime reporters, scripts, and pipelines whose CI system issues no OIDC identity token
+authenticate with an API key.
 
 <Steps>
   <Step title="Sign in to Kosli">
@@ -56,7 +91,7 @@ Pipelines and other unattended systems can't approve a login in a browser, so th
     Depending on how your organization is set up, you'll sign in with single sign-on, [Magic Link](/administration/authentication/magic_link) or [GitHub](/administration/authentication/github_login).
   </Step>
   <Step title="Create a key">
-    Follow [Service accounts](/administration/authentication/service_accounts) to create a service account and generate its first API key.
+    Follow [Service accounts](/administration/authentication/service_accounts#use-an-api-key-instead) to create a service account and generate an API key for it.
 
     Service accounts are only available in shared organizations. In your personal organization, create a [personal API key](/user/personal_api_keys) instead.
   </Step>
@@ -67,7 +102,7 @@ Pipelines and other unattended systems can't approve a login in a browser, so th
 
 ## Use the token
 
-In the CLI, set the API key with the `KOSLI_API_TOKEN` environment variable or the `--api-token` flag. An API token takes precedence over a login from `kosli auth login`.
+In the CLI, set the API key with the `KOSLI_API_TOKEN` environment variable or the `--api-token` flag. An API token takes precedence over a login from `kosli auth login`. The access token a pipeline gets through a trust rule is used the same way, and the `configure-kosli-credentials` action sets `KOSLI_API_TOKEN` for you.
 
 Pass the API key as a bearer token when calling the API directly:
 
@@ -85,5 +120,6 @@ For basic auth and full examples, see [API authentication methods](/administrati
 - [Magic Link](/administration/authentication/magic_link): sign in with an emailed link, without an identity provider.
 - [GitHub sign-in](/administration/authentication/github_login): sign in with a GitHub account, including GitHub IP allow lists.
 - [Service accounts](/administration/authentication/service_accounts): admin lifecycle for machine credentials.
+- [OIDC trust rules](/administration/authentication/oidc_trust_rules): let pipelines act as a service account without a stored API key.
 - [API key rotation](/administration/authentication/api_key_rotation): how rotation works, with a [step-by-step tutorial](/tutorials/rotating_api_keys).
 - [Roles in Kosli](/administration/managing_users/roles_in_kosli): what users and service accounts can do at each role.

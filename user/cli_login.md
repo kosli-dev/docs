@@ -10,7 +10,7 @@ icon: "right-to-bracket"
 Use it whenever you run the CLI yourself. It is the recommended way to authenticate at a terminal, in place of a [personal API key](/user/personal_api_keys).
 
 <Warning>
-`kosli auth login` needs a person to approve it in a browser, so it does not work in CI/CD pipelines or anything else that runs unattended. Use a [service account API key](/administration/authentication/service_accounts) there. API keys are not being withdrawn.
+`kosli auth login` needs a person to approve it in a browser, so it does not work in CI/CD pipelines or anything else that runs unattended. Use a [service account](/administration/authentication/service_accounts) there, with an [OIDC trust rule](/administration/authentication/oidc_trust_rules) or an API key. API keys are not being withdrawn.
 </Warning>
 
 ## Log in
