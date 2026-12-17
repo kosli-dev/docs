@@ -29,6 +29,8 @@ Cloud Capture names each environment it reports into from a template. The defaul
 
 To change the template, open your organization's **Settings**, go to **Cloud Capture**, and under **Environment names** select **Edit**. As you type, the page previews the names the template gives example resources. Select **Save** to store it, or **Use the default** and then **Save** to go back to the default template. Like the other Cloud Capture settings, the template can only be changed while Cloud Capture is enabled. Resources are named with the new template from the next scan.
 
+Changing the template doesn't rename or delete the environments the old template named. From the next scan, each resource reports into the environment its new name gives, which is created if it doesn't exist. The old environments keep their snapshots and history but receive no new snapshots. To keep a resource's history in one environment, choose the template before you switch [dry run](#dry-run) off.
+
 A template is text with any of these placeholders:
 
 | Placeholder | Value |
