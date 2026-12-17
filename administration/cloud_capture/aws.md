@@ -25,16 +25,33 @@ Cloud Capture snapshots the Amazon ECS clusters and AWS Lambda functions in the 
 
     The template's **S3 buckets** parameter is empty by default, and the role can then read no object in any bucket. Leave it empty unless you want S3 buckets snapshotted; see [Capturing S3 buckets](#capturing-s3-buckets).
   </Step>
-  <Step title="Register your accounts">
+  <Step title="Choose how environments are named">
     When you have created the IAM role, using the CloudFormation template, you can activate Cloud Capture within the Kosli user-interface.
 
-    To check environment names, or to exclude resources, before any snapshots are recorded, switch on [Dry run](/administration/cloud_capture/getting_started#dry-run) and add [skip tags](#excluding-resources) now, before you register accounts.
+    Cloud Capture creates a Kosli environment for each resource it captures, and names it from your organization's [environment name template](/administration/cloud_capture/getting_started#environment-names). See [How AWS resources are named](#how-aws-resources-are-named) for what the template can use for each service.
+
+    Set the template, and switch on [Dry run](/administration/cloud_capture/getting_started#dry-run), now, before you register accounts. Changing the template later sends snapshots to new environments, and the history stays in the old ones, so you check the names in the next step before anything is recorded.
+  </Step>
+  <Step title="Register your accounts">
+    To exclude resources before any snapshots are recorded, add [skip tags](#excluding-resources) now, before you register accounts.
 
     Kosli is not notified when you create or delete the stack, so you then register each account yourself. Accounts can only be registered while Cloud Capture is enabled. Open your organization's **Settings**, go to **Cloud Capture**, open **AWS**, select **Register account**, and enter the ARN of the role the stack created. Choose the services to scan in the account: ECS and Lambda are selected for a new account, and S3 is not, because it needs the extra steps in [Capturing S3 buckets](#capturing-s3-buckets). If you deploy the template as a StackSet, register every account in the OU, including accounts that join it later. If you delete a stack, also remove its account from the **Registered accounts** table; until you do, scans of that account fail because the role no longer exists.
 
-    Cloud Capture scans every five minutes unless you [choose another frequency](/administration/cloud_capture/getting_started#scan-frequency), and picks up a registered account the next time it runs - you should see environments and snapshots appearing within a few minutes.
+    Cloud Capture scans every five minutes unless you [choose another frequency](/administration/cloud_capture/getting_started#scan-frequency), and picks up a registered account the next time it runs. While dry run is on, that scan creates no environments and records no snapshots. After it, open the actions menu in the account's row and select **Show latest results** to check the environment names. When they're right, switch dry run off, and environments and snapshots appear from the next scan.
   </Step>
 </Steps>
+
+## How AWS resources are named
+
+Each resource Cloud Capture captures reports into one Kosli environment, named by your [environment name template](/administration/cloud_capture/getting_started#environment-names). What the template's `{resource}` and `{tag:Key}` placeholders hold depends on the service:
+
+| Service | One environment for each | `{resource}` | `{tag:Key}` |
+| --- | --- | --- | --- |
+| ECS | Cluster | The cluster's name | The cluster's tags |
+| Lambda | Account and region: a region's functions are captured together | Empty | Empty |
+| S3 | Bucket you [opt in](#capturing-s3-buckets) | The bucket's name | The bucket's tags |
+
+A region's Lambda functions have no name or tags of their own, so `{resource}` and every `{tag:Key}` are empty for them. A template of only `{resource}` renders an empty name, and the scan reports the region's functions as failed. A template such as `prod-{resource}` renders `prod` for every account and region, so all your Lambda functions report into one environment. If you capture Lambda, include `{account}` or `{account_id}`, and `{region}`, in the template.
 
 ## Excluding resources
 
