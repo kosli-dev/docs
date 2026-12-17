@@ -1,10 +1,17 @@
 ---
 title: Service accounts
-description: Create and manage service accounts and their API keys for machine-to-machine access to Kosli.
+description: Create and manage service accounts for machine-to-machine access to Kosli, with OIDC trust rules or API keys.
 icon: "user-gear"
 ---
 
 A **service account** is a machine user. Use service accounts for any non-human caller — CI pipelines, runtime reporters, scripts, and other automation — so that credentials and audit trails are tied to a system rather than a person.
+
+A caller acts as a service account in one of two ways:
+
+| Credential | Lifetime | Use it for |
+|---|---|---|
+| [OIDC trust rule](/administration/authentication/oidc_trust_rules) (recommended) | Short-lived: the pipeline gets an access token that lasts 5 minutes by default, and an hour at most. Nothing is stored. | CI/CD pipelines whose CI system issues OIDC identity tokens, such as GitHub Actions |
+| [API key](#use-an-api-key-instead) | Long-lived: until it expires or you rotate it | Runtime reporters, scripts, and CI systems that issue no identity token |
 
 <Warning>
 Service accounts are only available in shared organizations.
@@ -20,13 +27,74 @@ Service accounts are only available in shared organizations.
   <Step title="Add the service account">
     Click **Add new service account**, give it a descriptive name (e.g. `ci-github-actions`), and click **Add**.
   </Step>
+  <Step title="Add a trust rule">
+    A trust rule says which pipeline jobs may act as the service account. You need to be an admin
+    of the organization to add one.
+
+    Open the service account's menu and choose **Add trust rule**. Enter the **Issuer** of your CI
+    system's identity tokens and the **Claims** a job's token must carry, then click
+    **Add trust rule**. For the `main` branch of a GitHub repository:
+
+    | Field | Value |
+    |---|---|
+    | Issuer | `https://token.actions.githubusercontent.com` |
+    | Claim `sub` | `repo:my-org/my-repo:ref:refs/heads/main` |
+    | Claim `repository_owner_id` | The numeric id of `my-org` on GitHub |
+
+    One rule can cover many branches or repositories: a claim value that ends in `*` matches any
+    value that starts with what comes before it. See
+    [OIDC trust rules](/administration/authentication/oidc_trust_rules#write-the-sub-claim) for
+    what to write in `sub`, and for why a GitHub rule names an id.
+  </Step>
+  <Step title="Get a token in the pipeline">
+    The job exchanges its identity token for a short-lived Kosli access token. In GitHub Actions,
+    give the job `id-token: write` and add the
+    [`kosli-dev/configure-kosli-credentials`](https://github.com/kosli-dev/configure-kosli-credentials)
+    action before the steps that call Kosli:
+
+    ```yaml
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: kosli-dev/setup-cli-action@v5
+
+      - uses: kosli-dev/configure-kosli-credentials@ac98db7276f728abb270d9a2205015d8900fe929 # v0.1.0
+        with:
+          org: my-org
+          service-account: ci-github-actions
+
+      - run: kosli list environments
+    ```
+
+    The action exports `KOSLI_API_TOKEN`, `KOSLI_HOST`, and `KOSLI_ORG` for the steps after it.
+    There is no secret to store.
+  </Step>
+</Steps>
+
+The full guide, including other CI systems, token lifetimes, and troubleshooting, is in
+[OIDC trust rules](/administration/authentication/oidc_trust_rules).
+
+## Use an API key instead
+
+An API key is a long-lived secret: it works for anyone who holds it until it expires or you
+revoke it, so it has to be stored safely and [rotated](#rotate-or-revoke-keys). Use one where a
+trust rule does not fit: a runtime reporter, a script on a server, or a CI system that issues no
+OIDC identity token. See
+[When to use an API key instead](/administration/authentication/oidc_trust_rules#when-to-use-an-api-key-instead).
+
+<Steps>
   <Step title="Generate an API key">
-    On the new service account, click **Add API key**. Choose a Time-To-Live (TTL), add a label that identifies where the key will be used, and click **Add**.
+    In **Settings → Service accounts**, open the service account's menu and choose
+    **Add API Key**. Choose a Time-To-Live (TTL), add a label that identifies where the key will be used, and click **Add**.
   </Step>
   <Step title="Copy the key immediately">
     Kosli stores only a cryptographic hash of the token. The original value is shown once and cannot be retrieved later — paste it directly into your secret store.
   </Step>
 </Steps>
+
+A service account can have trust rules and API keys at the same time, which lets you move
+pipelines from one to the other without downtime.
 
 ## Assign a role
 
@@ -41,7 +109,7 @@ See [Roles in Kosli](/administration/managing_users/roles_in_kosli) for the full
 
 ## Manage service accounts with the CLI
 
-You can create and manage service accounts and their API keys with the Kosli CLI instead of the UI. These commands assume that `--api-token` and `--org` are [set](/getting_started/install#assigning-flags-via-environment-variables), and the API token belongs to a user or service account allowed to manage service accounts.
+You can create and manage service accounts and their API keys with the Kosli CLI instead of the UI. The CLI does not manage trust rules: add those in the Kosli app or [with the API](/administration/authentication/oidc_trust_rules#with-the-api). These commands assume that `--api-token` and `--org` are [set](/getting_started/install#assigning-flags-via-environment-variables), and the API token belongs to a user or service account allowed to manage service accounts.
 
 Create a service account with `--privilege` set to `admin`, `member`, `snapshotter`, or `reader`:
 
@@ -129,7 +197,7 @@ The change takes effect immediately. Kosli rejects every request to the organiza
 Personal API keys are turned off for organization '<org>'. Use a service account API key instead.
 ```
 
-Before you refuse personal keys, move the CLI, CI pipelines and scripts that use them to service account keys. Personal keys keep working in the member's other organizations, and signing in to the Kosli app in a browser is not affected. To accept personal keys again, set **Personal API keys** back to **Accepted**, and in the **Accept personal API keys?** dialog, click **Accept personal keys**.
+Before you refuse personal keys, move the CLI, CI pipelines and scripts that use them to a service account, with a [trust rule](/administration/authentication/oidc_trust_rules) or a service account key. Personal keys keep working in the member's other organizations, and signing in to the Kosli app in a browser is not affected. To accept personal keys again, set **Personal API keys** back to **Accepted**, and in the **Accept personal API keys?** dialog, click **Accept personal keys**.
 
 The setting restricts which type of key works, not who holds one. A member who is allowed to manage service accounts can still create one and an API key for it.
 
