@@ -96,6 +96,14 @@ To create a new space:
 
 You can create Spaces at any level in the hierarchy to match your organizational structure.
 
+A Space name must:
+
+- Be between 1 and 28 characters long
+- Contain only letters, numbers, spaces, and the `.`, `-`, `_`, and `~` characters
+- Be unique among the Spaces that share its parent
+
+Kosli ignores spaces at the start and end of the name. If the name breaks a rule, the dialog shows an error, such as "A space name cannot be longer than 28 characters", and the Space isn't created until you fix the name.
+
 ### Renaming Spaces
 
 To rename an existing Space:
@@ -106,7 +114,7 @@ To rename an existing Space:
 4. Enter the new name and click "Rename"
 5. Click "Save Changes" to keep the new name
 
-A Space's name must be unique among the Spaces that share its parent. You can't rename the root organization from this view.
+The new name must follow the same rules as a new Space's name, including the 28-character limit. You can't rename the root organization from this view.
 
 ### Moving Resources Between Spaces
 
