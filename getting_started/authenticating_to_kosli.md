@@ -17,7 +17,7 @@ Most interactions with Kosli, from the CLI, the API, or CI/CD pipelines, need a 
 | An AI assistant, through the [Kosli MCP server](/integrations/mcp_server) | API key | Long-lived |
 
 <Tip>
-Prefer short-lived credentials wherever they are available. A long-lived API key is a secret that works for anyone who holds it until it expires, so it has to be stored safely and rotated. At a terminal, `kosli auth login` replaces it with access tokens that last minutes and that the CLI renews for you. In a pipeline, an OIDC trust rule replaces it with an access token that the job gets for itself and that expires minutes later.
+Prefer short-lived credentials wherever they are available. A long-lived API key is a secret that works for anyone who holds it until it expires, so it has to be stored safely and rotated. At a terminal, `kosli auth login` creates access tokens that last minutes and that the CLI renews for you, so there is no need for a long-lived API key. In a pipeline, an OIDC trust rule lets each job get an access token for itself, which expires minutes later, so the pipeline has no secret to store.
 </Tip>
 
 Personal API keys are not recommended. They inherit your permissions across every organization you belong to, and an organization can [refuse them](/administration/authentication/service_accounts#refuse-personal-api-keys) altogether. Log in with `kosli auth login` when you run the CLI yourself, and use a service account for anything automated.
