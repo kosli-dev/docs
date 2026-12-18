@@ -47,9 +47,9 @@ The provider requires a Kosli API token and organization name for authentication
 1. **Provider configuration** - Set directly in your Terraform configuration
 2. **Environment variables** - Use `KOSLI_API_TOKEN` and `KOSLI_ORG`
 
-### Creating an API token
+### Creating an API key
 
-The provider authenticates with a Kosli API key. Create a service account for Terraform and generate an API key for it, following [Service accounts](/administration/authentication/service_accounts). Kosli shows the key once, so copy it into your secret store when you create it.
+The provider authenticates with a Kosli API key. Create a dedicated service account for Terraform with the **Admin** role, and generate an API key for it, following [Service accounts](/administration/authentication/service_accounts). Kosli shows the key once, so copy it into your secret store when you create it.
 
 A [personal API key](/user/personal_api_keys) also works, for example in a personal organization, which has no service accounts.
 
@@ -63,7 +63,7 @@ Use a token that belongs to a user or service account with the **Admin** role.
 
 Some provider operations are restricted to admins. Destroying a `kosli_environment` or `kosli_logical_environment` archives the environment in Kosli, and archiving requires the Admin role. With a Member token, `terraform apply` can create and update environments. However, `terraform destroy` (or removing the resource from your configuration) fails with `403 Forbidden` and the resource stays in state. Publishing, archiving and unarchiving a Rego policy also require the Admin role, so creating, updating and destroying a [`kosli_rego_policy`](/terraform-reference/resources/rego_policy) all fail with a Member token.
 
-The recommended setup is a dedicated service account with the `admin` privilege and an API key minted for it. You can create both in the Kosli UI under **Settings** → **Service Accounts**, or with the [`kosli_service_account`](/terraform-reference/resources/service_account) and [`kosli_service_account_api_key`](/terraform-reference/resources/service_account_api_key) resources. The initial bootstrap with these resources must itself run with an Admin token, because a service account cannot be granted a higher privilege than the caller's.
+You can also manage the service account and its API key from Terraform with the [`kosli_service_account`](/terraform-reference/resources/service_account) and [`kosli_service_account_api_key`](/terraform-reference/resources/service_account_api_key) resources. The initial bootstrap with these resources must itself run with an Admin token, because a service account cannot be granted a higher privilege than the caller's.
 
 ## Regional endpoints
 
