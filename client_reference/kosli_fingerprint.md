@@ -80,7 +80,7 @@ To drop the file from the fingerprint safely, move its entries to `--exclude` an
 
 <Tabs>
 	<Tab title="GitHub">
-	[View an example](https://github.com/cyber-dojo/snyk-scanning/blob/66785384faab54e612390a18cc8d96fc529ee6f6/.github/workflows/artifact_snyk_test.yml#L190) of the `kosli fingerprint` command in GitHub.
+	[View an example](https://github.com/cyber-dojo/snyk-scanning/blob/6b412910e1dac114dc27cefa4deaabf762ad7438/.github/workflows/artifact_snyk_test.yml#L203) of the `kosli fingerprint` command in GitHub.
 
 
 	</Tab>

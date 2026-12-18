@@ -80,7 +80,7 @@ The commit is read from the git repository at `--repo-root`, which must be the r
 
 <Tabs>
 	<Tab title="GitHub">
-	[View an example](https://github.com/cyber-dojo/differ/blob/cd348305ef018f74c515bb3e96e5249ba7f446e2/.github/workflows/main.yml#L84) of the `kosli attest pullrequest github` command in GitHub.
+	[View an example](https://github.com/cyber-dojo/differ/blob/e70a55761161d3d35d25df8505f0bfac2a5bce1b/.github/workflows/main.yml#L98) of the `kosli attest pullrequest github` command in GitHub.
 
 
 	</Tab>

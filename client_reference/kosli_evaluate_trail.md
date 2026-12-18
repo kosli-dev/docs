@@ -25,6 +25,10 @@ Use `--attestations` to enrich the input with detailed attestation data
 full data structure available to the policy. Use `--output json` for structured output,
 and `--output-rule` to add other rules of the policy, like a report, to it.
 
+A policy evaluated on this machine cannot reach the network or inspect the machine:
+`http.send`, `net.lookup_ip_addr` and `opa.runtime` are refused, and
+`json.match_schema` does not fetch a schema from another host.
+
 ## Flags
 | Flag | Type | Description |
 | :--- | :--- | :--- |

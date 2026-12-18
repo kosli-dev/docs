@@ -93,7 +93,7 @@ In other CI systems, set them explicitly to capture repository metadata.
 
 <Tabs>
 	<Tab title="GitHub">
-	[View an example](https://github.com/cyber-dojo/differ/blob/cd348305ef018f74c515bb3e96e5249ba7f446e2/.github/workflows/main.yml#L217) of the `kosli attest custom` command in GitHub.
+	[View an example](https://github.com/cyber-dojo/differ/blob/e70a55761161d3d35d25df8505f0bfac2a5bce1b/.github/workflows/main.yml#L249) of the `kosli attest custom` command in GitHub.
 
 
 	</Tab>

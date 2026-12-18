@@ -35,6 +35,10 @@ When `--input-file` is omitted, JSON is read from stdin.
 Use `--params` to pass configuration data to the policy as `data.params`.
 This accepts inline JSON or a file reference (`@file.json`).
 
+A policy evaluated on this machine cannot reach the network or inspect the machine:
+`http.send`, `net.lookup_ip_addr` and `opa.runtime` are refused, and
+`json.match_schema` does not fetch a schema from another host.
+
 ## Flags
 | Flag | Type | Description |
 | :--- | :--- | :--- |
@@ -70,7 +74,7 @@ With `--output json`, this command prints JSON that the CLI builds itself. The s
 
 <Tabs>
 	<Tab title="GitHub">
-	[View an example](https://github.com/cyber-dojo/snyk-scanning/blob/66785384faab54e612390a18cc8d96fc529ee6f6/tests/test_rego_rules.sh#L392) of the `kosli evaluate input` command in GitHub.
+	[View an example](https://github.com/cyber-dojo/snyk-scanning/blob/6b412910e1dac114dc27cefa4deaabf762ad7438/tests/test_rego_rules.sh#L392) of the `kosli evaluate input` command in GitHub.
 
 
 	</Tab>
