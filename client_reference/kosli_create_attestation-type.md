@@ -67,7 +67,7 @@ Attestation types created without a summary fall back to the `jq` evaluation rul
 
 <Tabs>
 	<Tab title="GitHub">
-	[View an example](https://github.com/cyber-dojo/kosli-attestation-types/blob/0b0f267bc23f734d1ca662cd4aa4ba2bfd93b89a/.github/workflows/main.yml#L80) of the `kosli create attestation-type` command in GitHub.
+	[View an example](https://github.com/cyber-dojo/kosli-attestation-types/blob/3083ec58f58f0c89deff90ac3ac2690b83db33d6/.github/workflows/main.yml#L95) of the `kosli create attestation-type` command in GitHub.
 
 
 	</Tab>

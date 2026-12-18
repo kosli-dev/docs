@@ -50,7 +50,7 @@ name as-is, whereas a real run sends the resolved ID.
 
 <Tabs>
 	<Tab title="GitHub">
-	[View an example](https://github.com/cyber-dojo/aws-prod-co-promotion/blob/f1f6cd6bce0e887649f077657215b50f9cf47d93/.github/workflows/promote_one.yml#L86) of the `kosli tag` command in GitHub.
+	[View an example](https://github.com/cyber-dojo/aws-prod-co-promotion/blob/1d445fe21111d39aa3d88e0e08bada17bc7191df/.github/workflows/promote_one.yml#L100) of the `kosli tag` command in GitHub.
 
 
 	</Tab>

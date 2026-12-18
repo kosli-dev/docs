@@ -78,7 +78,7 @@ With `--output json`, this command prints the response of the [Assert artifact](
 
 <Tabs>
 	<Tab title="GitHub">
-	[View an example](https://github.com/cyber-dojo/differ/blob/d8c56cd0e8d9d45fe4e26ff26daaafe1c12f1082/.github/workflows/main.yml#L377) of the `kosli assert artifact` command in GitHub.
+	[View an example](https://github.com/cyber-dojo/differ/blob/e70a55761161d3d35d25df8505f0bfac2a5bce1b/.github/workflows/main.yml#L434) of the `kosli assert artifact` command in GitHub.
 
 
 	</Tab>
