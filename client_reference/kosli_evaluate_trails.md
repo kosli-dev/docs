@@ -30,6 +30,10 @@ A policy evaluated on this machine cannot reach the network or inspect the machi
 `http.send`, `net.lookup_ip_addr` and `opa.runtime` are refused, and
 `json.match_schema` does not fetch a schema from another host.
 
+A `--policy` file in a git repository, or else below the directory the
+command runs in, is refused when a link along it leads outside that repository
+or directory: give the path the link leads to instead.
+
 ## Flags
 | Flag | Type | Description |
 | :--- | :--- | :--- |
