@@ -51,7 +51,7 @@ The provider requires a Kosli API token and organization name for authentication
 
 The provider authenticates with a Kosli API key. Create a dedicated service account for Terraform with the **Admin** role, and generate an API key for it, following [Service accounts](/administration/authentication/service_accounts). Kosli shows the key once, so copy it into your secret store when you create it.
 
-A [personal API key](/user/personal_api_keys) also works, for example in a personal organization, which has no service accounts.
+In a shared organization, always use a service account API key. A [personal API key](/user/personal_api_keys) acts as you in every organization you belong to, and an admin can refuse personal API keys in an organization. Use a personal API key only in a personal organization, which has no service accounts.
 
 <Warning>
 An API key grants its role's access to your Kosli organization. Store it securely and never commit it to version control.
@@ -59,7 +59,7 @@ An API key grants its role's access to your Kosli organization. Store it securel
 
 ### Required permissions
 
-Use a token that belongs to a user or service account with the **Admin** role.
+Use an API key that belongs to a service account with the **Admin** role (or, in a personal organization, your personal API key).
 
 Some provider operations are restricted to admins. Destroying a `kosli_environment` or `kosli_logical_environment` archives the environment in Kosli, and archiving requires the Admin role. With a Member token, `terraform apply` can create and update environments. However, `terraform destroy` (or removing the resource from your configuration) fails with `403 Forbidden` and the resource stays in state. Publishing, archiving and unarchiving a Rego policy also require the Admin role, so creating, updating and destroying a [`kosli_rego_policy`](/terraform-reference/resources/rego_policy) all fail with a Member token.
 
