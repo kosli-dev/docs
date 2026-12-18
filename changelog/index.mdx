@@ -4,6 +4,87 @@ description: "Release notes for Kosli products."
 rss: true
 ---
 
+<Update label="December 17, 2026" description="v1.0.0" tags={["Terraform Provider"]}>
+
+## Breaking changes
+
+- **`webhook_url` removed from `kosli_action`**: a configuration that still sets `webhook_url` now fails with "Unsupported argument". Replace `webhook_url = "https://..."` with `webhooks = ["https://..."]`. Terraform moves stored values into `webhooks` when it upgrades the state, so the rewritten configuration plans no change. See the [`kosli_action` reference](/terraform-reference/resources/action).
+
+## Bug fixes
+
+- **Webhook state upgrade**: moving from `webhook_url` to `webhooks` no longer stores a webhook twice when the two URLs differ only in letter case or a trailing slash.
+- **Control identifier case**: changing only the letter case of a `kosli_control`'s `identifier` now updates the control in place instead of replacing it. A refresh no longer fails with "Unexpected Identity Change" when Kosli returns a different spelling. See the [`kosli_control` reference](/terraform-reference/resources/control).
+
+[View on GitHub](https://github.com/kosli-dev/terraform-provider-kosli/releases/tag/v1.0.0)
+
+</Update>
+
+<Update label="December 16, 2026" description="v2.65.3" tags={["CLI"]}>
+
+## Updates
+
+- Maintenance release with no user-facing changes.
+
+[View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.65.3)
+
+</Update>
+
+<Update label="December 15, 2026" description="v0.15.0" tags={["Terraform Provider"]}>
+
+## Breaking changes
+
+- **Timestamps as RFC3339 strings**: `last_modified_at` on `kosli_action` and `kosli_logical_environment`, `last_modified_at` and `last_reported_at` on `kosli_environment`, and `created_at` on `kosli_policy` are now RFC3339 strings in UTC instead of unix-seconds numbers. Update any expression that uses them as numbers. Existing resource state is upgraded automatically, with no re-import.
+
+## New features
+
+- **Import by identity**: every resource now has a resource identity, so `import` blocks can name a resource by identity on Terraform 1.12 and later. Existing string import IDs keep working.
+- **Rego policy validation timeout**: `kosli_rego_policy` has a `timeouts` block with `create` and `update` to set how long Terraform waits for Kosli to validate a published version. The default is 5 minutes. See the [`kosli_rego_policy` reference](/terraform-reference/resources/rego_policy).
+
+## Updates
+
+- **`webhook_url` deprecated**: Terraform now warns when `kosli_action` sets `webhook_url`. Move the URL to `webhooks` to update the action in place. Importing an action with exactly one generic webhook now stores the URL in `webhooks`. See the [`kosli_action` reference](/terraform-reference/resources/action).
+
+## Bug fixes
+
+- **Trimmed and normalized values**: applies no longer fail with "Provider produced inconsistent result after apply" when Kosli trims whitespace from a `description` or `name`, or rewrites a control link URL in a canonical form. Terraform keeps your configured value, the next plan is empty, and a change made in Kosli still shows as drift.
+
+[View on GitHub](https://github.com/kosli-dev/terraform-provider-kosli/releases/tag/v0.15.0)
+
+</Update>
+
+<Update label="December 15, 2026" description="v2.65.2" tags={["CLI"]}>
+
+## Updates
+
+- **Encrypted token with `--set`**: `kosli config --set api-token=<token>` now encrypts the API token, as `--api-token` already did. Giving the token with both `--api-token` and `--set api-token`, or an empty `--set api-token`, is now refused. Use `--unset` to remove a stored token. See the [`kosli config` reference](/client_reference/kosli_config).
+- **Private config file**: `kosli config` now sets the config file to `0600` permissions on every run, even when the file already existed with looser permissions.
+
+[View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.65.2)
+
+</Update>
+
+<Update label="December 14, 2026" description="v2.65.1" tags={["CLI"]}>
+
+## Bug fixes
+
+- **Encrypted API token on Windows**: the key that encrypts the API token stored by `kosli config --api-token` is now kept as text, so Windows no longer corrupts it and leaves the token undecryptable. Keys stored by earlier versions keep working. When the stored key can't be read, `kosli config` now reports the cause. See the [`kosli config` reference](/client_reference/kosli_config).
+- **Login requests stay on the Kosli host**: `kosli auth login`, `kosli auth logout` and the refresh of a stored login no longer follow a redirect to another address, so login secrets are never sent elsewhere. A refresh that is redirected elsewhere keeps your stored login.
+
+[View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.65.1)
+
+</Update>
+
+<Update label="December 14, 2026" description="v2.65.0" tags={["CLI"]}>
+
+## New features
+
+- **Log in from the command line**: `kosli auth login` logs you in to Kosli through your browser and keeps the login in the system credentials store (Keychain, Credential Manager or the Secret Service). Commands that need an API token use the stored login for the current host when you give no `--api-token` or `KOSLI_API_TOKEN`. Use `--device-code` or `--no-browser` to log in with a one-time code from another device, for example over SSH. A login lasts 8 hours by default, and `--duration` sets it from 1 to 12 hours. See the [`kosli auth login` reference](/client_reference/kosli_auth_login).
+- **Check and end a login**: `kosli auth whoami` shows who you're logged in as and when the login ends. `kosli auth logout` revokes the login and removes it from the credentials store. See the [`kosli auth whoami`](/client_reference/kosli_auth_whoami) and [`kosli auth logout`](/client_reference/kosli_auth_logout) references.
+
+[View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.65.0)
+
+</Update>
+
 <Update label="December 11, 2026" description="v2.64.2" tags={["CLI"]}>
 
 ## Bug fixes
