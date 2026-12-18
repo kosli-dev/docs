@@ -40,6 +40,23 @@ Policy attachments can be imported using the composite ID `environment_name/poli
 terraform import kosli_policy_attachment.example my-environment/my-policy
 ```
 
+On Terraform 1.12 and later, an `import` block can name the resource by its identity instead of an import ID:
+
+```terraform
+import {
+  to = kosli_policy_attachment.example
+  identity = {
+    environment_name = "my-environment"
+    policy_name      = "my-policy"
+  }
+}
+```
+
+The identity schema has these required attributes:
+
+- `environment_name` (String) Name of the environment the policy is attached to.
+- `policy_name` (String) Name of the attached policy.
+
 ## Schema
 
 ### Required

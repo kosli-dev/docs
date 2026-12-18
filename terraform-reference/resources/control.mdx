@@ -53,6 +53,21 @@ Controls can be imported using their identifier:
 terraform import kosli_control.binary_provenance SDLC-001
 ```
 
+On Terraform 1.12 and later, an `import` block can name the resource by its identity instead of an import ID:
+
+```terraform
+import {
+  to = kosli_control.binary_provenance
+  identity = {
+    identifier = "SDLC-001"
+  }
+}
+```
+
+The identity schema has one required attribute:
+
+- `identifier` (String) Unique identifier of the control within the organization (e.g. `SDLC-001`).
+
 ## Querying controls
 
 To reference an existing control and access metadata such as the current version, tags, and referencing policies, use the [`kosli_control` data source](/terraform-reference/data-sources/control).
@@ -61,7 +76,7 @@ To reference an existing control and access metadata such as the current version
 
 ### Required
 
-- `identifier` (String) Unique identifier of the control within the organization (e.g. `SDLC-001`). Must start with a letter or number and contain only letters, numbers, periods (`.`), hyphens (`-`), underscores (`_`), and tildes (`~`). Changing this will force recreation of the resource.
+- `identifier` (String) Unique identifier of the control within the organization (e.g. `SDLC-001`). Must start with a letter or number and contain only letters, numbers, periods (`.`), hyphens (`-`), underscores (`_`), and tildes (`~`). Kosli compares identifiers without regard to case. Changing this to a different control will force recreation of the resource.
 - `name` (String) Human-readable display name of the control (e.g. `Binary provenance`). Can be changed without recreating the control.
 
 ### Optional

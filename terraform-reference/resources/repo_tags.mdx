@@ -69,6 +69,21 @@ Repo tags can be imported using the repo's internal ID:
 terraform import kosli_repo_tags.billing 6f1c2a9e-3b7d-4c55-9e0a-1d2f3b4c5d6e
 ```
 
+On Terraform 1.12 and later, an `import` block can name the resource by its identity instead of an import ID:
+
+```terraform
+import {
+  to = kosli_repo_tags.billing
+  identity = {
+    repo_id = "6f1c2a9e-3b7d-4c55-9e0a-1d2f3b4c5d6e"
+  }
+}
+```
+
+The identity schema has one required attribute:
+
+- `repo_id` (String) Internal ID of the repo whose tags are managed.
+
 ## Schema
 
 ### Required

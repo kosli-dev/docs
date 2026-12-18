@@ -80,6 +80,21 @@ Flows can be imported using their name:
 terraform import kosli_flow.example my-flow-name
 ```
 
+On Terraform 1.12 and later, an `import` block can name the resource by its identity instead of an import ID:
+
+```terraform
+import {
+  to = kosli_flow.example
+  identity = {
+    name = "my-flow-name"
+  }
+}
+```
+
+The identity schema has one required attribute:
+
+- `name` (String) Name of the flow, unique within the organization.
+
 ## Schema
 
 ### Required

@@ -4,7 +4,7 @@ description: "Manages a Kosli action. Actions send notifications to webhooks, Sl
 icon: "cube"
 ---
 
-Manages a Kosli action. Actions send notifications to webhooks, Slack and email when artifact or environment events occur in the monitored environments. At least one of `webhook_url`, `webhooks`, `slack_webhooks` or `emails` is required.
+Manages a Kosli action. Actions send notifications to webhooks, Slack and email when artifact or environment events occur in the monitored environments. At least one of `webhooks`, `slack_webhooks` or `emails` is required.
 
 <Note>
 Actions are identified internally by a server-assigned `number`. The `name` is used during import to look up the number. The lookup matches environment actions only, so a flow action with the same name is never read or imported as this resource.
@@ -28,7 +28,7 @@ resource "kosli_action" "compliance_alerts" {
   name         = "compliance-alerts"
   environments = ["production-k8s"]
   triggers     = ["ON_NON_COMPLIANT_ENV", "ON_COMPLIANT_ENV"]
-  webhook_url  = "https://alerts.example.com/kosli"
+  webhooks     = ["https://alerts.example.com/kosli"]
 }
 
 # Action that notifies Slack, email and a generic webhook at once
@@ -48,7 +48,7 @@ resource "kosli_action" "artifact_changed_alerts" {
   name         = "artifact-changed-alerts"
   environments = ["staging-ecs"]
   triggers     = ["ON_SCALED_ARTIFACT"]
-  webhook_url  = "https://outlook.office.com/webhook/XXXX"
+  webhooks     = ["https://outlook.office.com/webhook/XXXX"]
 }
 
 # Action that fires on artifact lifecycle events in the environment
@@ -56,7 +56,7 @@ resource "kosli_action" "artifact_lifecycle_alerts" {
   name         = "artifact-lifecycle-alerts"
   environments = ["staging-ecs"]
   triggers     = ["ON_STARTED_ARTIFACT", "ON_EXITED_ARTIFACT", "ON_ALLOWED_ARTIFACT"]
-  webhook_url  = "https://outlook.office.com/webhook/XXXX"
+  webhooks     = ["https://outlook.office.com/webhook/XXXX"]
 }
 ```
 
@@ -86,15 +86,26 @@ An action notifies one or more targets. Set at least one of the target attribute
 | `webhooks` | Generic webhooks, POSTed to as JSON |
 | `slack_webhooks` | Slack incoming webhooks |
 | `emails` | Email addresses |
-| `webhook_url` | A single generic webhook |
-
-You can't set `webhook_url` and `webhooks` together. To add a second webhook to an action that uses `webhook_url`, move the URL into `webhooks`. Terraform updates the action in place.
 
 Webhook URLs must use HTTPS and resolve to a public address. Kosli rejects a URL that points at an internal address.
 
 <Note>
-Importing an action that has exactly one generic webhook stores the URL in `webhook_url`. A configuration that declares the same URL in `webhooks` shows a one-time in-place update on the next plan.
+Importing an action stores the generic webhook URLs Kosli returns in `webhooks`. When Kosli withholds the URLs, the import has none to store, and the first plan shows a one-time in-place update.
 </Note>
+
+### Upgrading from `webhook_url`
+
+Provider releases before v1.0.0 also had `webhook_url`, which took a single generic webhook. v1.0.0 removes it, and Terraform rejects a configuration that still sets it with an "Unsupported argument" error. Replace it with `webhooks`:
+
+```terraform
+# Before
+webhook_url = "https://alerts.example.com/kosli"
+
+# After
+webhooks = ["https://alerts.example.com/kosli"]
+```
+
+The provider moves a URL stored in `webhook_url` to `webhooks` when it first reads the state. The rewritten configuration plans no change, and Terraform keeps the action.
 
 ## Import
 
@@ -109,6 +120,21 @@ Actions can be imported using their name:
 terraform import kosli_action.compliance_alerts compliance-alerts
 ```
 
+On Terraform 1.12 and later, an `import` block can name the resource by its identity instead of an import ID:
+
+```terraform
+import {
+  to = kosli_action.compliance_alerts
+  identity = {
+    name = "compliance-alerts"
+  }
+}
+```
+
+The identity schema has one required attribute:
+
+- `name` (String) Name of the action, unique within the organization.
+
 ## Schema
 
 ### Required
@@ -121,11 +147,10 @@ terraform import kosli_action.compliance_alerts compliance-alerts
 
 - `emails` (Set of String) Email addresses the notifications are sent to.
 - `slack_webhooks` (Set of String, Sensitive) Slack incoming webhook URLs the notifications are posted to. Must use HTTPS.
-- `webhook_url` (String, Sensitive) A single generic webhook URL to send notifications to. Use `webhooks` for more than one. The two can't be set together.
 - `webhooks` (Set of String, Sensitive) Generic webhook URLs the notifications are POSTed to as JSON (payload version `1.0`). Must use HTTPS.
 
 ### Read-only
 
 - `created_by` (String) User who created the action.
-- `last_modified_at` (Number) Unix timestamp of when the action was last modified.
+- `last_modified_at` (String) RFC3339 UTC timestamp of when the action was last modified.
 - `number` (Number) Server-assigned numeric identifier for the action.
