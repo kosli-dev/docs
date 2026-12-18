@@ -297,8 +297,9 @@ Only an admin of the organization can list, add, or delete trust rules.
 ### In the Kosli app
 
 Go to **Settings → Service accounts**. Each service account's rules are listed above its API
-keys, with the issuer, the claims a token must carry, the longest token, and when the rule was
-created.
+keys, with the issuer, the claims a token must carry, the longest token (under **Max duration**),
+and when the rule was created. The issuer is shown as a name, **GitHub** or **Other**: hover over
+it to see the issuer's URL.
 
 - **Add a rule**: open the service account's menu and choose **Add trust rule**.
 - **Duplicate a rule**: open the rule's menu and choose **Duplicate**. The form opens with a copy
@@ -403,7 +404,8 @@ The answer does not say which check failed. The action prints what it asked for 
 `aud`, and `iss` of the token it presented. Check that:
 
 - The organization and the service account exist under those names on that Kosli instance.
-- The service account has a trust rule whose issuer is exactly the token's `iss`.
+- The service account has a trust rule whose issuer is exactly the token's `iss`. The Service
+  accounts page shows an issuer as a name: hover over it to see the URL.
 - The rule's `sub` matches the token's `sub`: exactly, or as a prefix when it ends in `*`. Check
   which [form of `sub`](#what-github-puts-in-sub) the repository presents.
 - Every other claim the rule names matches the job.
