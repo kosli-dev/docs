@@ -154,7 +154,7 @@ To assign a CLI flag using environment variables, generate a variable prefixed w
 * `--org` corresponds to `KOSLI_ORG`
 
 <Tip>
-At your own terminal, you don't need to set an API token at all: [log in with `kosli auth login`](/user/cli_login). Set `KOSLI_API_TOKEN` in CI/CD pipelines and other automation, from your CI system's secret store.
+At your own terminal, you don't need to set an API token at all: [log in with `kosli auth login`](/user/cli_login). Set `KOSLI_API_TOKEN` in CI/CD pipelines and other automation, from your CI system's secret store, or let a pipeline get a short-lived token through an [OIDC trust rule](/administration/authentication/oidc_trust_rules).
 </Tip>
 
 

@@ -99,6 +99,7 @@
               "pages": [
                 "administration/authentication/api_authentication_methods",
                 "administration/authentication/service_accounts",
+                "administration/authentication/oidc_trust_rules",
                 "administration/authentication/api_key_rotation",
                 "tutorials/rotating_api_keys"
               ]
