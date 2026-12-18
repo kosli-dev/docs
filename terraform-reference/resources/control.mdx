@@ -10,6 +10,8 @@ Manages a Kosli control. Controls are org-level definitions of SDLC requirements
 Deleting this resource **archives** the control in Kosli rather than hard-deleting it. Creating a new control with the identifier of an archived control fails with a conflict; unarchive the control in Kosli and import it instead.
 </Note>
 
+To manage a whole catalog of controls from YAML files, one control per file, use the [controls module](/terraform-reference/modules/controls).
+
 ## Example usage
 
 ```terraform
