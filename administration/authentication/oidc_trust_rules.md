@@ -2,6 +2,7 @@
 title: OIDC trust rules
 description: Let CI/CD pipelines authenticate to Kosli as a service account with short-lived OIDC tokens instead of stored API keys.
 icon: "handshake"
+tag: "BETA"
 ---
 
 An **OIDC trust rule** lets a CI/CD pipeline act as a
@@ -9,6 +10,11 @@ An **OIDC trust rule** lets a CI/CD pipeline act as a
 presents the OIDC identity token that its CI system signs for it, Kosli checks that token against
 the trust rules on the service account, and gives back an access token that lasts minutes. There
 is no Kosli secret to store, copy, or rotate.
+
+<Warning>
+OIDC trust rules are in beta. To try them, email [support@kosli.com](mailto:support@kosli.com) and
+we'll enable them for your organization.
+</Warning>
 
 Use a trust rule for any pipeline whose CI system issues OIDC identity tokens. This page covers
 GitHub Actions in full, and what [any other CI system](#use-another-ci-system) needs. API keys are

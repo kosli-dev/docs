@@ -49,6 +49,11 @@ Pipelines and other unattended systems can't approve a login in a browser. A pip
 system issues OIDC identity tokens, such as GitHub Actions, doesn't need a stored secret either:
 the job presents its identity token and Kosli gives it an access token that lasts minutes.
 
+<Warning>
+OIDC trust rules are in beta. To try them, email [support@kosli.com](mailto:support@kosli.com) and
+we'll enable them for your organization.
+</Warning>
+
 <Steps>
   <Step title="Create a service account">
     In the Kosli web app, go to **Settings → Service accounts** and add a
