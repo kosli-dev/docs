@@ -1,43 +1,49 @@
 ---
 title: Slack
-description: Integrate Kosli with Slack using the Kosli Slack App to receive notifications and query your environments and artifacts directly from Slack.
+description: Send Kosli notifications to a Slack channel with a Slack incoming webhook.
 ---
 
-Allows you to configure and receive notifications about changes in your environments and query Kosli about your environments and artifacts without leaving Slack window.
+Kosli can post a message to a Slack channel when something happens in your environments, for example when an environment becomes non-compliant. It posts through a Slack incoming webhook: a URL that Slack gives you, which posts into one channel.
+
+<Note>
+  The Kosli Slack app and its `/kosli` commands are being retired. Use an incoming webhook instead.
+</Note>
 
 <Steps>
-  <Step title="Installation">
-    Visit https://slack.kosli.com to add Kosli Slack App to your Slack workspace.
+  <Step title="Create an incoming webhook in Slack">
+    Follow Slack's guide to [create an incoming webhook](https://api.slack.com/messaging/webhooks#create_a_webhook). You create a Slack app at [api.slack.com/apps](https://api.slack.com/apps), turn on **Incoming Webhooks**, and pick the channel to post to. Slack then gives you a webhook URL that starts with `https://hooks.slack.com/services/`.
+
+    If your workspace restricts who can install apps, a Slack admin needs to approve it.
+
+    <Warning>
+      Anyone who has the webhook URL can post to your channel. Treat it like a password: don't commit it to source control or paste it in chat.
+    </Warning>
   </Step>
-  <Step title="Usage">
-    Now that Kosli Slack App is installed you can start using all `/kosli` commands in any channel.
+  <Step title="Create an action in Kosli">
+    In Kosli, open **Actions** in the **Control** group of the sidebar and click **New action**.
 
-    At any time you can run `/kosli help` to see which commands are available.
-
-    The next step is connecting your Slack user with your Kosli user, use the command below to do that:
-    ```
-    /kosli login
-    ```
-
-    After that you may want to set up default Kosli organization, so you don't have to provide it every time you want to run `/kosli` commands from slack.
-
-    E.g. if the organization name is **my-org**:
-
-    ```
-    /kosli config org my-org
-    ```
-
-    In case of commands referring to snapshots you can specify snapshot(s) you're interested in multiple ways:
-    - `environmentName~N` *N'th behind the latest snapshot*
-    - `environmentName#N` *snapshot number N*
-    - `environmentName@{YYYY-MM-DDTHH:MM:SS}` *snapshot at specific moment in time in UTC*
-    - `environmentName` *the latest snapshot*
-  </Step>
-  <Step title="Example: Search for an artifact">
-    <Card title="Example" img="/images/slack-kosli-search.png">
-      Here is an example of *search* command and the response:
-      `/kosli search edb1a262`
-    </Card>
+    1. Give the action a name.
+    2. Choose the environments to watch, and the [triggers](/integrations/kosli_actions) that send a message.
+    3. Set the target to **Slack Webhook**, and paste the URL into **Webhook URL**.
+    4. Click **Send test action** and check that a message arrives in the channel.
+    5. Click **Create**.
   </Step>
 </Steps>
 
+## Set up with Terraform
+
+You can create the same action with the [`kosli_action`](/terraform-reference/resources/action) resource. Pass the webhook URL in `slack_webhooks`, and keep it in a sensitive variable or a secret store rather than in your Terraform files.
+
+```hcl
+variable "slack_webhook_url" {
+  type      = string
+  sensitive = true
+}
+
+resource "kosli_action" "production_alerts" {
+  name           = "production-alerts"
+  environments   = ["production"]
+  triggers       = ["ON_NON_COMPLIANT_ENV", "ON_COMPLIANT_ENV"]
+  slack_webhooks = [var.slack_webhook_url]
+}
+```
