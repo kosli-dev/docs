@@ -63,6 +63,21 @@ Policies can be imported using their name:
 terraform import kosli_policy.example prod-requirements
 ```
 
+On Terraform 1.12 and later, an `import` block can name the resource by its identity instead of an import ID:
+
+```terraform
+import {
+  to = kosli_policy.example
+  identity = {
+    name = "prod-requirements"
+  }
+}
+```
+
+The identity schema has one required attribute:
+
+- `name` (String) Name of the policy, unique within the organization.
+
 ## Schema
 
 ### Required
@@ -76,5 +91,5 @@ terraform import kosli_policy.example prod-requirements
 
 ### Read-only
 
-- `created_at` (Number) Unix timestamp of when the policy was first created.
+- `created_at` (String) RFC3339 UTC timestamp of when the policy was first created.
 - `latest_version` (Number) The version number of the latest policy version. Null if the policy has no versions.
