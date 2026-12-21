@@ -4,11 +4,70 @@ description: "Release notes for Kosli products."
 rss: true
 ---
 
+<Update label="December 21, 2026" description="v0.1.0" tags={["Terraform Controls Module"]}>
+
+## New features
+
+- **Controls module**: the first release of the `kosli-dev/controls/kosli` Terraform module manages Kosli controls from a directory of YAML files, one control per file, set with `controls_dir`. You can also give controls inline with `controls`, and they're merged with the files. See the [Controls module reference](/terraform-reference/modules/controls) and the [controls as code tutorial](/tutorials/controls_as_code).
+- **Checks at plan time**: every control file and control is checked when you run `terraform plan`, and each error lists every offending file or control. `required_tag_keys` and `allowed_tag_values` set tag rules, `common_tags` adds tags to every control, and `require_filename_prefix` and `require_description` are optional rules, off by default.
+- **Outputs**: `versions`, `identifiers`, `controls` and `files`.
+
+The module needs Terraform 1.10 or later and version 1.0 or later of the Kosli Terraform provider.
+
+[View on GitHub](https://github.com/kosli-dev/terraform-kosli-controls/releases/tag/v0.1.0)
+
+</Update>
+
 <Update label="December 18, 2026" description="" tags={["Platform"]}>
 
 ## Updates
 
 - **Kosli Slack app is being retired**: to get Kosli notifications in Slack, create a Slack incoming webhook and use it as the target of an action. Existing notifications made with the app keep working for now. See [Slack](/integrations/slack).
+
+</Update>
+
+<Update label="December 18, 2026" description="v2.65.6" tags={["CLI"]}>
+
+## Bug fixes
+
+- **More reliable login**: `kosli auth login` now reports an interrupted response from the Kosli host as unreachable instead of carrying on without it. A login that was already cancelled now stops at once, without network calls or opening a local port. See the [`kosli auth login` reference](/client_reference/kosli_auth_login).
+
+[View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.65.6)
+
+</Update>
+
+<Update label="December 18, 2026" description="v2.65.5" tags={["CLI"]}>
+
+## Breaking changes
+
+- **Policy paths stay inside their directory**: a `--path` or `--policy` value that leads outside its git repository (or the working directory) through a symlink is now refused instead of followed. The error names the path, so pass the link's target directly. A `--path` that is itself a symlink to a directory is no longer read as that directory. Symlinks that stay inside the repository still work. This affects [`kosli evaluate policy`](/client_reference/kosli_evaluate_policy), [`kosli publish rego-policy`](/client_reference/kosli_publish_rego-policy) and the `--policy` flag of the `kosli evaluate` commands.
+
+## New features
+
+- **Policy from a stream**: `--policy` now accepts an open file descriptor such as `/dev/stdin` or a shell `<(...)` stream when you evaluate a policy locally, for example with [`kosli evaluate trail`](/client_reference/kosli_evaluate_trail).
+
+## Updates
+
+- **Kubernetes ConfigMap mounts**: policy directory scans now skip symlinks to dot-directories, such as the `..data` link in a ConfigMap mount, instead of failing.
+- **Clearer policy path errors**: errors now say when a directory was passed to `--policy`, when a path isn't a regular file or directory, or when it leads outside its allowed directory.
+
+[View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.65.5)
+
+</Update>
+
+<Update label="December 18, 2026" description="v2.65.4" tags={["CLI"]}>
+
+## Updates
+
+- **Local policies stay offline**: a policy evaluated locally by [`kosli evaluate input`](/client_reference/kosli_evaluate_input), [`kosli evaluate trail`](/client_reference/kosli_evaluate_trail) or [`kosli evaluate trails`](/client_reference/kosli_evaluate_trails) can't reach the network or inspect the machine. `http.send`, `net.lookup_ip_addr` and `opa.runtime` are refused, and `json.match_schema` doesn't fetch remote schemas. The help text of these commands now says so.
+
+## Bug fixes
+
+- **Azure snapshots with `--zip`**: `kosli snapshot azure --digests-source logs --zip` now reads the log archive it downloads, so container apps are reported with their fingerprint and start time again. It no longer leaves an archive file in the working directory. See the [`kosli snapshot azure` reference](/client_reference/kosli_snapshot_azure).
+- **Policy bundle limits**: errors for a policy bundle over the file or size limit now say "at least" the limit, because collection stops as soon as a limit is crossed.
+- **GitHub responses under `--debug`**: an interrupted response from GitHub is now reported as an error with `--debug` on, as it is without it, instead of being read as empty.
+
+[View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.65.4)
 
 </Update>
 
