@@ -162,6 +162,7 @@
           "group": "Implementing controls",
           "pages": [
             "tutorials/working_with_controls",
+            "tutorials/controls_as_code",
             "getting_started/enforce_policies",
             "tutorials/evaluate_trails_with_opa",
             "tutorials/override_attestation_compliance"
@@ -570,6 +571,12 @@
               "group": "List resources",
               "pages": [
                 "terraform-reference/list-resources/control"
+              ]
+            },
+            {
+              "group": "Modules",
+              "pages": [
+                "terraform-reference/modules/controls"
               ]
             }
           ]
