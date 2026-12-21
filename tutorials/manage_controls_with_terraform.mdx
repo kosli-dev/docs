@@ -1,0 +1,116 @@
+---
+title: "Manage controls as code with Terraform"
+description: "Keep your Kosli controls catalog in a directory of YAML files, one control per file, and manage it with the kosli-dev/controls/kosli Terraform module."
+---
+
+The [`kosli-dev/controls/kosli`](https://registry.terraform.io/modules/kosli-dev/controls/kosli/latest) Terraform module manages your Kosli [controls](/tutorials/working_with_controls) from a directory of YAML files, one control per file. A change to a control becomes a pull request that a reviewer can read. The module loads the files, checks them at plan time, and creates one [`kosli_control`](/terraform-reference/resources/control) resource per identifier.
+
+Use the module when you manage a catalog of controls and want each one reviewed as a file, with shared tag rules enforced before anything reaches Kosli. To manage a few controls in HCL, use the `kosli_control` resource directly.
+
+## Prerequisites
+
+- Terraform 1.10 or later.
+- The [Kosli Terraform provider](/terraform-reference) 1.0 or later, configured in your own configuration. The module has no provider block.
+- An [API key](/getting_started/authenticating_to_kosli#get-an-api-key-for-automation) set as `KOSLI_API_TOKEN`, and your organization set as `KOSLI_ORG`. Only org admins can create or edit controls, so the key must belong to an admin.
+
+## Call the module
+
+Add the module to your configuration and point `controls_dir` at your control files:
+
+```hcl main.tf
+provider "kosli" {}
+
+module "controls" {
+  source  = "kosli-dev/controls/kosli"
+  version = "0.1.0"
+
+  controls_dir = "${path.module}/controls"
+
+  common_tags       = { managed-by = "terraform" }
+  required_tag_keys = ["lifecycle"]
+  allowed_tag_values = {
+    lifecycle = ["build", "run", "ongoing"]
+  }
+}
+```
+
+- Pass `controls_dir` as `"${path.module}/controls"`. A relative path resolves against the directory you run Terraform in, not against your module.
+- The module reads only `*.yaml` and `*.yml` files at the top level of the directory. It ignores subdirectories.
+- Name the module call `controls` and keep that name. It is part of every state address, `module.controls.kosli_control.this["<identifier>"]`.
+
+Run `terraform plan` to see the controls the module creates, then `terraform apply`.
+
+## Write a control file
+
+Each file holds one control with up to five top-level keys. `identifier` and `name` are required.
+
+```yaml controls/CTRL-001-code-review.yaml
+identifier: CTRL-001
+name: Code Review
+description: |-
+  Every change to the main branch is reviewed by a second person before it is merged.
+
+  The reviewer is not the author.
+links:
+  runbook: https://example.com/runbooks/code-review
+tags:
+  lifecycle: build
+  control-id: "1.10"
+```
+
+| Key | Required | Value |
+| --- | --- | --- |
+| `identifier` | Yes | Text. Starts with a letter or number, then letters, numbers, `.`, `-`, `_` and `~`. |
+| `name` | Yes | Text, not empty. |
+| `description` | No | Text. |
+| `links` | No | A mapping of link name to URL. |
+| `tags` | No | A mapping of tag key to text. A key follows the same pattern as an identifier. |
+
+When you write the YAML:
+
+- Quote numbers and booleans. YAML reads an unquoted `1.10` as the number `1.1`, and `true` as a boolean. The module rejects a value that isn't text.
+- Quote a tag key that YAML reads as a boolean, such as `"no"`, `"yes"`, `"on"` or `"off"`. Unquoted, it becomes a tag named `true` or `false`, and the module can't detect this.
+- Use `|-` for a description of several paragraphs. It keeps the line breaks and drops the final newline.
+- Keep one control per file. The module rejects a file with several documents separated by `---`.
+
+You can also pass controls inline in HCL through the `controls` input, keyed by identifier. The module merges them with the files. An identifier must not appear in both.
+
+## Set tag rules
+
+Three inputs apply tags and tag rules to every control, whether it comes from a file or from the inline `controls` map:
+
+- `common_tags` adds tags to every control. A control's own tag wins when both set the same key.
+- `required_tag_keys` lists the tag keys every control must carry, after `common_tags` are merged in.
+- `allowed_tag_values` lists the allowed values per tag key. The module checks a key only when a control carries it. Use `required_tag_keys` to make the key mandatory.
+
+Two optional rules are off by default:
+
+- `require_filename_prefix = true` requires each file name to start with its identifier and a hyphen, such as `CTRL-001-code-review.yaml` for `CTRL-001`.
+- `require_description = true` requires every control to have a description that isn't empty.
+
+The module checks every file and every control at plan time, including duplicate identifiers and identifiers that differ only in case. A failed check stops the plan, and its message lists every offending file or control. See the [module README](https://github.com/kosli-dev/terraform-kosli-controls#checks-at-plan-time) for the full list of checks.
+
+## Understand what a change does in Kosli
+
+- An identifier can't change. A new identifier creates a new control and removes the old one.
+- Removing a control, by deleting its file or moving it out of `controls_dir`, archives it in Kosli. An archived identifier stays taken. To use it again, unarchive the control in Kosli and run `terraform import`.
+- Editing a name, description or link updates the control in place and creates a new control version.
+- Editing tags updates the control in place without creating a new version.
+
+Read the plan before you apply.
+
+## Use the outputs
+
+| Output | Value |
+| --- | --- |
+| `versions` | The control version in Kosli, keyed by identifier. |
+| `identifiers` | The identifiers of every control the module manages, sorted. |
+| `controls` | Every control the module manages, keyed by identifier, with `name`, `description`, `links` and `tags` as written, before `common_tags` are merged in. |
+| `files` | The file name of each control loaded from `controls_dir`, keyed by identifier. |
+
+The `controls` and `files` outputs let you test your catalog with `terraform test` and a mocked provider, without a Kosli API key. The [module README](https://github.com/kosli-dev/terraform-kosli-controls#testing-your-own-catalogue) has an example.
+
+## Next steps
+
+- See every input on the [Terraform Registry](https://registry.terraform.io/modules/kosli-dev/controls/kosli/latest), and a complete configuration with three controls in the module's [`examples/basic`](https://github.com/kosli-dev/terraform-kosli-controls/tree/main/examples/basic).
+- [Write a policy and record decisions](/tutorials/working_with_controls#writing-a-policy-for-the-control) against your controls.
