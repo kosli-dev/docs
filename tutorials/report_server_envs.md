@@ -4,8 +4,6 @@ sidebarTitle: "Server"
 description: "Learn how to report the files and directories running on a server to Kosli — once from the CLI, on a schedule, or continuously with a watcher that reports every change."
 ---
 
-{/* TODO before publishing: state the minimum Kosli CLI version. The watch behavior, glob patterns and symbolic link handling on this page come from kosli-dev/cli#1531. */}
-
 By the end of this tutorial, you will have reported a snapshot of the artifacts on a server to Kosli, and set up a watcher that reports again whenever one of them changes.
 
 On a server, an artifact is a file or a directory. Kosli identifies it by a fingerprint of its content, so a changed file inside a directory gives the directory a new fingerprint.
@@ -13,8 +11,14 @@ On a server, an artifact is a file or a directory. Kosli identifies it by a fing
 ## Prerequisites
 
 * Have shell access to the server.
-* [Install Kosli CLI](/getting_started/install) on the server.
-* [Create a server Kosli environment](/getting_started/environments#create-an-environment) named `server-tutorial`.
+* [Install Kosli CLI](/getting_started/install) v2.66.0 or later on the server. Glob patterns, and the watcher as this page describes it, need that version.
+* Create a Kosli environment of type `server` named `server-tutorial`:
+
+  ```shell
+  kosli create environment server-tutorial --type server
+  ```
+
+  See [Create an environment](/getting_started/environments#create-an-environment) for the UI alternative.
 * [Get a Kosli API token](/getting_started/authenticating_to_kosli). Use a [service account](/administration/authentication/service_accounts) for anything that runs unattended.
 
 The examples assume that `KOSLI_API_TOKEN` and `KOSLI_ORG` are set in the environment.
@@ -48,6 +52,12 @@ A server usually runs more than one artifact. List them in a paths file and repo
 
 <Steps>
 <Step title="Create the paths file">
+
+Create a directory for the Kosli configuration. Writing under `/etc` needs root:
+
+```shell
+sudo install -d -m 755 /etc/kosli
+```
 
 Save this as `/etc/kosli/paths.yml`:
 
@@ -106,7 +116,7 @@ Keep these rules in mind:
 
 * **The entry's key is only a label.** No artifact is named `apps` in the example above.
 * **Names must be unique.** Two artifacts with the same name are an error. A pattern whose matches end in the same name, such as `/opt/*/current`, is not supported for that reason.
-* **Hidden paths are skipped** unless the pattern names the leading dot, as in a shell. `/opt/apps/*` does not report `/opt/apps/.git`.
+* **Hidden paths are skipped** unless the pattern names the leading dot, as in a shell. `/opt/apps/*` does not report `/opt/apps/.git`, and `/opt/*/app` reports nothing inside `/opt/.cache`. Add `--debug` to see each hidden match that is left out.
 * **A pattern that matches nothing is an error** when you report once. With `--watch` it is a warning, and the match is reported when it appears.
 
 The pattern syntax is the one of Go's [`filepath.Match`](https://pkg.go.dev/path/filepath#Match), plus `**` for any number of directories.
@@ -120,15 +130,17 @@ A single report is out of date as soon as something is deployed. Choose one of t
 
 With `--watch`, the command reports once, then stays running and reports again after each change under a watched path. Run it under a process supervisor, so that it starts at boot and is restarted if it stops. The steps below use <Tooltip tip="The service manager on most Linux distributions. It starts services at boot and restarts them when they exit.">systemd</Tooltip>.
 
-1. Store the credentials in a file only root can read, `/etc/kosli/kosli.env`:
+1. Create an empty file that only root can read, so that the token is never readable by others:
 
 ```shell
-KOSLI_API_TOKEN=<your-api-token-here>
-KOSLI_ORG=<your-kosli-org-name>
+sudo install -m 600 /dev/null /etc/kosli/kosli.env
 ```
 
-```shell
-sudo chmod 600 /etc/kosli/kosli.env
+Then open `/etc/kosli/kosli.env` as root and add the credentials:
+
+```ini
+KOSLI_API_TOKEN=<your-api-token-here>
+KOSLI_ORG=<your-kosli-org-name>
 ```
 
 2. Create the unit file `/etc/systemd/system/kosli-watcher.service`:
@@ -171,7 +183,7 @@ If the first report fails, the command exits before it starts watching. `Restart
 
 If you prefer not to run a long-lived process, report on a schedule without `--watch`. A change is then visible in Kosli after the next run, not right away.
 
-This <Tooltip tip="A table of commands that the cron service runs at fixed times.">crontab</Tooltip> entry reports every five minutes:
+This <Tooltip tip="A table of commands that the cron service runs at fixed times.">crontab</Tooltip> entry reports every five minutes. It reads the credentials from `/etc/kosli/kosli.env`, created as in the watcher tab, which only root can read. Add the entry to root's crontab with `sudo crontab -e`:
 
 ```shell
 */5 * * * * . /etc/kosli/kosli.env && export KOSLI_API_TOKEN KOSLI_ORG && /usr/local/bin/kosli snapshot paths server-tutorial --paths-file /etc/kosli/paths.yml
@@ -204,6 +216,7 @@ Add `--debug` to see each file event and why it was or was not reported.
 | When | The watcher |
 | :--- | :--- |
 | Many files change at once, as in a deployment | Sends one report, once nothing has changed for two seconds. Change the wait with `--watch-debounce`. |
+| Files keep changing without a pause, such as a log that is not excluded | Sends a report anyway once the first change is ten times the wait old: 20 seconds by default. |
 | A file changes under an excluded path | Sends nothing. The fingerprint is unchanged. |
 | A report fails, for example because the network is down | Logs a warning and tries again after the next change, or after a wait that starts at 5 seconds and doubles up to 5 minutes. It keeps running. |
 | You edit the paths file | Reads it again. Added artifacts are reported and watched, removed ones are dropped. |
@@ -230,7 +243,7 @@ artifacts:
     path: /srv/app/current
 ```
 
-The watcher notices the switch within a few seconds, reports the fingerprint of the new release, and watches the new release directory. While the link is missing, the report fails and is tried again.
+The artifact's fingerprint is that of the directory the link leads to. The watcher checks the link every second, so it notices the switch within a few seconds, reports the fingerprint of the new release, and watches the new release directory. While the link is missing, the report fails and is tried again.
 
 ### Watching a glob pattern
 
