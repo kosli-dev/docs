@@ -61,6 +61,7 @@ You can follow one of the tutorials below to setup automatic snapshot reporting 
 - [Kubernetes environment reporting](/tutorials/report_k8s_envs)
 - [AWS ECS/S3/Lambda environment reporting](/tutorials/report_aws_envs)
 - [Cloud Run environment reporting](/tutorials/report_cloud_run_envs)
+- [Server environment reporting](/tutorials/report_server_envs)
 
 ### Snapshotting scopes
 
