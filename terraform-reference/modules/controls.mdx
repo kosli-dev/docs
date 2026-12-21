@@ -1,0 +1,182 @@
+---
+title: "Controls module"
+sidebarTitle: "Controls"
+description: "Terraform module that manages Kosli controls from a directory of YAML files, one control per file, and checks them at plan time."
+icon: "cubes"
+---
+
+The `kosli-dev/controls/kosli` module manages Kosli [controls](/understand_kosli/controls) from a directory of YAML files. Each control is one file, so a change to a control is a pull request that a reviewer can read. The module loads the files, checks them at plan time, and creates one [`kosli_control`](/terraform-reference/resources/control) per identifier.
+
+<Note>
+The module is published at the [Terraform Registry](https://registry.terraform.io/modules/kosli-dev/controls/kosli/latest). Its source is [kosli-dev/terraform-kosli-controls](https://github.com/kosli-dev/terraform-kosli-controls) on GitHub.
+</Note>
+
+To build a catalog step by step, follow [Manage controls as code with Terraform](/tutorials/controls_as_code).
+
+## Requirements
+
+- Terraform >= 1.10
+- The [Kosli provider](/terraform-reference/index) >= 1.0, configured in your own configuration. The module has no provider block.
+- A Kosli API token that belongs to a user or service account with the **Admin** role
+
+## Example usage
+
+```terraform
+module "controls" {
+  source  = "kosli-dev/controls/kosli"
+  version = "0.1.0"
+
+  controls_dir = "${path.module}/controls"
+
+  common_tags       = { managed-by = "terraform" }
+  required_tag_keys = ["lifecycle"]
+  allowed_tag_values = {
+    lifecycle = ["build", "run", "ongoing"]
+  }
+}
+```
+
+- **Pass `controls_dir` as `"${path.module}/controls"`.** A relative path resolves against the directory you run Terraform in, not against your module.
+- **Only `*.yaml` and `*.yml` files at the top level of the directory are read.** Subdirectories are ignored.
+- **Name the module call `controls` and keep that name.** It is part of every state address: `module.controls.kosli_control.this["<identifier>"]`.
+
+### Inline controls
+
+You can also give a control in HCL, keyed by its identifier. Inline controls are merged with the files. An identifier must not be in both.
+
+```terraform
+module "controls" {
+  source  = "kosli-dev/controls/kosli"
+  version = "0.1.0"
+
+  controls = {
+    "CTRL-002" = {
+      name        = "Static analysis"
+      description = "Every build runs static analysis."
+      links       = { runbook = "https://example.com/runbook" }
+      tags        = { lifecycle = "build" }
+    }
+  }
+}
+```
+
+## File format
+
+One control per YAML file, with five top-level keys. `identifier` and `name` are required.
+
+```yaml controls/CTRL-001-code-review.yaml
+identifier: CTRL-001
+name: Code review
+description: |-
+  First paragraph.
+
+  Second paragraph.
+links:
+  runbook: https://example.com/runbook
+tags:
+  lifecycle: build
+  control-id: "1.10"
+```
+
+| Key | Required | Value |
+| --- | --- | --- |
+| `identifier` | Yes | Text. Starts with a letter or number, then letters, numbers, `.`, `-`, `_` and `~`. |
+| `name` | Yes | Text, not empty. |
+| `description` | No | Text. |
+| `links` | No | A mapping of link name to URL. |
+| `tags` | No | A mapping of tag key to text. A key follows the same pattern as an identifier. |
+
+Four things to know about YAML:
+
+- **Quote numbers and booleans.** YAML reads an unquoted `1.10` as the number `1.1`, and `true` as a boolean. The module rejects a value that is not text, so the plan tells you which one to quote.
+- **Quote a tag key that YAML reads as a boolean.** A bare key `y`, `n`, `yes`, `no`, `on` or `off` becomes a tag named `true` or `false`. The module cannot see this. Write `"no": ...`.
+- **Use `|-` for a description of several paragraphs.** It keeps the line breaks and drops the final newline. With `|` the description ends in a newline, which also works: the module sends it as written, and Kosli drops it.
+- **One control per file.** A file with several documents separated by `---` is rejected.
+
+## Checks at plan time
+
+A plan fails when a check does not hold. Each message lists every offending file or control, not only the first.
+
+**On `controls_dir`**
+
+- The directory holds at least one `*.yaml` or `*.yml` file. A wrong path gives no files, and no files would plan every control for removal, so the module rejects it. To manage only inline controls, leave `controls_dir` unset.
+
+**On each file**
+
+- It parses as YAML and is one mapping.
+- It has no top-level key other than the five above.
+- It has an `identifier` and a `name`, both text.
+- `description` and every value under `links` and `tags` is text. `links` and `tags` are mappings.
+
+**On every control, from a file or inline**
+
+- Its identifier is used once: not by two files, and not by a file and the inline map.
+- No two identifiers differ only in case. Kosli compares identifiers without regard to case.
+- Its identifier matches `^[a-zA-Z0-9][a-zA-Z0-9._~-]*$`, the provider's own rule.
+- Its name is not empty.
+- Every tag key, in the control and in `common_tags`, matches the same pattern as an identifier.
+- It carries every key in `required_tag_keys`, after `common_tags` are merged in.
+- For each key in `allowed_tag_values` that it carries, the value is in the list. A key listed there is not made mandatory. Use `required_tag_keys` for that.
+
+**Optional rules, off by default**
+
+- `require_filename_prefix`: each file name starts with its identifier and a hyphen, such as `CTRL-001-code-review.yaml` for `CTRL-001`.
+- `require_description`: every control has a description that is not empty.
+
+The module does not check that a link is a valid URL or that an identifier is at most 256 characters. Kosli rejects those when you apply.
+
+## Behavior to know before changing a control
+
+- **An identifier cannot change.** A new identifier is a new control, and the old one is removed. To Terraform, renaming is a removal and a creation.
+- **Removing a control archives it in Kosli.** It is not deleted. An archived identifier stays taken: to use it again, unarchive the control in Kosli and run `terraform import`.
+- **Deleting a control file, or moving it out of `controls_dir`, removes the control.** Read the plan before you apply.
+- **Editing a name, description or link updates the control in place** and creates a new control version in Kosli.
+- **Editing tags updates in place and does not create a new control version.**
+- **Kosli stores some values in its own form.** It trims spaces and newlines from both ends of a name and a description, and drops a `/` from the end of a link. Terraform keeps the value as you wrote it, and the plan stays empty. An edit that changes only those characters shows as an update in the plan but creates no new control version. The first plan after a `terraform import` can show the same kind of update.
+- **`common_tags` are added to every control.** A control's own tag wins when both set the same key.
+- **A control without links sends none.** An empty `links` mapping and a missing one are the same.
+
+## Testing your own catalog
+
+The `identifiers`, `controls` and `files` outputs let a repo test its catalog with `terraform test` and a mocked provider, without a Kosli token:
+
+```terraform tests/catalog.tftest.hcl
+mock_provider "kosli" {}
+
+run "catalog" {
+  command = plan
+
+  assert {
+    condition     = length(module.controls.identifiers) == 42
+    error_message = "Expected 42 controls."
+  }
+
+  assert {
+    condition     = module.controls.files["CTRL-001"] == "CTRL-001-code-review.yaml"
+    error_message = "CTRL-001 must come from its own file."
+  }
+}
+```
+
+## Inputs
+
+All inputs are optional.
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `controls_dir` | `string` | `null` | Directory of control files, one control per file. Leave unset to manage only the inline `controls`. When set, the directory must hold at least one control file. |
+| `controls` | `map(object)` | `{}` | Controls given inline, keyed by identifier. Each has `name` and the optional `description`, `links` and `tags`. Merged with the controls loaded from `controls_dir`. |
+| `common_tags` | `map(string)` | `{}` | Tags added to every control. A control's own tags win on a key clash. |
+| `required_tag_keys` | `list(string)` | `[]` | Tag keys every control must carry, after `common_tags` are merged in. |
+| `allowed_tag_values` | `map(list(string))` | `{}` | Allowed values per tag key. A key listed here is checked only when a control carries it. |
+| `require_filename_prefix` | `bool` | `false` | When true, the name of each control file must start with the control's identifier and a hyphen. Inline controls are not affected. |
+| `require_description` | `bool` | `false` | When true, every control must have a description that is not empty. |
+
+## Outputs
+
+| Name | Description |
+| --- | --- |
+| `versions` | Control version in Kosli, keyed by identifier. Kosli increments it when a name, description or link changes, not when only tags change. |
+| `identifiers` | Identifiers of every control the module manages, sorted. |
+| `controls` | Every control the module manages, from files and from the inline map, keyed by identifier. Each has `name`, `description`, `links` and `tags` as written, before `common_tags` are merged in. |
+| `files` | File name of each control loaded from `controls_dir`, keyed by identifier. Inline controls are not listed. |
