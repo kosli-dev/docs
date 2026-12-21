@@ -14,12 +14,38 @@ You can report directory or file artifacts in one or more filesystem paths.
 Artifacts names and the paths to include and exclude when fingerprinting them can be 
 defined in a paths file which can be provided using `--paths-file`.
 
+With `--watch`, the command reports a snapshot once and then again after each change under a watched path.
+A burst of changes is one report: it is sent once nothing has changed for the time set by `--watch-debounce` (2 seconds by default).
+If the changes do not stop, a report is sent anyway once the first of them is ten times that old.
+
+- It runs in the foreground and blocks until it is stopped with Ctrl+C or SIGTERM. It does not start a background process.
+- Each invocation is independent. Running the command twice on the same path gives two watchers.
+- The watcher does not survive a reboot. To keep it running, run it under a process supervisor such as systemd (see the examples).
+- A change to a path that is left out of the fingerprint does not trigger a report. That covers the excluded paths and the paths a `.kosli_ignore` file lists.
+- A failed report is logged and tried again after the next change, or after a wait that starts at 5 seconds and doubles on each further failure up to 5 minutes. The watcher keeps running.
+- If the first report fails, the command exits with an error before it starts watching.
+- A path that is, or goes through, a symbolic link is followed when the link is pointed at another target, as some deployments do with a `current` link: the new target is reported and from then on watched. The paths are checked for this every second. While a link is missing, the report fails and is tried again.
+- A change to the paths file is picked up without a restart: the file is read again, added artifacts are watched and reported, and removed ones are dropped.
+- If the changed paths file is invalid or names a path that does not exist, a warning is logged and the artifacts of the last valid paths file are still reported.
+- A change under any watched path reports all artifacts in the paths file again.
+- A new match of a glob pattern is reported and watched, and a match that is removed is dropped. For this, the directory the pattern is expanded under (`/opt/apps` for `/opt/apps/*`) is watched with everything below it, so keep the fixed part of a pattern as long as possible.
+- While watching, a pattern that matches nothing is a warning: the match is reported once it appears. The directory the pattern is expanded under has to exist. If that directory is removed while watching, new matches are not noticed after it is created again: save the paths file again or restart the command. Two artifacts with the same name are a warning too, and the artifacts found before are still reported.
+
 Paths files can be in YAML, JSON or TOML formats.
-They specify a list of artifacts to fingerprint. For each artifact, the file specifies a base path to look for the artifact in 
-and (optionally) a list of paths to exclude. Excluded paths are relative to the artifact path(s) and can be literal paths or
-glob patterns.  
-The supported glob pattern syntax is documented here: https://pkg.go.dev/path/filepath#Match ,
+They specify a list of artifacts to fingerprint. For each artifact, the file specifies a base path to look for the artifact in (`path`)
+and (optionally) a list of paths to exclude (`exclude`).  
+`path` is a literal path or a glob pattern.  
+`exclude` entries are relative to the artifact's `path` and can be literal paths or glob patterns.  
+The glob pattern syntax supported by `path` and `exclude` is documented here: https://pkg.go.dev/path/filepath#Match ,
 plus the ability to use recursive globs "**"
+
+When `path` is a glob pattern:
+- Each match of a pattern is reported as its own artifact, named after the base name of the match. The entry's name is then only a label.
+- `exclude` applies to each match.
+- Two artifacts with the same name are an error, whether they come from patterns or from entries with a literal path. A pattern whose matches share a base name, such as `/opt/*/current`, is not supported for that reason.
+- A pattern matches a hidden path only when it names the leading dot, as in a shell: `/opt/apps/*` does not report `/opt/apps/.git`, and `/opt/*/app` reports nothing inside `/opt/.cache`. With `**`, hidden directories are skipped unless the pattern names one. With `--debug`, each hidden match that is left out is logged.
+- A pattern that matches nothing is an error.
+- A path that exists exactly as written is used as it is, even if its name contains pattern characters.
 
 To specify paths in a directory artifact that should always be excluded from the SHA256 calculation, you can add a `.kosli_ignore` file to the root of the artifact.
 Each line should specify a relative path or path glob to be ignored. You can include comments in this file, using `#`.
@@ -37,6 +63,15 @@ artifacts:
     exclude: [subdir1, **/log]
 ```
 
+This paths spec file reports each directory in `/opt/apps` as an artifact, such as `billing` for `/opt/apps/billing`:
+```yaml
+version: 1
+artifacts:
+  apps:
+    path: /opt/apps/*
+    exclude: [logs]
+```
+
 ## Flags
 | Flag | Type | Description |
 | :--- | :--- | :--- |
@@ -44,6 +79,7 @@ artifacts:
 | `-h`, `--help` | bool | help for paths |
 | `--paths-file` | string | The path to a paths file in YAML/JSON/TOML format. Cannot be used together with `--path` . |
 | `--watch` | bool | [optional] Watch the filesystem for changes and report snapshots of artifacts running in specific filesystem paths to Kosli. |
+| `--watch-debounce` | duration | [optional] With `--watch`, how long the watched paths must be unchanged before a change is reported, so that a burst of changes is one report. A duration such as 500ms, 2s or 1m. (default 2s) |
 
 
 ## Flags inherited from parent commands
@@ -72,6 +108,32 @@ These examples all assume that the flags  `--api-token`, `--org`, `--host`, (and
 ```shell
 kosli snapshot paths yourEnvironmentName 
 	--paths-file path/to/your/paths/file 
+
+```
+</Accordion>
+<Accordion title="report the artifacts, then report again on every change until interrupted">
+```shell
+kosli snapshot paths yourEnvironmentName 
+	--paths-file path/to/your/paths/file 
+	--watch 
+
+```
+</Accordion>
+<Accordion title="keep the watcher running with a systemd unit (KOSLI_API_TOKEN and KOSLI_ORG are set in the EnvironmentFile)">
+```shell
+[Unit]
+Description=Kosli snapshot paths watcher
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+EnvironmentFile=/etc/kosli/kosli.env
+ExecStart=/usr/local/bin/kosli snapshot paths yourEnvironmentName --paths-file /etc/kosli/paths.yml --watch
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
 ```
 </Accordion>
 </AccordionGroup>

@@ -64,7 +64,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: drift-detection\n      type: decision\n",
     "repo_url": "",
     "tags": {},
-    "latest_activity_at": 1797598667.5736494,
+    "latest_activity_at": 1797803086.9186614,
     "latest_state": "COMPLIANT"
   },
   {
@@ -76,7 +76,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: drift-detection\n      type: decision\n",
     "repo_url": "",
     "tags": {},
-    "latest_activity_at": 1797598659.237759,
+    "latest_activity_at": 1797803078.2673829,
     "latest_state": "COMPLIANT"
   },
   {
@@ -292,7 +292,7 @@ kosli list flows --output=json
       "kind": "run",
       "repo_url": "https://github.com/cyber-dojo/secrets"
     },
-    "latest_activity_at": 1797582603.487076,
+    "latest_activity_at": 1797844356.7923965,
     "latest_state": "COMPLIANT"
   },
   {
@@ -309,8 +309,8 @@ kosli list flows --output=json
       "workflow_url": "https://github.com/cyber-dojo/snyk-scanning/blob/main/.github/workflows/aws-beta.yml",
       "env": "aws-beta"
     },
-    "latest_activity_at": 1797589719.3457243,
-    "latest_state": "COMPLIANT"
+    "latest_activity_at": 1797839709.6528945,
+    "latest_state": "NON-COMPLIANT"
   },
   {
     "id": "e0f4dbb0-0d25-44d0-8aa1-ced9876e",
@@ -326,7 +326,7 @@ kosli list flows --output=json
       "kind": "run",
       "workflow_url": "https://github.com/cyber-dojo/snyk-scanning/blob/main/.github/workflows/artifact_snyk_test.yml"
     },
-    "latest_activity_at": 1797589671.6988692,
+    "latest_activity_at": 1797839674.1513422,
     "latest_state": "COMPLIANT"
   },
   {
@@ -343,7 +343,7 @@ kosli list flows --output=json
       "workflow_url": "https://github.com/cyber-dojo/snyk-scanning/blob/main/.github/workflows/aws-prod.yml",
       "env": "aws-prod"
     },
-    "latest_activity_at": 1797577849.6546652,
+    "latest_activity_at": 1797839541.7021463,
     "latest_state": "COMPLIANT"
   },
   {
@@ -360,7 +360,7 @@ kosli list flows --output=json
       "kind": "run",
       "workflow_url": "https://github.com/cyber-dojo/snyk-scanning/blob/main/.github/workflows/artifact_snyk_test.yml"
     },
-    "latest_activity_at": 1797589619.3738189,
+    "latest_activity_at": 1797839492.6188676,
     "latest_state": "COMPLIANT"
   },
   {
