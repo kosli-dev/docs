@@ -67,11 +67,11 @@ kosli diff snapshots aws-beta aws-prod --output=json
 ```json
 {
   "snappish1": {
-    "snapshot_id": "aws-beta#9148",
+    "snapshot_id": "aws-beta#9159",
     "artifacts": []
   },
   "snappish2": {
-    "snapshot_id": "aws-prod#5737",
+    "snapshot_id": "aws-prod#5748",
     "artifacts": []
   },
   "changed": {
