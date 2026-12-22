@@ -107,6 +107,15 @@ See [Roles in Kosli](/administration/managing_users/roles_in_kosli) for the full
 - **Reader** — read-only systems such as dashboards or query tooling.
 - **Admin** — rarely needed; reserve for automation that manages users, roles, or organization-wide settings (for example, Terraform-driven org bootstrap).
 
+A member or snapshotter who created a service account can manage it and its API keys only while its role is no higher than their own. Once an admin raises the service account above that role, only admins can manage it.
+
+Kosli refuses to raise a service account's role in two cases:
+
+- One of its unexpired API keys was created or last rotated by someone with a lower role than the new one.
+- A rotated key's previous secret is still in its grace period.
+
+The error names the keys. In the first case, delete those keys or rotate them yourself. In the second, delete them or wait for the grace period to end. Then try again.
+
 ## Manage service accounts with the CLI
 
 You can create and manage service accounts and their API keys with the Kosli CLI instead of the UI. The CLI does not manage trust rules: add those in the Kosli app or [with the API](/administration/authentication/oidc_trust_rules#with-the-api). These commands assume that `--api-token` and `--org` are [set](/getting_started/install#assigning-flags-via-environment-variables), and the API token belongs to a user or service account allowed to manage service accounts.
