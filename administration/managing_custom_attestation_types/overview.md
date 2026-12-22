@@ -76,6 +76,19 @@ resource "kosli_custom_attestation_type" "deployment_record" {
 }
 ```
 
+### Schema references
+
+Kosli never fetches the URL a `$ref` names. A `$ref` in a custom attestation type's schema must point to one of:
+
+- A location inside the same schema, for example `#/$defs/name`
+- A JSON Schema metaschema
+- One of the CycloneDX schema files that SBOM schemas refer to:
+  - `http://cyclonedx.org/schema/spdx.schema.json`
+  - `http://cyclonedx.org/schema/jsf-0.82.schema.json`
+  - `http://cyclonedx.org/schema/cryptography-defs.schema.json`
+
+Kosli refuses to create a type, or a new version of a type, whose schema has any other `$ref`. The error names the reference and lists the supported URLs. To reuse definitions from another schema, copy them into your schema under `$defs` and point the `$ref` there.
+
 ### Adding a summary
 
 `summary` takes a JSON array of `{name, expression}` objects. Each expression is a jq expression

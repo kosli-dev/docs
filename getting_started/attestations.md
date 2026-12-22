@@ -431,6 +431,7 @@ Currently, we support the following types of evidence:
 
     A custom attestation type specifies one or more arbitrary evaluation rules.
     These rules can have an optional schema specifying the types of the names used in the rules, whether they are required, whether they have defaults, etc.
+    A `$ref` in the schema must point inside the schema or to a supported schema. See [Schema references](/administration/managing_custom_attestation_types/overview#schema-references).
     When a custom attestation is made using this type its rules are applied to the provided custom attestation data to determine its `true/false` compliance status.
 
     For example, suppose you wish to attest coverage metrics captured as part of a unit-test run.
