@@ -114,7 +114,7 @@ Kosli refuses to raise a service account's role in two cases:
 - One of its unexpired API keys was created or last rotated by someone with a lower role than the new one.
 - A rotated key's previous secret is still in its grace period.
 
-The error names the keys. In the first case, delete those keys or rotate them yourself. In the second, delete them or wait for the grace period to end. Then try again.
+The error names the keys. Deleting them works right away. Otherwise, wait for any grace period to end. If a key was created or last rotated by someone with a lower role, rotate it yourself first, then wait for the grace period that the rotation starts.
 
 ## Manage service accounts with the CLI
 
