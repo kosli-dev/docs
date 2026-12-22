@@ -73,7 +73,7 @@ Roles apply to service accounts the same way they apply to users. Wherever this 
 | Export and generate reports | ✅ | ✅ | ✅ | ✅ |
 | View flow/policy configurations | ✅ | ✅ | ✅ | ✅ |
 
-\* Admins can act on any service account or attestation type. Other roles can act only on the ones they created themselves.
+\* Admins can act on any service account or attestation type. Other roles can act only on the ones they created themselves. For a service account, that holds only while its role is no higher than their own, so they lose access to it if an admin raises its role above theirs.
 
 † Snapshotters can create and manage service accounts in the web UI only. The API allows a snapshotter no writes beyond reporting environment snapshots, creating environments and tagging them.
 
