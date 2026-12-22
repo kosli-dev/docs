@@ -76,6 +76,24 @@ resource "kosli_custom_attestation_type" "deployment_record" {
 }
 ```
 
+### Schema references
+
+Kosli never fetches the URL a `$ref` names. A `$ref` in a custom attestation type's schema must point to a location inside the same schema, for example `#/$defs/name`. To reuse definitions from another schema, copy them into your schema under `$defs` and point the `$ref` there.
+
+Kosli refuses to create a type, or a new version of a type, whose schema has any other `$ref`. The error names the reference. A type created earlier with such a `$ref` still exists, but Kosli refuses attestations reported against it.
+
+#### Exception for CycloneDX
+
+Custom attestation types built on the official CycloneDX BOM schema, such as `http://cyclonedx.org/schema/bom-1.7.schema.json`, were the way to record an SBOM before `kosli attest sbom` existed. So that these types keep working, Kosli holds its own copy of the three files that schema refers to, and a `$ref` to one of them resolves:
+
+- `http://cyclonedx.org/schema/spdx.schema.json`
+- `http://cyclonedx.org/schema/jsf-0.82.schema.json`
+- `http://cyclonedx.org/schema/cryptography-defs.schema.json`
+
+<Tip>
+To record an SBOM, use [`kosli attest sbom`](/client_reference/kosli_attest_sbom) instead of a custom attestation type. It reads CycloneDX and SPDX directly, needs no schema, and keeps working when CycloneDX publishes a new version.
+</Tip>
+
 ### Adding a summary
 
 `summary` takes a JSON array of `{name, expression}` objects. Each expression is a jq expression

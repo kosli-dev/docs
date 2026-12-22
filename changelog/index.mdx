@@ -4,6 +4,14 @@ description: "Release notes for Kosli products."
 rss: true
 ---
 
+<Update label="December 22, 2026" description="" tags={["Platform"]}>
+
+## Updates
+
+- **Schema references are no longer fetched**: Kosli no longer fetches the URL of a `$ref` in a custom attestation type's schema. A reference must point inside the schema, and creating a type with any other reference now fails with a message that names it. Types built on the official CycloneDX schemas still work. To record an SBOM, use [`kosli attest sbom`](/client_reference/kosli_attest_sbom) instead of a custom attestation type. See [Schema references](/administration/managing_custom_attestation_types/overview#schema-references).
+
+</Update>
+
 <Update label="December 21, 2026" description="v0.1.0" tags={["Terraform Controls Module"]}>
 
 ## New features
