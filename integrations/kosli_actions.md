@@ -29,7 +29,7 @@ You can configure actions to be triggered by one or more of the following events
 
 ## Slack notifications
 
-To send Kosli notifications to a Slack channel, create a [Slack incoming webhook](https://api.slack.com/messaging/webhooks#create_a_webhook) and use it as the target of an action. See [Slack](/integrations/slack) for the steps.
+To send Kosli notifications to a Slack channel, click **Add to Slack** when you create an action and pick the channel in Slack. You can also paste the URL of a Slack incoming webhook. See [Slack](/integrations/slack) for the steps, and for how to move a notification made by the Kosli Slack app, which is being retired.
 
 ## Custom Webhook Notifications
 
