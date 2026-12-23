@@ -65,7 +65,7 @@ If you'd rather create the Slack incoming webhook yourself, you can paste its UR
 
     1. Give the action a name.
     2. Choose the environments to watch, and the [triggers](/integrations/kosli_actions) that send a message.
-    3. Set the target to **Slack Webhook**, and paste the URL into **Webhook URL**.
+    3. Leave the target set to **Slack Webhook**, and paste the URL into **Webhook URL**.
     4. Click **Send test action** and check that a message arrives in the channel.
     5. Click **Create**.
   </Step>
