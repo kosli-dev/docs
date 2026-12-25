@@ -21,6 +21,32 @@ rss: true
 
 </Update>
 
+<Update label="December 21, 2026" description="v2.66.0" tags={["CLI"]}>
+
+## New features
+
+- **Glob patterns in a paths file**: a `path` in the paths file of `kosli snapshot paths` can be a glob pattern. Each match is reported as its own artifact, named by the base name of the match. `**` matches any number of directories, and a hidden path only matches when the pattern names its leading dot. See the [`kosli snapshot paths` reference](/client_reference/kosli_snapshot_paths).
+- **`--watch-debounce`**: with `--watch`, `kosli snapshot path` and `kosli snapshot paths` send one report for a burst of changes, once the paths have been unchanged for the debounce time (2 seconds by default). A report is sent anyway at ten times that time after the first change. See the [`kosli snapshot path` reference](/client_reference/kosli_snapshot_path).
+
+## Updates
+
+- **More robust watch mode**: with `--watch`, `kosli snapshot path` and `kosli snapshot paths` now do the following (see [Watch for changes](/tutorials/report_server_envs#watch-for-changes)):
+  - Log a failed report as a warning and try again after 5 seconds, doubling up to 5 minutes, instead of exiting. A failed first report still exits with an error.
+  - Pick up an edit to the paths file without a restart. An invalid edit is a warning, and the last valid paths are still reported.
+  - Watch a path that is a file, not only directories.
+  - Follow a path that is, or goes through, a symbolic link when the link is pointed at another target, such as a `current` link.
+  - Report a new or removed glob match. A pattern that matches nothing is a warning, where it's an error without `--watch`.
+  - Stop cleanly on SIGTERM, like Ctrl+C.
+  - Ignore changes under excluded paths.
+
+## Bug fixes
+
+- **Fingerprint of a symlinked directory**: a directory given as a symbolic link was fingerprinted as an empty directory. It's now the fingerprint of the directory the link leads to, so the reported fingerprint of such a path changes with this release.
+
+[View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.66.0)
+
+</Update>
+
 <Update label="December 21, 2026" description="v0.1.0" tags={["Terraform Controls Module"]}>
 
 ## New features
