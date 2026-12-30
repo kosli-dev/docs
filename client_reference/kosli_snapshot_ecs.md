@@ -44,7 +44,6 @@ More details can be found here: https://aws.github.io/aws-sdk-go-v2/docs/configu
 | `--exclude-services` | strings | [optional] The comma-separated list of ECS service names to exclude. Can't be used together with `--services` or `--services-regex`. |
 | `--exclude-services-regex` | strings | [optional] The comma-separated list of ECS service name regex patterns to exclude. Can't be used together with `--services` or `--services-regex`. |
 | `-h`, `--help` | bool | help for ecs |
-| `-s`, `--service-name` | string | [deprecated] The name of the ECS service. Use `--services` instead. (DEPRECATED: it will be removed in a future release) |
 | `--services` | strings | [optional] The comma-separated list of ECS service names to snapshot. Can't be used together with `--exclude-services` or `--exclude-services-regex`. |
 | `--services-regex` | strings | [optional] The comma-separated list of ECS service name regex patterns to snapshot. Can't be used together with `--exclude-services` or `--exclude-services-regex`. |
 
