@@ -28,7 +28,7 @@ There are three ways to enable a dry run:
 <Accordion title="What is the --config-file flag?">
 A config file is an alternative to using Kosli flags or environment variables. Usually you'd use a config file for values that rarely change — like org or host — but you can represent all Kosli flags in a config file. Keeping a long-lived API token in a config file is not recommended: on your own machine, [log in with `kosli auth login`](/user/cli_login) instead. The key for each value is the same as the flag name, capitalized, so `--api-token` becomes `API-TOKEN`, and `--org` becomes `ORG`, etc.
 
-You can use JSON, YAML, or TOML format:
+Kosli commands can read JSON, YAML, or TOML format:
 
 <CodeGroup>
 ```json kosli-conf.json
@@ -49,13 +49,15 @@ API-TOKEN = "123456abcdef"
 ```
 </CodeGroup>
 
-When calling a Kosli command you can skip the file extension. For example, to list environments with `org` and `api-token` in the configuration file:
+When a command reads a config file, you can skip the file extension. For example, to list environments with `org` and `api-token` in the configuration file:
 
 ```shell
 kosli list environments --config-file kosli-conf
 ```
 
-`--config-file` defaults to `$HOME/.kosli.yml`, which is the file [`kosli config`](/client_reference/kosli_config) writes. Any other config file has to be named explicitly, either with `--config-file` on each command or by setting `KOSLI_CONFIG_FILE` in the environment.
+`--config-file` defaults to `$HOME/.kosli.yml`. Any other config file has to be named explicitly, either with `--config-file` on each command or by setting `KOSLI_CONFIG_FILE` in the environment.
+
+[`kosli config`](/client_reference/kosli_config) writes to the same file: the default, or the one you name. It writes YAML only, so a custom file it creates or updates must have a name ending in `.yml` or `.yaml`, in a directory that already exists.
 
 <WorkingDirConfigNotice />
 </Accordion>
