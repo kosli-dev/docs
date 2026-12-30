@@ -165,7 +165,7 @@ You could use a config file for the values that rarely change - like org or host
 but you can represent all Kosli flags in a config file.
 
 <Warning>
-Keeping a long-lived API token in a config file is not recommended: it sits on disk in plain text. On your own machine, [log in with `kosli auth login`](/user/cli_login) instead, which keeps short-lived tokens in the system credentials store. In CI, pass the API token from your CI system's secret store as `KOSLI_API_TOKEN`.
+Keeping a long-lived API token in a config file is not recommended. In a file you write by hand, it sits on disk in plain text; [`kosli config`](/client_reference/kosli_config) encrypts it. On your own machine, [log in with `kosli auth login`](/user/cli_login) instead, which keeps short-lived tokens in the system credentials store. In CI, pass the API token from your CI system's secret store as `KOSLI_API_TOKEN`.
 </Warning>
 
 Each key in the config file corresponds to the flag name, capitalized. For instance:
