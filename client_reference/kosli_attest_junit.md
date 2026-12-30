@@ -90,7 +90,7 @@ In other CI systems, set them explicitly to capture repository metadata.
 
 <Tabs>
 	<Tab title="GitHub">
-	[View an example](https://github.com/cyber-dojo/differ/blob/e70a55761161d3d35d25df8505f0bfac2a5bce1b/.github/workflows/main.yml#L127) of the `kosli attest junit` command in GitHub.
+	[View an example](https://github.com/cyber-dojo/differ/blob/c8fb68b22a26775712db99f400530ae8838a1332/.github/workflows/main.yml#L127) of the `kosli attest junit` command in GitHub.
 
 
 	</Tab>
