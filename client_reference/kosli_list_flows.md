@@ -64,7 +64,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: drift-detection\n      type: decision\n",
     "repo_url": "",
     "tags": {},
-    "latest_activity_at": 1797803086.9186614,
+    "latest_activity_at": 1798587993.8073404,
     "latest_state": "COMPLIANT"
   },
   {
@@ -76,7 +76,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: drift-detection\n      type: decision\n",
     "repo_url": "",
     "tags": {},
-    "latest_activity_at": 1797803078.2673829,
+    "latest_activity_at": 1798587977.6099308,
     "latest_state": "COMPLIANT"
   },
   {
@@ -95,7 +95,7 @@ kosli list flows --output=json
       "release-trails": "*",
       "ships-releases": "true"
     },
-    "latest_activity_at": 1797590520.2436721,
+    "latest_activity_at": 1797937320.3271847,
     "latest_state": "COMPLIANT"
   },
   {
@@ -114,7 +114,7 @@ kosli list flows --output=json
       "release-trails": "*",
       "ships-releases": "true"
     },
-    "latest_activity_at": 1797520020.261597,
+    "latest_activity_at": 1797937019.9630532,
     "latest_state": "COMPLIANT"
   },
   {
@@ -133,7 +133,7 @@ kosli list flows --output=json
       "release-trails": "*",
       "ships-releases": "true"
     },
-    "latest_activity_at": 1797519900.3876963,
+    "latest_activity_at": 1797936720.1566637,
     "latest_state": "COMPLIANT"
   },
   {
@@ -152,7 +152,7 @@ kosli list flows --output=json
       "release-trails": "*",
       "ships-releases": "true"
     },
-    "latest_activity_at": 1797519360.2984693,
+    "latest_activity_at": 1797936960.293572,
     "latest_state": "COMPLIANT"
   },
   {
@@ -171,7 +171,7 @@ kosli list flows --output=json
       "release-trails": "*",
       "ships-releases": "true"
     },
-    "latest_activity_at": 1797519360.2984693,
+    "latest_activity_at": 1797937380.0987413,
     "latest_state": "COMPLIANT"
   },
   {
@@ -190,7 +190,7 @@ kosli list flows --output=json
       "release-trails": "*",
       "ships-releases": "true"
     },
-    "latest_activity_at": 1797519360.2984693,
+    "latest_activity_at": 1797937080.1594663,
     "latest_state": "COMPLIANT"
   },
   {
@@ -209,16 +209,16 @@ kosli list flows --output=json
       "release-trails": "*",
       "ships-releases": "true"
     },
-    "latest_activity_at": 1797519420.167801,
+    "latest_activity_at": 1797936720.1566637,
     "latest_state": "COMPLIANT"
   },
   {
     "id": "d454e45e-3746-417f-992c-e41515d5",
     "name": "production-promotion",
-    "description": "Promotes one Artifact from aws-beta to aws-prod",
+    "description": "Promotes sets of Artifacts from aws-beta to aws-prod",
     "visibility": "private",
     "org": "cyber-dojo",
-    "template": "version: 1\n\ntrail:\n  attestations:\n    - name: one-promotion\n      type: generic\n",
+    "template": "version: 1\n\ntrail:\n  attestations:\n    - name: all-promotions\n      type: generic\n",
     "repo_url": "https://github.com/cyber-dojo/aws-prod-co-promotion",
     "tags": {
       "ci": "github",
@@ -226,7 +226,7 @@ kosli list flows --output=json
       "kind": "release",
       "env": "aws-prod"
     },
-    "latest_activity_at": 1797589701.4063802,
+    "latest_activity_at": 1797936369.243665,
     "latest_state": "COMPLIANT"
   },
   {
@@ -257,7 +257,7 @@ kosli list flows --output=json
       "release-trails": "*",
       "ships-releases": "true"
     },
-    "latest_activity_at": 1797519780.216649,
+    "latest_activity_at": 1797936960.293572,
     "latest_state": "COMPLIANT"
   },
   {
@@ -276,7 +276,7 @@ kosli list flows --output=json
       "release-trails": "*",
       "ships-releases": "true"
     },
-    "latest_activity_at": 1797520140.114386,
+    "latest_activity_at": 1797937260.4179933,
     "latest_state": "COMPLIANT"
   },
   {
@@ -292,7 +292,7 @@ kosli list flows --output=json
       "kind": "run",
       "repo_url": "https://github.com/cyber-dojo/secrets"
     },
-    "latest_activity_at": 1797844356.7923965,
+    "latest_activity_at": 1798537559.4398222,
     "latest_state": "COMPLIANT"
   },
   {
@@ -309,8 +309,8 @@ kosli list flows --output=json
       "workflow_url": "https://github.com/cyber-dojo/snyk-scanning/blob/main/.github/workflows/aws-beta.yml",
       "env": "aws-beta"
     },
-    "latest_activity_at": 1797839709.6528945,
-    "latest_state": "NON-COMPLIANT"
+    "latest_activity_at": 1798619911.4093778,
+    "latest_state": "COMPLIANT"
   },
   {
     "id": "e0f4dbb0-0d25-44d0-8aa1-ced9876e",
@@ -326,7 +326,7 @@ kosli list flows --output=json
       "kind": "run",
       "workflow_url": "https://github.com/cyber-dojo/snyk-scanning/blob/main/.github/workflows/artifact_snyk_test.yml"
     },
-    "latest_activity_at": 1797839674.1513422,
+    "latest_activity_at": 1797926428.7134626,
     "latest_state": "COMPLIANT"
   },
   {
@@ -343,7 +343,7 @@ kosli list flows --output=json
       "workflow_url": "https://github.com/cyber-dojo/snyk-scanning/blob/main/.github/workflows/aws-prod.yml",
       "env": "aws-prod"
     },
-    "latest_activity_at": 1797839541.7021463,
+    "latest_activity_at": 1798619597.270698,
     "latest_state": "COMPLIANT"
   },
   {
@@ -360,7 +360,7 @@ kosli list flows --output=json
       "kind": "run",
       "workflow_url": "https://github.com/cyber-dojo/snyk-scanning/blob/main/.github/workflows/artifact_snyk_test.yml"
     },
-    "latest_activity_at": 1797839492.6188676,
+    "latest_activity_at": 1797926343.8978271,
     "latest_state": "COMPLIANT"
   },
   {
@@ -379,7 +379,7 @@ kosli list flows --output=json
       "release-trails": "*",
       "ships-releases": "true"
     },
-    "latest_activity_at": 1797520020.261597,
+    "latest_activity_at": 1797945565.605388,
     "latest_state": "COMPLIANT"
   },
   {
@@ -391,7 +391,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/web",
     "tags": {},
-    "latest_activity_at": 1797585609.0013185,
+    "latest_activity_at": 1797934208.68941,
     "latest_state": "COMPLIANT"
   },
   {
@@ -403,7 +403,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/custom-start-points",
     "tags": {},
-    "latest_activity_at": 1797444010.7696624,
+    "latest_activity_at": 1797934208.68941,
     "latest_state": "COMPLIANT"
   },
   {
@@ -415,7 +415,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/web",
     "tags": {},
-    "latest_activity_at": 1797444010.7696624,
+    "latest_activity_at": 1797934208.68941,
     "latest_state": "COMPLIANT"
   },
   {
@@ -427,7 +427,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/differ",
     "tags": {},
-    "latest_activity_at": 1797507308.61979,
+    "latest_activity_at": 1797934208.68941,
     "latest_state": "COMPLIANT"
   },
   {
@@ -439,7 +439,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/exercises-start-points",
     "tags": {},
-    "latest_activity_at": 1797444010.7696624,
+    "latest_activity_at": 1797934208.68941,
     "latest_state": "COMPLIANT"
   },
   {
@@ -451,7 +451,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/languages-start-points",
     "tags": {},
-    "latest_activity_at": 1797444010.7696624,
+    "latest_activity_at": 1797934208.68941,
     "latest_state": "COMPLIANT"
   },
   {
@@ -463,7 +463,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/nginx",
     "tags": {},
-    "latest_activity_at": 1797508820.568592,
+    "latest_activity_at": 1797934808.6605513,
     "latest_state": "COMPLIANT"
   },
   {
@@ -475,7 +475,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/runner",
     "tags": {},
-    "latest_activity_at": 1797508820.568592,
+    "latest_activity_at": 1797934208.68941,
     "latest_state": "COMPLIANT"
   },
   {
@@ -487,7 +487,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/saver",
     "tags": {},
-    "latest_activity_at": 1797444010.7696624,
+    "latest_activity_at": 1797934208.68941,
     "latest_state": "COMPLIANT"
   },
   {
@@ -499,7 +499,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/spooler",
     "tags": {},
-    "latest_activity_at": 1797441308.9348383,
+    "latest_activity_at": 1797945908.879451,
     "latest_state": "COMPLIANT"
   },
   {
@@ -511,7 +511,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n    - name: pull-request\n      type: pull_request\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/terraform-base-infra",
     "tags": {},
-    "latest_activity_at": 1797508820.568592,
+    "latest_activity_at": 1798543823.6638968,
     "latest_state": "COMPLIANT"
   },
   {
@@ -523,7 +523,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/web",
     "tags": {},
-    "latest_activity_at": 1797585609.0013185,
+    "latest_activity_at": 1797934208.68941,
     "latest_state": "COMPLIANT"
   },
   {
@@ -547,7 +547,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/web",
     "tags": {},
-    "latest_activity_at": 1797590912.1661167,
+    "latest_activity_at": 1797937712.2651656,
     "latest_state": "COMPLIANT"
   },
   {
@@ -559,7 +559,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/custom-start-points",
     "tags": {},
-    "latest_activity_at": 1797520424.6712933,
+    "latest_activity_at": 1797937712.2651656,
     "latest_state": "COMPLIANT"
   },
   {
@@ -571,7 +571,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/web",
     "tags": {},
-    "latest_activity_at": 1797520424.6712933,
+    "latest_activity_at": 1797937712.2651656,
     "latest_state": "COMPLIANT"
   },
   {
@@ -583,7 +583,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/differ",
     "tags": {},
-    "latest_activity_at": 1797520424.6712933,
+    "latest_activity_at": 1797937712.2651656,
     "latest_state": "COMPLIANT"
   },
   {
@@ -595,7 +595,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/exercises-start-points",
     "tags": {},
-    "latest_activity_at": 1797520424.6712933,
+    "latest_activity_at": 1797937712.2651656,
     "latest_state": "COMPLIANT"
   },
   {
@@ -607,7 +607,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/languages-start-points",
     "tags": {},
-    "latest_activity_at": 1797520424.6712933,
+    "latest_activity_at": 1797937712.2651656,
     "latest_state": "COMPLIANT"
   },
   {
@@ -619,7 +619,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/nginx",
     "tags": {},
-    "latest_activity_at": 1797520424.6712933,
+    "latest_activity_at": 1797937712.2651656,
     "latest_state": "COMPLIANT"
   },
   {
@@ -631,7 +631,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/runner",
     "tags": {},
-    "latest_activity_at": 1797520424.6712933,
+    "latest_activity_at": 1797937712.2651656,
     "latest_state": "COMPLIANT"
   },
   {
@@ -643,7 +643,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/saver",
     "tags": {},
-    "latest_activity_at": 1797520424.6712933,
+    "latest_activity_at": 1797937712.2651656,
     "latest_state": "COMPLIANT"
   },
   {
@@ -655,7 +655,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/spooler",
     "tags": {},
-    "latest_activity_at": 1797520424.6712933,
+    "latest_activity_at": 1797937712.2651656,
     "latest_state": "COMPLIANT"
   },
   {
@@ -667,7 +667,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n    - name: pull-request\n      type: pull_request\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/terraform-base-infra",
     "tags": {},
-    "latest_activity_at": 1793714612.0453565,
+    "latest_activity_at": 1798544928.5562267,
     "latest_state": "COMPLIANT"
   },
   {
@@ -679,7 +679,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n    - name: terraform-apply\n      type: generic\n  artifacts:\n    - name: terraform-state\n    - name: drift-plan\n",
     "repo_url": "https://github.com/cyber-dojo/web",
     "tags": {},
-    "latest_activity_at": 1797590912.1661167,
+    "latest_activity_at": 1797937712.2651656,
     "latest_state": "COMPLIANT"
   },
   {
@@ -691,7 +691,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n",
     "repo_url": "",
     "tags": {},
-    "latest_activity_at": 1797507891.661775,
+    "latest_activity_at": 1798543180.0752354,
     "latest_state": "COMPLIANT"
   },
   {
@@ -703,7 +703,7 @@ kosli list flows --output=json
     "template": "version: 1\ntrail:\n  attestations:\n    - name: terraform-plan\n      type: generic\n",
     "repo_url": "",
     "tags": {},
-    "latest_activity_at": 1793713391.3735287,
+    "latest_activity_at": 1798544514.7534034,
     "latest_state": "COMPLIANT"
   },
   {
@@ -722,7 +722,7 @@ kosli list flows --output=json
       "release-trails": "*",
       "ships-releases": "true"
     },
-    "latest_activity_at": 1797590580.1843028,
+    "latest_activity_at": 1797936720.1566637,
     "latest_state": "COMPLIANT"
   }
 ]

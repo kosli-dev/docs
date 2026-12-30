@@ -67,12 +67,30 @@ kosli diff snapshots aws-beta aws-prod --output=json
 ```json
 {
   "snappish1": {
-    "snapshot_id": "aws-beta#9159",
-    "artifacts": []
+    "snapshot_id": "aws-beta#9203",
+    "artifacts": [
+      {
+        "fingerprint": "713609618ec04e49440e0a9250782e478eacd0651d213b29aefe620ba00b2fe7",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/spooler:60561e3@sha256:713609618ec04e49440e0a9250782e478eacd0651d213b29aefe620ba00b2fe7",
+        "most_recent_timestamp": 1797945475,
+        "flow": "spooler-ci",
+        "commit_url": "https://github.com/cyber-dojo/spooler/commit/60561e3bda396354000fb846f983c3f3af892d73",
+        "instance_count": 1
+      }
+    ]
   },
   "snappish2": {
-    "snapshot_id": "aws-prod#5748",
-    "artifacts": []
+    "snapshot_id": "aws-prod#5790",
+    "artifacts": [
+      {
+        "fingerprint": "bc282b01f9e31d07ca5181e2f124a21720bd17097309c5526b07d493cfe31637",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/spooler:fc2eec9@sha256:bc282b01f9e31d07ca5181e2f124a21720bd17097309c5526b07d493cfe31637",
+        "most_recent_timestamp": 1797937137,
+        "flow": "spooler-ci",
+        "commit_url": "https://github.com/cyber-dojo/spooler/commit/fc2eec99ba78efc01bae4607aaf4ec93cfc93454",
+        "instance_count": 1
+      }
+    ]
   },
   "changed": {
     "artifacts": []
@@ -80,91 +98,83 @@ kosli diff snapshots aws-beta aws-prod --output=json
   "not-changed": {
     "artifacts": [
       {
-        "fingerprint": "04e4ade9b8cae0b32428f1acbedd9c64fc8a6cb454c94547cafa6f0b4a613914",
-        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/languages-start-points:a366f90@sha256:04e4ade9b8cae0b32428f1acbedd9c64fc8a6cb454c94547cafa6f0b4a613914",
-        "most_recent_timestamp": 1797519282,
-        "flow": "languages-start-points-ci",
-        "commit_url": "https://github.com/cyber-dojo/languages-start-points/commit/a366f90e7288339a0fa2ffb0b927d04c7af13d24",
-        "instance_count": 1
-      },
-      {
-        "fingerprint": "15eee525a55a57ff3138d5f33897fa07fecb18e438ef499711aa9aca4a51d31f",
-        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:ce83f83@sha256:15eee525a55a57ff3138d5f33897fa07fecb18e438ef499711aa9aca4a51d31f",
-        "most_recent_timestamp": 1797590518,
-        "flow": "web-ci",
-        "commit_url": "https://github.com/cyber-dojo/web/commit/ce83f8355a98edb279b932d3ad8f84fe59281b69",
-        "instance_count": 3
-      },
-      {
-        "fingerprint": "1a44a39a61c98d3231d6c4aed341bd54e897cd777c6d72c48bc9bd64f62d7ff0",
-        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/differ:e70a557@sha256:1a44a39a61c98d3231d6c4aed341bd54e897cd777c6d72c48bc9bd64f62d7ff0",
-        "most_recent_timestamp": 1797519269,
-        "flow": "differ-ci",
-        "commit_url": "https://github.com/cyber-dojo/differ/commit/e70a55761161d3d35d25df8505f0bfac2a5bce1b",
-        "instance_count": 1
-      },
-      {
-        "fingerprint": "206210441850f1a5920ac7d614b6c9bc9638fa495cb9ef44e836d6342ae4519c",
-        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/exercises-start-points:2f17de2@sha256:206210441850f1a5920ac7d614b6c9bc9638fa495cb9ef44e836d6342ae4519c",
-        "most_recent_timestamp": 1797519299,
-        "flow": "exercises-start-points-ci",
-        "commit_url": "https://github.com/cyber-dojo/exercises-start-points/commit/2f17de280cbd77e75dbab0267f34b0a7619d8b16",
-        "instance_count": 1
-      },
-      {
-        "fingerprint": "226ace30eeec36fa9a3337d1ad4af9ccb0f1df057f8713e0221d5a4ba7de453e",
-        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/nginx:4bfacc6@sha256:226ace30eeec36fa9a3337d1ad4af9ccb0f1df057f8713e0221d5a4ba7de453e",
-        "most_recent_timestamp": 1797519369,
-        "flow": "nginx-ci",
-        "commit_url": "https://github.com/cyber-dojo/nginx/commit/4bfacc6c05013fa279f5d45e54f3af7ee7b735de",
-        "instance_count": 1
-      },
-      {
-        "fingerprint": "47c74fcfd70f1a7a464cebe685e9499f76e4e3224acf14434ab509e4a4279131",
-        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/runner:c3f4a78@sha256:47c74fcfd70f1a7a464cebe685e9499f76e4e3224acf14434ab509e4a4279131",
-        "most_recent_timestamp": 1797519683,
-        "flow": "runner-ci",
-        "commit_url": "https://github.com/cyber-dojo/runner/commit/c3f4a78da65ac082cf6ee6316aceaa4a9b602ef6",
-        "instance_count": 3
-      },
-      {
-        "fingerprint": "4a3bf608b1a5e93c0572a475ac3698786f21ee5b39d974e4b4f6aed88483490b",
-        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/spooler:cf82049@sha256:4a3bf608b1a5e93c0572a475ac3698786f21ee5b39d974e4b4f6aed88483490b",
-        "most_recent_timestamp": 1797519943,
-        "flow": "spooler-ci",
-        "commit_url": "https://github.com/cyber-dojo/spooler/commit/cf82049835627ad4170d110c53d8fef9cfb6a940",
-        "instance_count": 1
-      },
-      {
-        "fingerprint": "555ea102898b649ef50e7a08807a5f64a142825125a357cdbdb9210243cf9793",
-        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:2add95d@sha256:555ea102898b649ef50e7a08807a5f64a142825125a357cdbdb9210243cf9793",
-        "most_recent_timestamp": 1797519826,
+        "fingerprint": "08a4c4cf165d73ab8bb49b56f2a09bdc041de796540010ffdcd76eeb2a02843f",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/dashboard:a447421@sha256:08a4c4cf165d73ab8bb49b56f2a09bdc041de796540010ffdcd76eeb2a02843f",
+        "most_recent_timestamp": 1797936645,
         "flow": "dashboard-ci",
-        "commit_url": "https://github.com/cyber-dojo/web/commit/2add95dda77a2b35085726ab459e80dbe476d695",
+        "commit_url": "https://github.com/cyber-dojo/web/commit/a44742116654970709c32c9341cf84fb42d078a7",
         "instance_count": 1
       },
       {
-        "fingerprint": "a02ce518f3efc3700760b53e8df0fc44f8b8ba1eb0bee4a71178fa03adfa34ea",
-        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/custom-start-points:30d6af3@sha256:a02ce518f3efc3700760b53e8df0fc44f8b8ba1eb0bee4a71178fa03adfa34ea",
-        "most_recent_timestamp": 1797519917,
+        "fingerprint": "392a9d5e8bf52deb4ed51f946d8e8efeffc2e1114c0f1857bdecd1f30940087e",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/web:a447421@sha256:392a9d5e8bf52deb4ed51f946d8e8efeffc2e1114c0f1857bdecd1f30940087e",
+        "most_recent_timestamp": 1797936646,
+        "flow": "web-ci",
+        "commit_url": "https://github.com/cyber-dojo/web/commit/a44742116654970709c32c9341cf84fb42d078a7",
+        "instance_count": 3
+      },
+      {
+        "fingerprint": "412e0983878db5cf7a59d1a72179df6f86716b7666ab1c027bc01d997a27f238",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/nginx:6d51866@sha256:412e0983878db5cf7a59d1a72179df6f86716b7666ab1c027bc01d997a27f238",
+        "most_recent_timestamp": 1797936636,
+        "flow": "nginx-ci",
+        "commit_url": "https://github.com/cyber-dojo/nginx/commit/6d51866eb16235b32adfea05b94675191a1ba9d3",
+        "instance_count": 1
+      },
+      {
+        "fingerprint": "71da8768a1fdced22b6acabd4266c99b1eca1505d6c48e3f19f92ec95ca394ea",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/runner:af8788e@sha256:71da8768a1fdced22b6acabd4266c99b1eca1505d6c48e3f19f92ec95ca394ea",
+        "most_recent_timestamp": 1797936863,
+        "flow": "runner-ci",
+        "commit_url": "https://github.com/cyber-dojo/runner/commit/af8788ed0538d3a8e1b80fdd498aea2beea868fa",
+        "instance_count": 3
+      },
+      {
+        "fingerprint": "77cad64420d746d4c64cedf2edbbb61a16ef03bf2002358a3596922d39f8a3fe",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/differ:c8fb68b@sha256:77cad64420d746d4c64cedf2edbbb61a16ef03bf2002358a3596922d39f8a3fe",
+        "most_recent_timestamp": 1797936893,
+        "flow": "differ-ci",
+        "commit_url": "https://github.com/cyber-dojo/differ/commit/c8fb68b22a26775712db99f400530ae8838a1332",
+        "instance_count": 1
+      },
+      {
+        "fingerprint": "7af68c163327e3ee7dda0f951d8c2aedb5b877909b40284c98a703b9d52ae932",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/custom-start-points:acff070@sha256:7af68c163327e3ee7dda0f951d8c2aedb5b877909b40284c98a703b9d52ae932",
+        "most_recent_timestamp": 1797936944,
         "flow": "custom-start-points-ci",
-        "commit_url": "https://github.com/cyber-dojo/custom-start-points/commit/30d6af3b0b197ebf7fae57fbd251a1c26ae90047",
+        "commit_url": "https://github.com/cyber-dojo/custom-start-points/commit/acff0708bbc1a3f7555649fa0541410a823e4d54",
         "instance_count": 1
       },
       {
-        "fingerprint": "c9c2b0ee38df0f502444bf231a1f304006735813d4e6aba5d3fe0e46562d8e5a",
-        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/creator:ce83f83@sha256:c9c2b0ee38df0f502444bf231a1f304006735813d4e6aba5d3fe0e46562d8e5a",
-        "most_recent_timestamp": 1797590442,
-        "flow": "creator-ci",
-        "commit_url": "https://github.com/cyber-dojo/web/commit/ce83f8355a98edb279b932d3ad8f84fe59281b69",
+        "fingerprint": "b913a2cb8a91d2cdfe5fc0900ab75fc41057ed118de1f1112fd75142a0b48b53",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/languages-start-points:797aa84@sha256:b913a2cb8a91d2cdfe5fc0900ab75fc41057ed118de1f1112fd75142a0b48b53",
+        "most_recent_timestamp": 1797936992,
+        "flow": "languages-start-points-ci",
+        "commit_url": "https://github.com/cyber-dojo/languages-start-points/commit/797aa8435eeac242dd56e6a815d192d81d909078",
         "instance_count": 1
       },
       {
-        "fingerprint": "e40923e30ced26367d8cefd36aad3114bdc4999ae867bdc983dccf1c9767d31d",
-        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/saver:34b8394@sha256:e40923e30ced26367d8cefd36aad3114bdc4999ae867bdc983dccf1c9767d31d",
-        "most_recent_timestamp": 1797520080,
+        "fingerprint": "d52b5b8fa0f4ce04dd03fc635fce7582aa5f8136a204f3772eb9981f5c3c3454",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/saver:358e230@sha256:d52b5b8fa0f4ce04dd03fc635fce7582aa5f8136a204f3772eb9981f5c3c3454",
+        "most_recent_timestamp": 1797937168,
         "flow": "saver-ci",
-        "commit_url": "https://github.com/cyber-dojo/saver/commit/34b8394f38b9e25b78da9f640bdee1562304132b",
+        "commit_url": "https://github.com/cyber-dojo/saver/commit/358e23035de20bb9eeaf8ecaa948f7037d2f13b1",
+        "instance_count": 1
+      },
+      {
+        "fingerprint": "d8f17b55f5771b176694a748e603c57e436dff4fd7c6352589716e5355fbcdca",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/creator:a447421@sha256:d8f17b55f5771b176694a748e603c57e436dff4fd7c6352589716e5355fbcdca",
+        "most_recent_timestamp": 1797937225,
+        "flow": "creator-ci",
+        "commit_url": "https://github.com/cyber-dojo/web/commit/a44742116654970709c32c9341cf84fb42d078a7",
+        "instance_count": 1
+      },
+      {
+        "fingerprint": "fa6574a1053b60f3d14805257d6b1d882b4476ae09b3f55b049fee6c03513e69",
+        "name": "244531986313.dkr.ecr.eu-central-1.amazonaws.com/exercises-start-points:5753038@sha256:fa6574a1053b60f3d14805257d6b1d882b4476ae09b3f55b049fee6c03513e69",
+        "most_recent_timestamp": 1797937331,
+        "flow": "exercises-start-points-ci",
+        "commit_url": "https://github.com/cyber-dojo/exercises-start-points/commit/57530381473a28534e3473d5560452a60188e654",
         "instance_count": 1
       }
     ]

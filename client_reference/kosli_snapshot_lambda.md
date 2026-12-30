@@ -28,8 +28,8 @@ More details can be found here: https://aws.github.io/aws-sdk-go-v2/docs/configu
 | `--aws-region` | string | The AWS region. |
 | `--aws-secret-key` | string | The AWS secret access key. |
 | `-D`, `--dry-run` | bool | [optional] Run in dry-run mode. When enabled, no data is sent to Kosli and the CLI exits with 0 exit code regardless of any errors. |
-| `--exclude` | strings | [optional] The comma-separated list of AWS Lambda function names to be excluded. Cannot be used together with `--function-names` |
-| `--exclude-regex` | strings | [optional] The comma-separated list of name regex patterns for AWS Lambda functions to be excluded. Cannot be used together with `--function-names`. Allowed regex patterns are described in [RE2 syntax](https://github.com/google/re2/wiki/Syntax) |
+| `--exclude` | strings | [optional] The comma-separated list of AWS Lambda function names to be excluded. Cannot be used together with `--function-names` or `--function-names-regex`. |
+| `--exclude-regex` | strings | [optional] The comma-separated list of name regex patterns for AWS Lambda functions to be excluded. Cannot be used together with `--function-names` or `--function-names-regex`. Allowed regex patterns are described in [RE2 syntax](https://github.com/google/re2/wiki/Syntax) |
 | `--function-name` | strings | [optional] The name of the AWS Lambda function. (DEPRECATED: use `--function-names` instead) |
 | `--function-names` | strings | [optional] The comma-separated list of AWS Lambda function names to be reported. Cannot be used together with `--exclude` or `--exclude-regex`. |
 | `--function-names-regex` | strings | [optional] The comma-separated list of AWS Lambda function names regex patterns to be reported. Cannot be used together with `--exclude` or `--exclude-regex`. |
