@@ -108,7 +108,8 @@ def test_title_case_labels_are_flagged():
 
 def test_proper_nouns_and_acronyms_are_allowed_mid_label():
     for label in ["Report AWS environments", "The Kosli CLI", "Using GitHub Actions",
-                  "Attest with Snyk", "Kubernetes and Terraform"]:
+                  "Attest with Snyk", "Kubernetes and Terraform", "Cloud Capture",
+                  "Using Cloud Capture"]:
         assert not nav_audit.is_title_case(label), label
 
 
