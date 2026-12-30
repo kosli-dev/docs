@@ -173,9 +173,11 @@ Each key in the config file corresponds to the flag name, capitalized. For insta
 * `--api-token` would become `API-TOKEN`.
 * `--org` would become `ORG`.
 
-Config files can be written in JSON, YAML, or TOML formats.
+Kosli commands can read config files in JSON, YAML, or TOML format.
 
-To direct Kosli CLI to use a config file, employ the `--config-file` flag when executing Kosli commands, or set `KOSLI_CONFIG_FILE` in the environment. By default the CLI reads `$HOME/.kosli.yml`, the file [`kosli config`](/client_reference/kosli_config) writes; a config file anywhere else has to be named.
+To direct Kosli CLI to use a config file, employ the `--config-file` flag when executing Kosli commands, or set `KOSLI_CONFIG_FILE` in the environment. By default the CLI reads `$HOME/.kosli.yml`; a config file anywhere else has to be named.
+
+To create or update a config file from the command line, run [`kosli config`](/client_reference/kosli_config). It writes `$HOME/.kosli.yml` by default, or the file named by `--config-file` or `KOSLI_CONFIG_FILE`. `kosli config` writes YAML only, so a custom file it creates or updates must have a name ending in `.yml` or `.yaml`, in a directory that already exists.
 
 <WorkingDirConfigNotice />
 
@@ -201,7 +203,7 @@ API-TOKEN = "123456abcdef"
 ```
 </CodeGroup>
 
-When using the `--config-file` flag you can skip the file extension. For example,
+When a command reads a config file, you can skip the file extension in `--config-file`. For example,
 to list environments with `org` and `api-token` in the configuration file you would run:
 
 ```shell
