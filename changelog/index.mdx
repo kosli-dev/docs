@@ -4,6 +4,61 @@ description: "Release notes for Kosli products."
 rss: true
 ---
 
+<Update label="December 30, 2026" description="v2.68.0" tags={["CLI"]}>
+
+## Breaking changes
+
+- **`--service-name` refused**: `kosli snapshot ecs` now fails when `--service-name` or `KOSLI_SERVICE_NAME` is set. The flag had no effect: every service in the selected clusters was reported. Use `--services` instead. See the [`kosli snapshot ecs` reference](/client_reference/kosli_snapshot_ecs).
+- **Stricter pull request assertions**: `kosli assert pullrequest azure` and `kosli assert pullrequest bitbucket` now read the same evidence as `kosli attest pullrequest`. They fail when a pull request's commits can't be read, where they passed before.
+
+## New features
+
+- **Write to a custom config file**: `kosli config` can create or update the file named by `--config-file` or `KOSLI_CONFIG_FILE`. The file must be named `.yml` or `.yaml`, and its directory must exist. See the [`kosli config` reference](/client_reference/kosli_config).
+
+## Updates
+
+- `kosli snapshot s3` first tries a new Kosli API route that all environment types will share, and uses the existing route if Kosli answers with an error. Snapshots are the same.
+
+## Security fixes
+
+- **API token on redirects**: the Kosli API token is no longer sent on when a redirect leads to a different scheme, host or port, including a subdomain. A redirect from `https` to `http` is refused.
+- **Azure token on redirects**: the download of an Azure app's package no longer follows a redirect to a different scheme, host or port.
+
+## Bug fixes
+
+- `kosli attest sonar` refuses an unknown `--redact-commit-info` value. Before, a typo sent the commit details to Kosli unredacted.
+- `kosli snapshot ecs` accepts `--services` together with `--services-regex`, and `--exclude-services` together with `--exclude-services-regex`.
+- `kosli snapshot ecs` and `kosli snapshot lambda` name only the flags that clash.
+- Snapshot commands name the flag that holds an invalid filter pattern.
+
+[View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.68.0)
+
+</Update>
+
+<Update label="December 29, 2026" description="v2.67.0" tags={["CLI"]}>
+
+## New features
+
+- **Clean stop on Ctrl+C and SIGTERM**: every command now ends its requests in flight and stops.
+  - A snapshot interrupted while it's listing what is running fails, and never reports a partial list.
+  - A command that fails because of an interrupt exits with 130 (SIGINT) or 143 (SIGTERM). `kosli snapshot path` and `kosli snapshot paths` with `--watch` still exit with 0.
+  - A command that hasn't stopped after 10 seconds is ended, as it is at once by a second interrupt. A build command that Kosli is running is always waited for.
+  - With several hosts, the hosts not yet started are skipped, and each is reported as an error.
+
+## Updates
+
+- `kosli snapshot ecs`, `kosli snapshot path` and `kosli snapshot paths` first try a new Kosli API route that all environment types will share, and use the existing route if Kosli answers with an error. Snapshots are the same. The new report also contains details the existing one doesn't, such as the hostname and absolute paths for `path` and `paths`.
+
+## Bug fixes
+
+- `kosli attest sonar` now checks a scan that SonarQube is still processing until `--max-wait` has passed. Before, a scan that finished in the second half of the wait could be reported as not yet available. With `--max-wait 0`, the scan is checked once, where it wasn't checked at all.
+- Waiting for a server-side evaluation or a published Rego policy now includes a last check as the wait ends.
+- `kosli snapshot path` and `kosli snapshot paths` with `--watch` no longer miss a change made to the paths, or to the paths file, while the command is starting up.
+
+[View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.67.0)
+
+</Update>
+
 <Update label="December 23, 2026" description="" tags={["Platform"]}>
 
 ## Updates
