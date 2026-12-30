@@ -1,6 +1,6 @@
 ---
 title: "kosli config"
-description: "Config global Kosli flags values and store them in $HOME/.kosli.yml .  "
+description: "Config global Kosli flags values and store them in a config file, $HOME/.kosli.yml by default.  "
 ---
 
 ## Synopsis
@@ -9,7 +9,7 @@ description: "Config global Kosli flags values and store them in $HOME/.kosli.ym
 kosli config [flags]
 ```
 
-Config global Kosli flags values and store them in $HOME/.kosli.yml .  
+Config global Kosli flags values and store them in a config file, $HOME/.kosli.yml by default.  
 
 Flag values are determined in the following order (highest precedence first):
 - command line flags on each executed command.
@@ -29,6 +29,9 @@ The API token is stored encrypted in the config file, whether it is given with -
 Other Kosli flags can be configured using the --set flag which takes a comma-separated list of key=value pairs.
 Keys correspond to the specific flag name, capitalized. For instance: --flow would be set using --set FLOW=value
 Any other value given with --set is stored as given, in plain text.
+
+Use --config-file or KOSLI_CONFIG_FILE to create or update a custom config file instead of the default
+one. Its name must end in .yml or .yaml, and its directory must exist.
 
 The config file is made readable by your user only each time this command writes it.
 
@@ -79,6 +82,14 @@ kosli config --set FLOW=yourFlowName
 <Accordion title="remove a key from the default config file">
 ```shell
 kosli config --unset FLOW
+
+```
+</Accordion>
+<Accordion title="create or update a custom config file">
+```shell
+kosli config --config-file=/path/to/kosli.yml 
+	--org=yourOrg 
+	--api-token=yourAPIToken
 ```
 </Accordion>
 </AccordionGroup>
