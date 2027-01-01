@@ -30,10 +30,12 @@ export const PolicyBuilder = () => {
   const SCHEMA_URL = "https://docs.kosli.com/schemas/policy/v1";
 
   const BUILTIN_TYPES = [
+    "decision",
     "generic",
     "jira",
     "junit",
     "pull_request",
+    "sbom",
     "snyk",
     "sonar",
   ];
@@ -121,6 +123,10 @@ export const PolicyBuilder = () => {
         const name = (a.name || "").trim();
         if (name !== "" && name !== "*") {
           lines.push("      name: " + yamlScalar(name));
+        }
+        const control = (a.forControl || "").trim();
+        if (type === "decision" && control !== "") {
+          lines.push("      for_control: " + yamlScalar(control));
         }
         if (a.condEnabled) {
           const expr = serializeExpr(a.cond);
@@ -234,6 +240,7 @@ export const PolicyBuilder = () => {
       id: uid(),
       type: "snyk",
       customType: "",
+      forControl: "",
       name: "*",
       condEnabled: false,
       cond: newExpr(),
@@ -602,6 +609,17 @@ export const PolicyBuilder = () => {
             <option value="*">*</option>
           </select>
         </div>
+        {att.type === "decision" && (
+          <label style={S.fieldRow}>
+            <strong style={S.fieldLabel}>for_control</strong>
+            <input
+              style={S.input}
+              placeholder="Optional control ID"
+              value={att.forControl}
+              onChange={(e) => set({ forControl: e.target.value })}
+            />
+          </label>
+        )}
         {att.type === "custom" && (
           <div style={S.fieldRow}>
             <strong style={S.fieldLabel}>custom type</strong>
