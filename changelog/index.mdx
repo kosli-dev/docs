@@ -8,7 +8,7 @@ rss: true
 
 ## Breaking changes
 
-- **Jira, GitHub and GitLab redirects stay on the configured host**: requests to Jira, GitHub and GitLab no longer follow a redirect to a different host or port, or from `https` to `http`. If `--jira-base-url`, `--github-base-url` or `--gitlab-base-url` is an address that redirects to another one, set it to the final address. Redirects on the same host still work, such as that of a renamed repository, and so does a move from `http` to `https` on the same host. See the [`kosli attest jira` reference](/client_reference/kosli_attest_jira).
+- **Jira, GitHub and GitLab redirects stay on the configured host**: requests to Jira, GitHub and GitLab no longer follow a redirect to a different host or port, or from `https` to `http`. If `--jira-base-url`, `--github-base-url` or `--gitlab-base-url` is an address that redirects to another one, set it to the final address. Redirects on the same host still work, such as that of a renamed repository, and so does a move from `http` to `https` on the same host. See the [`kosli attest jira`](/client_reference/kosli_attest_jira), [`kosli attest pullrequest github`](/client_reference/kosli_attest_pullrequest_github) and [`kosli attest pullrequest gitlab`](/client_reference/kosli_attest_pullrequest_gitlab) references.
 
 ## Updates
 
@@ -61,11 +61,14 @@ rss: true
 
 <Update label="December 29, 2026" description="v5.2.6" tags={["GitHub Action"]}>
 
+## Breaking changes
+
+- **Checksums file required**: a CLI release without a checksums file now fails the step. Before, the action warned and installed the CLI unchecked.
+
 ## Updates
 
 - **Stricter `version` input**: `version` now accepts only `latest`, a major or major.minor pin (`"2"`, `"2.11"`), or a full version (`2.11.43`), each with or without a leading `v`. Any other value, such as `2.x`, `^2` or `Latest`, fails the step at once with an error that lists the accepted forms. See the [GitHub Action reference](/github-action-reference/setup_cli_action#version-selection).
 - A full pre-release version such as `v2.0.0-rc1` now installs. Before, the leading `v` broke the download.
-- A CLI release without a checksums file now fails the step, where the action used to warn and install the CLI unchecked.
 
 ## Bug fixes
 
