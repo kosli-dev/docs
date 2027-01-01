@@ -57,6 +57,7 @@ _PROPER_NOUNS = {
 _PROPER_PHRASES = (
     "GitHub Actions",
     "GitHub Action",
+    "Cloud Capture",
     "Cloud Run",
     "Evidence Vault",
     "Audit Log",
