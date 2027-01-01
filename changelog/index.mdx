@@ -4,6 +4,30 @@ description: "Release notes for Kosli products."
 rss: true
 ---
 
+<Update label="December 30, 2026" description="v2.69.0" tags={["CLI"]}>
+
+## Breaking changes
+
+- **Jira, GitHub and GitLab redirects stay on the configured host**: requests to Jira, GitHub and GitLab no longer follow a redirect to a different host or port, or from `https` to `http`. If `--jira-base-url`, `--github-base-url` or `--gitlab-base-url` is an address that redirects to another one, set it to the final address. Redirects on the same host still work, such as that of a renamed repository, and so does a move from `http` to `https` on the same host. See the [`kosli attest jira` reference](/client_reference/kosli_attest_jira).
+
+## Updates
+
+- `kosli snapshot lambda` first tries a new Kosli API route that all environment types will share, and uses the existing route if Kosli answers with an error. Snapshots are the same.
+
+## Security fixes
+
+- **Credentials on redirects**: the credentials for Jira, GitHub and GitLab are no longer at risk of being sent to another host by a redirect. This is the reason for the breaking change above.
+
+## Bug fixes
+
+- `kosli snapshot paths --watch` no longer misses a change when the paths file is reached through a symbolic link:
+  - On macOS, pointing the link at another paths file is now picked up.
+  - On any platform, pointing a link to a directory above the paths file at another directory is now picked up.
+
+[View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.69.0)
+
+</Update>
+
 <Update label="December 30, 2026" description="v2.68.0" tags={["CLI"]}>
 
 ## Breaking changes
@@ -32,6 +56,22 @@ rss: true
 - Snapshot commands name the flag that holds an invalid filter pattern.
 
 [View on GitHub](https://github.com/kosli-dev/cli/releases/tag/v2.68.0)
+
+</Update>
+
+<Update label="December 29, 2026" description="v5.2.6" tags={["GitHub Action"]}>
+
+## Updates
+
+- **Stricter `version` input**: `version` now accepts only `latest`, a major or major.minor pin (`"2"`, `"2.11"`), or a full version (`2.11.43`), each with or without a leading `v`. Any other value, such as `2.x`, `^2` or `Latest`, fails the step at once with an error that lists the accepted forms. See the [GitHub Action reference](/github-action-reference/setup_cli_action#version-selection).
+- A full pre-release version such as `v2.0.0-rc1` now installs. Before, the leading `v` broke the download.
+- A CLI release without a checksums file now fails the step, where the action used to warn and install the CLI unchecked.
+
+## Bug fixes
+
+- The Windows install no longer fails on runners where GNU tar is first on `PATH`, or where `pwsh` isn't installed.
+
+[View on GitHub](https://github.com/kosli-dev/setup-cli-action/releases/tag/v5.2.6)
 
 </Update>
 
