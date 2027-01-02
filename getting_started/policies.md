@@ -78,7 +78,7 @@ artifacts:
 artifacts:
   attestations:
     - name: "*" # attestation name can be anything
-      type: pull-request
+      type: pull_request
     - name: acceptance-test
       type: "*" # attestation type can be any built-in or existing custom type
     - name: security-scan
