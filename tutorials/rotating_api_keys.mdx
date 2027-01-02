@@ -80,7 +80,7 @@ Choose the interface that best fits your workflow. All three trigger the same ro
       --api-token "$KOSLI_ADMIN_TOKEN" \
       --org "$ORG" \
       --output json \
-      | jq -r '.api_key')
+      | jq -r '.[0].key')
     ```
   </Tab>
 
@@ -105,7 +105,7 @@ Choose the interface that best fits your workflow. All three trigger the same ro
       -H "Content-Type: application/json" \
       -d '{"grace_period_hours": 24}' \
       https://app.kosli.com/api/v2/service-accounts/$ORG/$SA_NAME/api-keys/$KEY_ID/rotate \
-      | jq -r '.api_key')
+      | jq -r '.key')
     ```
   </Tab>
 </Tabs>
