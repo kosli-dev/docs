@@ -30,20 +30,20 @@ Group nobody
 Port 8888
 EOF
 
-docker run -p 8888:8888 -v $(PWD)/tinyproxy.conf:/etc/tinyproxy/tinyproxy.conf:ro kalaksi/tinyproxy
+docker run -p 8888:8888 -v "$(pwd)/tinyproxy.conf:/etc/tinyproxy/tinyproxy.conf:ro" kalaksi/tinyproxy
 ```
 
 You should see Tinyproxy log output in the terminal, confirming it is listening on port 8888.
 
 ## Use the HTTP proxy with Kosli CLI
 
-In a new terminal, verify the setup by listing environments from the public `cyber-dojo` demo org:
+In a new terminal, verify the setup by listing the environments in your Kosli org:
 
 ```shell
-kosli list envs --org cyber-dojo --http-proxy http://localhost:8888
+kosli list envs --http-proxy http://localhost:8888 --org <your-org>
 ```
 
-Your request is routed through the proxy and forwarded to Kosli. You should see output similar to:
+Your request is routed through the proxy and forwarded to Kosli. You should see your environments listed in output similar to this example, or `No environments were found.` if your org has none yet:
 
 ```
 NAME                         TYPE  LAST REPORT                LAST MODIFIED              TAGS
@@ -56,7 +56,7 @@ terraform-state-differ-prod  S3    2024-04-18T15:18:17+02:00  2024-04-18T15:18:1
 If your proxy requires authentication, embed the credentials in the proxy URL:
 
 ```shell
-kosli list envs --org cyber-dojo --http-proxy http://username:password@proxy-host:8080
+kosli list envs --http-proxy http://username:password@proxy-host:8080 --org <your-org>
 ```
 
 ## More examples
