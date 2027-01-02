@@ -149,11 +149,13 @@ When you pass `--commit` without a fingerprint, Kosli does **not** calculate or 
 Say your flow template defines an artifact called `artifact` with an attestation `test`:
 
 ```yml
-artifacts:
-  - name: artifact
-    attestations:
-      - name: test
-        type: junit
+version: 1
+trail:
+  artifacts:
+    - name: artifact
+      attestations:
+        - name: test
+          type: junit
 ```
 
 You can run tests **before** the artifact is built and report:

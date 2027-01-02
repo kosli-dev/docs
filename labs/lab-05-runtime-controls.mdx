@@ -196,11 +196,10 @@ See [Environments](/getting_started/environments) for more.
         name: security-scan
         type: snyk
 
-      # Exceptions for specific artifacts
-      - name: unit-tests
+      # Require unit tests for every artifact except this one
+      - if: ${{ artifact.name != "legacy-component" }}
+        name: unit-tests
         type: junit
-        exceptions:
-          - if: ${{ artifact.name == "legacy-component" }}
   ```
 
   See [Policy expressions](/policy-reference/environment_policy#policy-expressions) for more.
